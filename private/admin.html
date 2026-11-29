@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b2d">
+  <title>Quiz Bíblico · Perguntas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap wide">
+    <div class="brand">
+      <span><b>Quiz Bíblico</b> · cadastro de perguntas</span>
+      <span class="row" style="gap:16px"><a href="/host">← Apresentador</a><a href="/sair">Sair</a></span>
+    </div>
+
+    <div class="admin">
+      <section class="stack">
+        <div class="row">
+          <h1 style="margin:0">Perguntas <span class="pill" id="count">…</span></h1>
+          <span class="spacer"></span>
+          <a class="pill" href="/api/questions?download=1">Exportar (backup)</a>
+          <button id="new">+ Nova pergunta</button>
+        </div>
+        <div class="filters">
+          <input type="text" id="search" placeholder="Buscar por pergunta, resposta ou referência…" autocomplete="off">
+          <select id="f-cat" aria-label="Filtrar por categoria"></select>
+          <select id="f-dif" aria-label="Filtrar por dificuldade"></select>
+        </div>
+        <ul class="qlist" id="list"></ul>
+      </section>
+
+      <section>
+        <form class="card stack admin-form" id="form" novalidate>
+          <h2 id="form-title">Nova pergunta</h2>
+
+          <div>
+            <label for="pergunta">Pergunta</label>
+            <textarea id="pergunta" rows="2" maxlength="300" required placeholder="Ex.: Quem construiu a arca?"></textarea>
+          </div>
+
+          <div class="class-grid">
+            <div>
+              <label for="categoria">Categoria</label>
+              <input type="text" id="categoria" list="cat-list" maxlength="40" placeholder="Escolha ou digite uma nova" autocomplete="off">
+              <datalist id="cat-list"></datalist>
+            </div>
+            <div>
+              <label>Dificuldade</label>
+              <div class="segmented" id="dif-seg"></div>
+            </div>
+          </div>
+
+          <div>
+            <label>Opções <span class="hint">· marque a correta · deixe em branco as que não usar (mínimo 2)</span></label>
+            <div class="stack" id="options" style="--gap:8px"></div>
+          </div>
+
+          <fieldset class="ref">
+            <legend>Referência bíblica</legend>
+            <div class="ref-grid">
+              <div class="span-2">
+                <label for="livro">Livro</label>
+                <select id="livro" required></select>
+              </div>
+              <div>
+                <label for="capitulo">Capítulo</label>
+                <select id="capitulo"></select>
+              </div>
+              <div>
+                <label for="versiculo">Versículo</label>
+                <input type="number" id="versiculo" min="1" max="176" inputmode="numeric">
+              </div>
+              <div>
+                <label for="versiculoFim">Até o versículo <span class="hint">(opcional)</span></label>
+                <input type="number" id="versiculoFim" min="1" max="176" inputmode="numeric">
+              </div>
+            </div>
+            <div class="ref-preview" id="ref-preview"></div>
+          </fieldset>
+
+          <div>
+            <label for="explicacao">Explicação mostrada após a resposta <span class="hint" id="exp-count"></span></label>
+            <textarea id="explicacao" rows="3" maxlength="600" placeholder="Explique a resposta com suas palavras."></textarea>
+          </div>
+
+          <div>
+            <label for="tema">Termo para "Pesquisar o assunto" no jw.org <span class="hint">(opcional)</span></label>
+            <input type="text" id="tema" maxlength="80" placeholder="Ex.: Noé arca">
+            <div class="hint" id="tema-preview" style="margin-top:6px"></div>
+          </div>
+
+          <div class="error" id="err"></div>
+          <div class="row">
+            <button type="submit" id="save">Salvar</button>
+            <button type="button" class="ghost" id="cancel">Cancelar</button>
+            <span class="spacer"></span>
+            <button type="button" class="ghost danger hidden" id="delete">Excluir</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/common.js"></script>
+  <script src="/books.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
