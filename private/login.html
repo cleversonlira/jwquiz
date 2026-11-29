@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1b2d">
+  <meta name="robots" content="noindex">
+  <title>Entrar · Quiz Bíblico</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%96%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <form class="login-card" id="login" novalidate>
+      <div class="login-icon" aria-hidden="true">📖</div>
+      <div class="login-brand"><b>Quiz Bíblico</b> · ao vivo</div>
+      <h1 id="title">Área do apresentador</h1>
+      <p class="muted" id="subtitle">Digite a senha para criar e conduzir as partidas.</p>
+
+      <label for="password">Senha</label>
+      <div class="pw-field">
+        <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+        <button type="button" class="pw-toggle" id="toggle" aria-label="Mostrar senha" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+        </button>
+      </div>
+      <div class="error" id="err" role="alert"></div>
+
+      <button class="block" type="submit" id="submit">Entrar</button>
+
+      <a class="login-back" href="/">Vai jogar? Entre com o código da sala&nbsp;→</a>
+    </form>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const next = params.get('next') === '/admin' ? '/admin' : '/host';
+    if (next === '/admin') {
+      document.getElementById('title').textContent = 'Cadastro de perguntas';
+      document.getElementById('subtitle').textContent = 'Digite a senha para criar e editar as perguntas do quiz.';
+    }
+
+    const form = document.getElementById('login');
+    const input = document.getElementById('password');
+    const err = document.getElementById('err');
+    const submit = document.getElementById('submit');
+    const toggle = document.getElementById('toggle');
+
+    toggle.addEventListener('click', () => {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(show));
+      toggle.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+      input.focus();
+    });
+
+    input.addEventListener('input', () => { err.textContent = ''; input.removeAttribute('aria-invalid'); form.classList.remove('shake'); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!input.value) { err.textContent = 'Digite a senha.'; input.focus(); return; }
+      submit.disabled = true;
+      submit.textContent = 'Entrando…';
+      try {
+        const res = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: input.value, next }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (data.ok) return location.replace(data.next);
+        err.textContent = data.error || 'Não foi possível entrar.';
+        input.setAttribute('aria-invalid', 'true');
+      } catch {
+        err.textContent = 'Sem conexão com o servidor.';
+      }
+      submit.disabled = false;
+      submit.textContent = 'Entrar';
+      form.classList.remove('shake');
+      void form.offsetWidth; // reinicia a animação
+      form.classList.add('shake');
+      input.select();
+    });
+  </script>
+</body>
+</html>
