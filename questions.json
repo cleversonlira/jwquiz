@@ -1,0 +1,1972 @@
+[
+  {
+    "id": "c274fd503eac",
+    "pergunta": "Qual é o nome pessoal de Deus, segundo a Bíblia?",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jeová",
+      "Senhor",
+      "Altíssimo",
+      "Elohim"
+    ],
+    "correta": 0,
+    "explicacao": "O Salmo 83:18 diz que o nome de Deus é Jeová e que só ele é o Altíssimo sobre toda a terra.",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 83,
+      "versiculo": 18,
+      "texto": "Salmo 83:18"
+    },
+    "tema": "nome de Deus Jeová"
+  },
+  {
+    "id": "a79510f481d5",
+    "pergunta": "Quantas pessoas foram salvas na arca durante o Dilúvio?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "2",
+      "8",
+      "12",
+      "40"
+    ],
+    "correta": 1,
+    "explicacao": "Noé, sua esposa, seus três filhos e as esposas deles: oito pessoas ao todo.",
+    "referencia": {
+      "livro": 60,
+      "capitulo": 3,
+      "versiculo": 20,
+      "texto": "1 Pedro 3:20"
+    },
+    "tema": "Noé arca Dilúvio"
+  },
+  {
+    "id": "3a325c6efbd5",
+    "pergunta": "Por quantos dias e noites choveu no Dilúvio?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "7",
+      "12",
+      "40",
+      "150"
+    ],
+    "correta": 2,
+    "explicacao": "A chuva caiu sobre a terra por 40 dias e 40 noites.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 7,
+      "versiculo": 12,
+      "texto": "Gênesis 7:12"
+    },
+    "tema": "Dilúvio"
+  },
+  {
+    "id": "50c62e4c0793",
+    "pergunta": "O que Jeová prometeu ao colocar o arco-íris nas nuvens?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Que haveria colheitas fartas",
+      "Que nunca mais destruiria toda a carne com um dilúvio",
+      "Que Noé viveria para sempre",
+      "Que a arca seria preservada"
+    ],
+    "correta": 1,
+    "explicacao": "O arco-íris foi o sinal do pacto de Jeová de que nunca mais um dilúvio destruiria toda a carne.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 9,
+      "versiculo": 13,
+      "versiculoFim": 15,
+      "texto": "Gênesis 9:13-15"
+    },
+    "tema": "pacto arco-íris"
+  },
+  {
+    "id": "2db73a834b13",
+    "pergunta": "Qual era o nome da esposa de Abraão?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Rebeca",
+      "Raquel",
+      "Sara",
+      "Lia"
+    ],
+    "correta": 2,
+    "explicacao": "Deus mudou o nome de Sarai para Sara, que se tornou mãe de Isaque.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 17,
+      "versiculo": 15,
+      "texto": "Gênesis 17:15"
+    },
+    "tema": "Sara esposa de Abraão"
+  },
+  {
+    "id": "b5467ff25eb4",
+    "pergunta": "Quem Jeová enviou para tirar os israelitas do Egito?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Josué",
+      "Moisés",
+      "Arão",
+      "José"
+    ],
+    "correta": 1,
+    "explicacao": "Na sarça ardente, Jeová enviou Moisés ao Faraó para tirar Seu povo do Egito.",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 3,
+      "versiculo": 10,
+      "texto": "Êxodo 3:10"
+    },
+    "tema": "Moisés Êxodo"
+  },
+  {
+    "id": "ecb0459b5de4",
+    "pergunta": "Em que monte Moisés recebeu as tábuas com os Dez Mandamentos?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Monte Carmelo",
+      "Monte Ararate",
+      "Monte Sinai",
+      "Monte das Oliveiras"
+    ],
+    "correta": 2,
+    "explicacao": "No monte Sinai, Jeová deu a Moisés as duas tábuas do Testemunho, escritas pelo dedo de Deus.",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 31,
+      "versiculo": 18,
+      "texto": "Êxodo 31:18"
+    },
+    "tema": "Dez Mandamentos monte Sinai"
+  },
+  {
+    "id": "2fc8594c7042",
+    "pergunta": "Que moabita disse: \"O teu povo será o meu povo, e o teu Deus, o meu Deus\"?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Rute",
+      "Noemi",
+      "Orfa",
+      "Raabe"
+    ],
+    "correta": 0,
+    "explicacao": "Rute disse essas palavras à sua sogra, Noemi, mostrando lealdade a ela e a Jeová.",
+    "referencia": {
+      "livro": 8,
+      "capitulo": 1,
+      "versiculo": 16,
+      "texto": "Rute 1:16"
+    },
+    "tema": "Rute lealdade"
+  },
+  {
+    "id": "0f97d0a28564",
+    "pergunta": "Quem derrotou o gigante Golias?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Saul",
+      "Jônatas",
+      "Sansão",
+      "Davi"
+    ],
+    "correta": 3,
+    "explicacao": "O jovem Davi derrotou Golias com uma funda e uma pedra, confiando em Jeová.",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 17,
+      "versiculo": 49,
+      "versiculoFim": 50,
+      "texto": "1 Samuel 17:49, 50"
+    },
+    "tema": "Davi Golias"
+  },
+  {
+    "id": "53033068105a",
+    "pergunta": "O que o rei Salomão pediu a Jeová?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Riquezas",
+      "Vida longa",
+      "Um coração obediente e sabedoria",
+      "Vitória sobre os inimigos"
+    ],
+    "correta": 2,
+    "explicacao": "Salomão pediu um coração obediente para julgar o povo e discernir entre o bem e o mal.",
+    "referencia": {
+      "livro": 11,
+      "capitulo": 3,
+      "versiculo": 9,
+      "texto": "1 Reis 3:9"
+    },
+    "tema": "Salomão sabedoria"
+  },
+  {
+    "id": "c263bc2dce25",
+    "pergunta": "Quem foi lançado na cova dos leões por continuar orando a Deus?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Daniel",
+      "Jeremias",
+      "Ezequiel",
+      "Neemias"
+    ],
+    "correta": 0,
+    "explicacao": "Daniel continuou orando a Jeová apesar da proibição e foi lançado na cova dos leões, mas Deus o protegeu.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 6,
+      "versiculo": 16,
+      "texto": "Daniel 6:16"
+    },
+    "tema": "Daniel cova dos leões"
+  },
+  {
+    "id": "0187a49bea79",
+    "pergunta": "Que profeta foi engolido por um grande peixe?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Elias",
+      "Jonas",
+      "Eliseu",
+      "Amós"
+    ],
+    "correta": 1,
+    "explicacao": "Jonas ficou no ventre do peixe por três dias e três noites.",
+    "referencia": {
+      "livro": 32,
+      "capitulo": 1,
+      "versiculo": 17,
+      "texto": "Jonas 1:17"
+    },
+    "tema": "Jonas"
+  },
+  {
+    "id": "8a71fc6bb3ff",
+    "pergunta": "Em que cidade Jesus nasceu?",
+    "categoria": "Lugares",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Nazaré",
+      "Jerusalém",
+      "Belém",
+      "Cafarnaum"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus nasceu em Belém da Judeia, como havia sido profetizado.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 2,
+      "versiculo": 1,
+      "texto": "Mateus 2:1"
+    },
+    "tema": "nascimento de Jesus Belém"
+  },
+  {
+    "id": "4a76b9790428",
+    "pergunta": "Qual foi o primeiro milagre de Jesus?",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Curou um cego",
+      "Andou sobre a água",
+      "Transformou água em vinho",
+      "Multiplicou pães e peixes"
+    ],
+    "correta": 2,
+    "explicacao": "Numa festa de casamento em Caná da Galileia, Jesus transformou água em vinho.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 2,
+      "versiculo": 1,
+      "versiculoFim": 11,
+      "texto": "João 2:1-11"
+    },
+    "tema": "milagres de Jesus Caná"
+  },
+  {
+    "id": "f9397bdde4f1",
+    "pergunta": "Quantos apóstolos Jesus escolheu?",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "7",
+      "10",
+      "12",
+      "70"
+    ],
+    "correta": 2,
+    "explicacao": "Depois de passar a noite orando, Jesus escolheu 12 discípulos, a quem chamou de apóstolos.",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 6,
+      "versiculo": 12,
+      "versiculoFim": 13,
+      "texto": "Lucas 6:12, 13"
+    },
+    "tema": "doze apóstolos"
+  },
+  {
+    "id": "e26c15ef5a16",
+    "pergunta": "Segundo Jesus, qual é o maior mandamento?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Não matar",
+      "Guardar o sábado",
+      "Amar a Jeová de todo o coração, alma e mente",
+      "Honrar pai e mãe"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus disse que o maior e primeiro mandamento é amar a Jeová de todo o coração, de toda a alma e de toda a mente.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 22,
+      "versiculo": 37,
+      "versiculoFim": 38,
+      "texto": "Mateus 22:37, 38"
+    },
+    "tema": "maior mandamento amor a Deus"
+  },
+  {
+    "id": "922f10edb15e",
+    "pergunta": "Quem traiu Jesus por 30 moedas de prata?",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Pedro",
+      "Tomé",
+      "Judas Iscariotes",
+      "Pilatos"
+    ],
+    "correta": 2,
+    "explicacao": "Judas Iscariotes combinou com os principais sacerdotes entregar Jesus por 30 moedas de prata.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 26,
+      "versiculo": 14,
+      "versiculoFim": 16,
+      "texto": "Mateus 26:14-16"
+    },
+    "tema": "Judas traição"
+  },
+  {
+    "id": "991a788f01bf",
+    "pergunta": "Que apóstolo negou conhecer Jesus três vezes?",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "João",
+      "Pedro",
+      "André",
+      "Tiago"
+    ],
+    "correta": 1,
+    "explicacao": "Pedro negou Jesus três vezes antes de o galo cantar, e depois chorou amargamente.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 26,
+      "versiculo": 69,
+      "versiculoFim": 75,
+      "texto": "Mateus 26:69-75"
+    },
+    "tema": "Pedro negou Jesus"
+  },
+  {
+    "id": "39245b980303",
+    "pergunta": "Quem foi apedrejado e se tornou o primeiro mártir cristão mencionado na Bíblia?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Estêvão",
+      "Tiago",
+      "Filipe",
+      "Barnabé"
+    ],
+    "correta": 0,
+    "explicacao": "Estêvão foi apedrejado e, ao morrer, pediu que Jeová não levasse aquele pecado em conta contra os que o matavam.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 7,
+      "versiculo": 59,
+      "versiculoFim": 60,
+      "texto": "Atos 7:59, 60"
+    },
+    "tema": "Estêvão"
+  },
+  {
+    "id": "e854b005aad4",
+    "pergunta": "Quem ficou cego a caminho de Damasco ao ver uma luz do céu?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Barnabé",
+      "Saulo",
+      "Silas",
+      "Timóteo"
+    ],
+    "correta": 1,
+    "explicacao": "Saulo, que depois ficou conhecido como o apóstolo Paulo, ficou cego por três dias.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 9,
+      "versiculo": 3,
+      "versiculoFim": 9,
+      "texto": "Atos 9:3-9"
+    },
+    "tema": "conversão de Saulo Paulo"
+  },
+  {
+    "id": "456f06e9c62a",
+    "pergunta": "Qual era a profissão de Lucas, companheiro de Paulo?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Pescador",
+      "Cobrador de impostos",
+      "Médico",
+      "Fabricante de tendas"
+    ],
+    "correta": 2,
+    "explicacao": "Paulo chamou Lucas de \"o amado médico\".",
+    "referencia": {
+      "livro": 51,
+      "capitulo": 4,
+      "versiculo": 14,
+      "texto": "Colossenses 4:14"
+    },
+    "tema": "Lucas médico"
+  },
+  {
+    "id": "f4841c97f3d5",
+    "pergunta": "Quantos anos viveu Metusalém?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "777",
+      "930",
+      "950",
+      "969"
+    ],
+    "correta": 3,
+    "explicacao": "Metusalém viveu 969 anos, a maior idade registrada na Bíblia. Os outros números são as idades de Lameque (777), Adão (930) e Noé (950).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 5,
+      "versiculo": 27,
+      "texto": "Gênesis 5:27"
+    },
+    "tema": "Metusalém"
+  },
+  {
+    "id": "b415c9679589",
+    "pergunta": "Quantos anos Abraão tinha quando seu filho Isaque nasceu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "75",
+      "90",
+      "99",
+      "100"
+    ],
+    "correta": 3,
+    "explicacao": "Abraão tinha 100 anos quando Isaque nasceu, cumprindo a promessa de Jeová.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 21,
+      "versiculo": 5,
+      "texto": "Gênesis 21:5"
+    },
+    "tema": "Abraão Isaque nascimento"
+  },
+  {
+    "id": "1958af26b356",
+    "pergunta": "Qual era o nome da irmã de Moisés e Arão, chamada de profetisa?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Zípora",
+      "Miriã",
+      "Joquebede",
+      "Débora"
+    ],
+    "correta": 1,
+    "explicacao": "Depois da travessia do mar Vermelho, Miriã, a profetisa, irmã de Arão, liderou as mulheres num cântico a Jeová.",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 15,
+      "versiculo": 20,
+      "texto": "Êxodo 15:20"
+    },
+    "tema": "Miriã"
+  },
+  {
+    "id": "174386dfcca8",
+    "pergunta": "Que profetisa julgava Israel na época de Baraque?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Jael",
+      "Hulda",
+      "Débora",
+      "Ana"
+    ],
+    "correta": 2,
+    "explicacao": "Débora, uma profetisa, julgava Israel e chamou Baraque para lutar contra o exército de Sísera.",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 4,
+      "versiculo": 4,
+      "texto": "Juízes 4:4"
+    },
+    "tema": "Débora Baraque"
+  },
+  {
+    "id": "e04a5335f2de",
+    "pergunta": "Que juiz de Israel derrotou os midianitas com apenas 300 homens?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Sansão",
+      "Gideão",
+      "Jefté",
+      "Otniel"
+    ],
+    "correta": 1,
+    "explicacao": "Jeová reduziu o exército de Gideão a 300 homens para que ficasse claro que a vitória vinha Dele.",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 7,
+      "versiculo": 7,
+      "texto": "Juízes 7:7"
+    },
+    "tema": "Gideão 300 homens"
+  },
+  {
+    "id": "091ce8adfdf8",
+    "pergunta": "O menino Samuel servia a Jeová diante de qual sacerdote?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Arão",
+      "Zadoque",
+      "Abiatar",
+      "Eli"
+    ],
+    "correta": 3,
+    "explicacao": "O menino Samuel servia a Jeová diante do sacerdote Eli, no tabernáculo em Silo.",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 3,
+      "versiculo": 1,
+      "texto": "1 Samuel 3:1"
+    },
+    "tema": "Samuel Eli"
+  },
+  {
+    "id": "50f1dc18397c",
+    "pergunta": "Qual era o nome do pai de Davi?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Boaz",
+      "Obede",
+      "Jessé",
+      "Elcana"
+    ],
+    "correta": 2,
+    "explicacao": "Jeová enviou Samuel a Jessé, o belemita, porque tinha escolhido um dos filhos dele como rei: Davi.",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 16,
+      "versiculo": 1,
+      "texto": "1 Samuel 16:1"
+    },
+    "tema": "Jessé pai de Davi"
+  },
+  {
+    "id": "0fc79aed76fb",
+    "pergunta": "Que profeta Jeová enviou para repreender Davi depois do pecado com Bate-Seba?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Gade",
+      "Natã",
+      "Samuel",
+      "Elias"
+    ],
+    "correta": 1,
+    "explicacao": "O profeta Natã contou a Davi a ilustração da cordeirinha do homem pobre e depois disse: \"O senhor é o homem!\"",
+    "referencia": {
+      "livro": 10,
+      "capitulo": 12,
+      "versiculo": 7,
+      "texto": "2 Samuel 12:7"
+    },
+    "tema": "Natã Davi"
+  },
+  {
+    "id": "73caf54a395c",
+    "pergunta": "Que profeta subiu aos céus num vendaval, enquanto Eliseu observava?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Elias",
+      "Enoque",
+      "Isaías",
+      "Samuel"
+    ],
+    "correta": 0,
+    "explicacao": "Um carro de fogo separou Elias de Eliseu, e Elias subiu aos céus num vendaval. Eliseu então continuou a obra de profeta.",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 2,
+      "versiculo": 11,
+      "texto": "2 Reis 2:11"
+    },
+    "tema": "Elias Eliseu vendaval"
+  },
+  {
+    "id": "1aa8fb2af318",
+    "pergunta": "Que rei de Judá começou a reinar com apenas 8 anos e depois limpou o país da adoração falsa?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Joás",
+      "Ezequias",
+      "Uzias",
+      "Josias"
+    ],
+    "correta": 3,
+    "explicacao": "Josias tinha 8 anos quando se tornou rei e fez o que era certo aos olhos de Jeová.",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 22,
+      "versiculo": 1,
+      "texto": "2 Reis 22:1"
+    },
+    "tema": "rei Josias"
+  },
+  {
+    "id": "3aaa9d175f20",
+    "pergunta": "Que rei da Babilônia viu uma mão escrever na parede durante um banquete?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Nabucodonosor",
+      "Belsazar",
+      "Dario",
+      "Ciro"
+    ],
+    "correta": 1,
+    "explicacao": "Durante o banquete do rei Belsazar, apareceram dedos de mão humana que escreveram na parede. Daniel interpretou a mensagem.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 5,
+      "versiculo": 5,
+      "texto": "Daniel 5:5"
+    },
+    "tema": "Belsazar escrita na parede"
+  },
+  {
+    "id": "feffbe367a98",
+    "pergunta": "Que rei persa foi mencionado por nome numa profecia de Isaías, muito antes de nascer?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Dario",
+      "Artaxerxes",
+      "Ciro",
+      "Assuero"
+    ],
+    "correta": 2,
+    "explicacao": "Isaías profetizou que Ciro seria usado por Jeová para conquistar nações e libertar o Seu povo.",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 45,
+      "versiculo": 1,
+      "texto": "Isaías 45:1"
+    },
+    "tema": "Ciro profecia Isaías"
+  },
+  {
+    "id": "f1060183d7e9",
+    "pergunta": "Que profeta predisse que o Messias viria de Belém?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Isaías",
+      "Jeremias",
+      "Zacarias",
+      "Miqueias"
+    ],
+    "correta": 3,
+    "explicacao": "Miqueias profetizou que de Belém Efrata sairia aquele que seria governante em Israel.",
+    "referencia": {
+      "livro": 33,
+      "capitulo": 5,
+      "versiculo": 2,
+      "texto": "Miqueias 5:2"
+    },
+    "tema": "profecia Belém Messias"
+  },
+  {
+    "id": "aecd91457c71",
+    "pergunta": "Qual é o último livro das Escrituras Hebraicas?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Zacarias",
+      "Malaquias",
+      "Daniel",
+      "Neemias"
+    ],
+    "correta": 1,
+    "explicacao": "Malaquias é o último livro das Escrituras Hebraicas. Em seguida vem Mateus, o primeiro das Escrituras Gregas Cristãs.",
+    "referencia": {
+      "livro": 39,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Malaquias 1:1"
+    },
+    "tema": "livro de Malaquias"
+  },
+  {
+    "id": "0b2f870b6ea7",
+    "pergunta": "Qual era o nome do pai de João Batista?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Zebedeu",
+      "Simeão",
+      "Zacarias",
+      "José"
+    ],
+    "correta": 2,
+    "explicacao": "Um anjo disse ao sacerdote Zacarias que sua esposa, Elisabete, teria um filho chamado João.",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 1,
+      "versiculo": 13,
+      "texto": "Lucas 1:13"
+    },
+    "tema": "Zacarias Elisabete João Batista"
+  },
+  {
+    "id": "babffdcb07d6",
+    "pergunta": "Qual era o nome do escravo do sumo sacerdote que teve a orelha cortada por Pedro?",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Malco",
+      "Barrabás",
+      "Cleopas",
+      "Caifás"
+    ],
+    "correta": 0,
+    "explicacao": "Quando prenderam Jesus, Pedro cortou a orelha direita de Malco, escravo do sumo sacerdote.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 18,
+      "versiculo": 10,
+      "texto": "João 18:10"
+    },
+    "tema": "Malco"
+  },
+  {
+    "id": "84d6379a4919",
+    "pergunta": "Quem foi escolhido para substituir Judas Iscariotes como apóstolo?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Barsabás",
+      "Barnabé",
+      "Matias",
+      "Silas"
+    ],
+    "correta": 2,
+    "explicacao": "Depois de orarem, os discípulos lançaram sortes entre José Barsabás e Matias, e a sorte caiu em Matias.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 1,
+      "versiculo": 26,
+      "texto": "Atos 1:26"
+    },
+    "tema": "Matias apóstolo"
+  },
+  {
+    "id": "2d723ee7d27a",
+    "pergunta": "Que discípula de Jope, conhecida por suas boas ações, foi ressuscitada por Pedro?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Lídia",
+      "Tabita",
+      "Priscila",
+      "Febe"
+    ],
+    "correta": 1,
+    "explicacao": "Tabita, também chamada Dorcas, fazia muitas boas obras e ajudava os pobres. Pedro orou, e ela voltou a viver.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 9,
+      "versiculo": 36,
+      "versiculoFim": 41,
+      "texto": "Atos 9:36-41"
+    },
+    "tema": "Tabita Dorcas"
+  },
+  {
+    "id": "5592f12a3529",
+    "pergunta": "Em que ilha Paulo ficou depois de um naufrágio, e foi picado por uma víbora sem sofrer dano?",
+    "categoria": "Lugares",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Creta",
+      "Chipre",
+      "Malta",
+      "Rodes"
+    ],
+    "correta": 2,
+    "explicacao": "Depois do naufrágio, Paulo chegou à ilha de Malta. Uma víbora se prendeu à sua mão, mas ele não sofreu nenhum mal.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 28,
+      "versiculo": 1,
+      "versiculoFim": 5,
+      "texto": "Atos 28:1-5"
+    },
+    "tema": "Paulo Malta víbora"
+  },
+  {
+    "id": "7f288bc5ef46",
+    "pergunta": "Em que ilha o apóstolo João estava quando recebeu a revelação?",
+    "categoria": "Lugares",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Patmos",
+      "Malta",
+      "Chipre",
+      "Creta"
+    ],
+    "correta": 0,
+    "explicacao": "João estava na ilha de Patmos por ter falado a respeito de Deus e dado testemunho sobre Jesus.",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 1,
+      "versiculo": 9,
+      "texto": "Apocalipse 1:9"
+    },
+    "tema": "João Patmos"
+  },
+  {
+    "id": "ab7582460c69",
+    "pergunta": "Segundo 1 João 4:8, Deus é…",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Poder",
+      "Amor",
+      "Justiça",
+      "Sabedoria"
+    ],
+    "correta": 1,
+    "explicacao": "A Bíblia diz que \"Deus é amor\". Ele tem poder, justiça e sabedoria, mas o amor é a sua qualidade principal.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 4,
+      "versiculo": 8,
+      "texto": "1 João 4:8"
+    },
+    "tema": "Deus é amor"
+  },
+  {
+    "id": "9edfb6dc0164",
+    "pergunta": "Segundo Jesus, como todos saberiam quem são os seus discípulos?",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Pelas roupas que usam",
+      "Pelos milagres que fazem",
+      "Pelo amor que têm entre si",
+      "Pelos templos que constroem"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus disse: \"Por meio disto todos saberão que vocês são meus discípulos: se tiverem amor entre si.\"",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 13,
+      "versiculo": 35,
+      "texto": "João 13:35"
+    },
+    "tema": "amor entre os discípulos"
+  },
+  {
+    "id": "985d057b2b0a",
+    "pergunta": "Segundo o Salmo 37:29, o que acontecerá com os justos?",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Irão todos para o céu",
+      "Possuirão a terra e viverão nela para sempre",
+      "Reencarnarão em outra vida",
+      "Dormirão para sempre"
+    ],
+    "correta": 1,
+    "explicacao": "O salmo diz: \"Os justos possuirão a terra e viverão nela para sempre.\"",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 37,
+      "versiculo": 29,
+      "texto": "Salmo 37:29"
+    },
+    "tema": "viver para sempre na terra"
+  },
+  {
+    "id": "d2b3bf8fe033",
+    "pergunta": "Segundo Romanos 6:23, qual é o salário pago pelo pecado?",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "A doença",
+      "A pobreza",
+      "A morte",
+      "O sofrimento eterno"
+    ],
+    "correta": 2,
+    "explicacao": "\"O salário pago pelo pecado é a morte, mas a dádiva que Deus dá é a vida eterna por Cristo Jesus.\"",
+    "referencia": {
+      "livro": 45,
+      "capitulo": 6,
+      "versiculo": 23,
+      "texto": "Romanos 6:23"
+    },
+    "tema": "salário do pecado"
+  },
+  {
+    "id": "fa24a81cbbf1",
+    "pergunta": "Segundo João 3:16, o que Deus fez por amar tanto o mundo?",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Deu o seu Filho unigênito",
+      "Enviou um dilúvio",
+      "Escreveu os Dez Mandamentos",
+      "Criou os anjos"
+    ],
+    "correta": 0,
+    "explicacao": "Deus deu o seu Filho unigênito, para que todo aquele que nele exercer fé não seja destruído, mas tenha vida eterna.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 3,
+      "versiculo": 16,
+      "texto": "João 3:16"
+    },
+    "tema": "João 3:16 amor de Deus"
+  },
+  {
+    "id": "59ef6fd23fec",
+    "pergunta": "Segundo Eclesiastes 9:5, qual é a condição dos mortos?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Estão conscientes em outro lugar",
+      "Não sabem absolutamente nada",
+      "Sofrem por seus erros",
+      "Observam os vivos"
+    ],
+    "correta": 1,
+    "explicacao": "\"Os vivos sabem que morrerão, mas os mortos não sabem absolutamente nada.\" A morte é como um sono profundo.",
+    "referencia": {
+      "livro": 21,
+      "capitulo": 9,
+      "versiculo": 5,
+      "texto": "Eclesiastes 9:5"
+    },
+    "tema": "condição dos mortos"
+  },
+  {
+    "id": "5ff86486678d",
+    "pergunta": "Segundo Atos 24:15, que esperança existe para os que morreram?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "A reencarnação",
+      "A ressurreição de justos e de injustos",
+      "A imortalidade da alma",
+      "Nenhuma esperança"
+    ],
+    "correta": 1,
+    "explicacao": "Paulo disse que tinha esperança em Deus \"de que haverá uma ressurreição tanto de justos como de injustos\".",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 24,
+      "versiculo": 15,
+      "texto": "Atos 24:15"
+    },
+    "tema": "ressurreição"
+  },
+  {
+    "id": "56f9cf630136",
+    "pergunta": "Na oração-modelo, qual foi o primeiro pedido que Jesus ensinou?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "O pão de cada dia",
+      "O perdão das dívidas",
+      "Que o nome de Deus seja santificado",
+      "Proteção contra o Maligno"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus ensinou: \"Pai nosso, que estás nos céus, santificado seja o teu nome.\" Os outros pedidos vêm depois.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 6,
+      "versiculo": 9,
+      "versiculoFim": 13,
+      "texto": "Mateus 6:9-13"
+    },
+    "tema": "oração-modelo Pai Nosso"
+  },
+  {
+    "id": "6f1cb54ac808",
+    "pergunta": "Segundo Mateus 20:28, para que o Filho do Homem veio?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Para ser servido como rei",
+      "Para servir e dar a sua vida como resgate",
+      "Para julgar as nações imediatamente",
+      "Para fundar uma cidade santa"
+    ],
+    "correta": 1,
+    "explicacao": "Jesus veio \"não para ser servido, mas para servir e dar a sua vida como resgate em troca de muitos\".",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 20,
+      "versiculo": 28,
+      "texto": "Mateus 20:28"
+    },
+    "tema": "resgate de Jesus"
+  },
+  {
+    "id": "b76bb4f18551",
+    "pergunta": "Segundo Tiago 4:8, o que acontece quando nos achegamos a Deus?",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Ele se achega a nós",
+      "Ficamos livres de todos os problemas",
+      "Ficamos ricos",
+      "Passamos a ver anjos"
+    ],
+    "correta": 0,
+    "explicacao": "\"Acheguem-se a Deus, e ele se achegará a vocês.\" É possível ter uma amizade achegada com Jeová.",
+    "referencia": {
+      "livro": 59,
+      "capitulo": 4,
+      "versiculo": 8,
+      "texto": "Tiago 4:8"
+    },
+    "tema": "achegar-se a Deus"
+  },
+  {
+    "id": "24920afa1e15",
+    "pergunta": "Segundo 1 João 5:19, o mundo inteiro está no poder de quem?",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Dos governos humanos",
+      "Dos anjos fiéis",
+      "Do Maligno",
+      "Do acaso"
+    ],
+    "correta": 2,
+    "explicacao": "\"Sabemos que nos originamos de Deus, mas o mundo inteiro está no poder do Maligno\", isto é, de Satanás.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 5,
+      "versiculo": 19,
+      "texto": "1 João 5:19"
+    },
+    "tema": "mundo no poder do Maligno"
+  },
+  {
+    "id": "bbe0e6899318",
+    "pergunta": "Segundo João 17:3, o que significa vida eterna?",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Nunca ficar doente",
+      "Conhecer o único Deus verdadeiro e Jesus Cristo",
+      "Fazer muitas boas obras",
+      "Ler a Bíblia inteira"
+    ],
+    "correta": 1,
+    "explicacao": "Jesus orou: \"Isto significa vida eterna: que conheçam a ti, o único Deus verdadeiro, e àquele que tu enviaste, Jesus Cristo.\"",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 17,
+      "versiculo": 3,
+      "texto": "João 17:3"
+    },
+    "tema": "conhecer a Deus vida eterna"
+  },
+  {
+    "id": "8bd88fd07883",
+    "pergunta": "Segundo Mateus 24:14, o que seria pregado em toda a terra habitada antes do fim?",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "As leis de Moisés",
+      "As boas novas do Reino",
+      "Os Dez Mandamentos",
+      "A história de Israel"
+    ],
+    "correta": 1,
+    "explicacao": "\"Estas boas novas do Reino serão pregadas em toda a terra habitada, em testemunho a todas as nações, e então virá o fim.\"",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 24,
+      "versiculo": 14,
+      "texto": "Mateus 24:14"
+    },
+    "tema": "pregação boas novas do Reino"
+  },
+  {
+    "id": "e407ea2db91b",
+    "pergunta": "Quais destas coisas Jesus mencionou como parte do sinal da sua presença?",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Guerras, falta de alimentos e terremotos",
+      "Paz mundial e prosperidade",
+      "O fim de todas as doenças",
+      "Um eclipse por ano"
+    ],
+    "correta": 0,
+    "explicacao": "Jesus disse: \"Nação se levantará contra nação e reino contra reino; haverá falta de alimentos e terremotos num lugar após outro.\"",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 24,
+      "versiculo": 7,
+      "texto": "Mateus 24:7"
+    },
+    "tema": "sinal dos últimos dias"
+  },
+  {
+    "id": "805e4e503b7d",
+    "pergunta": "Segundo Apocalipse 21:4, o que não existirá mais quando Deus cumprir suas promessas?",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Morte, tristeza, choro e dor",
+      "Dia e noite",
+      "Animais e plantas",
+      "Trabalho e descanso"
+    ],
+    "correta": 0,
+    "explicacao": "Deus \"enxugará dos seus olhos toda lágrima, e não haverá mais morte, nem haverá mais tristeza, nem choro, nem dor\".",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 21,
+      "versiculo": 4,
+      "texto": "Apocalipse 21:4"
+    },
+    "tema": "promessa sem morte nem dor"
+  },
+  {
+    "id": "8b0324649ce8",
+    "pergunta": "Como Paulo descreveu os \"últimos dias\" em 2 Timóteo 3:1?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Dias de paz e segurança",
+      "Tempos críticos, difíceis de suportar",
+      "Uma época de grande religiosidade",
+      "Tempos de pouca gente na terra"
+    ],
+    "correta": 1,
+    "explicacao": "\"Nos últimos dias haverá tempos críticos, difíceis de suportar.\" Os versículos seguintes descrevem como as pessoas seriam.",
+    "referencia": {
+      "livro": 55,
+      "capitulo": 3,
+      "versiculo": 1,
+      "versiculoFim": 5,
+      "texto": "2 Timóteo 3:1-5"
+    },
+    "tema": "últimos dias"
+  },
+  {
+    "id": "a3d114161507",
+    "pergunta": "Segundo Isaías 2:4, em que as nações transformarão as suas espadas?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Em coroas",
+      "Em arados",
+      "Em moedas",
+      "Em lanças"
+    ],
+    "correta": 1,
+    "explicacao": "\"Eles transformarão as suas espadas em arados, e as suas lanças em podadeiras. [...] Nem aprenderão mais a guerra.\"",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 2,
+      "versiculo": 4,
+      "texto": "Isaías 2:4"
+    },
+    "tema": "espadas em arados paz"
+  },
+  {
+    "id": "e6deeda4a1fc",
+    "pergunta": "Segundo Daniel 2:44, o que o Deus do céu estabelecerá?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Um novo templo em Jerusalém",
+      "Um reino que jamais será destruído",
+      "Uma aliança entre as nações",
+      "Um governo humano mundial"
+    ],
+    "correta": 1,
+    "explicacao": "\"O Deus do céu estabelecerá um reino que jamais será destruído. [...] Vai esmigalhar e pôr um fim a todos esses reinos, e somente ele permanecerá para sempre.\"",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 2,
+      "versiculo": 44,
+      "texto": "Daniel 2:44"
+    },
+    "tema": "Reino de Deus Daniel 2:44"
+  },
+  {
+    "id": "209c93bc1624",
+    "pergunta": "Segundo Isaías 33:24, que frase nenhum habitante dirá?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "\"Estou com fome.\"",
+      "\"Estou doente.\"",
+      "\"Estou cansado.\"",
+      "\"Estou com medo.\""
+    ],
+    "correta": 1,
+    "explicacao": "\"E nenhum habitante dirá: 'Estou doente.'\" Deus promete acabar com as doenças.",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 33,
+      "versiculo": 24,
+      "texto": "Isaías 33:24"
+    },
+    "tema": "fim das doenças"
+  },
+  {
+    "id": "3cd56326e6ee",
+    "pergunta": "Na primeira profecia da Bíblia, o que o descendente da mulher faria à serpente?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Esmagaria a sua cabeça",
+      "Feriria o seu calcanhar",
+      "A expulsaria do jardim",
+      "Faria as pazes com ela"
+    ],
+    "correta": 0,
+    "explicacao": "Em Gênesis 3:15, Deus disse que o descendente da mulher esmagaria a cabeça da serpente, e a serpente feriria o calcanhar dele.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 3,
+      "versiculo": 15,
+      "texto": "Gênesis 3:15"
+    },
+    "tema": "Gênesis 3:15 descendente"
+  },
+  {
+    "id": "731a3eb807d9",
+    "pergunta": "Segundo Zacarias 9:9, como o rei viria até a filha de Sião?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Num carro de guerra",
+      "Montado num jumento",
+      "Montado num cavalo branco",
+      "Carregado numa liteira"
+    ],
+    "correta": 1,
+    "explicacao": "O rei viria \"humilde e montado num jumento\". A profecia se cumpriu quando Jesus entrou em Jerusalém (Mateus 21:4, 5).",
+    "referencia": {
+      "livro": 38,
+      "capitulo": 9,
+      "versiculo": 9,
+      "texto": "Zacarias 9:9"
+    },
+    "tema": "entrada triunfal jumento"
+  },
+  {
+    "id": "fffbe2779ecf",
+    "pergunta": "Segundo Zacarias 11:12, qual foi o salário pago ao pastor?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "10 peças de ouro",
+      "30 peças de prata",
+      "50 siclos de bronze",
+      "100 denários"
+    ],
+    "correta": 1,
+    "explicacao": "Pagaram ao pastor 30 peças de prata. Isso prefigurou o preço pelo qual Judas traiu Jesus (Mateus 26:15).",
+    "referencia": {
+      "livro": 38,
+      "capitulo": 11,
+      "versiculo": 12,
+      "texto": "Zacarias 11:12"
+    },
+    "tema": "30 peças de prata profecia"
+  },
+  {
+    "id": "a7a1fd759f05",
+    "pergunta": "Que profecia do Salmo 22:18 se cumpriu quando os soldados lançaram sortes sobre as roupas de Jesus?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "\"Repartem entre si as minhas roupas e lançam sortes sobre a minha vestimenta.\"",
+      "\"Nenhum dos seus ossos será quebrado.\"",
+      "\"Deram-me vinagre para beber.\"",
+      "\"Olharão para aquele a quem traspassaram.\""
+    ],
+    "correta": 0,
+    "explicacao": "Os soldados dividiram as roupas de Jesus e lançaram sortes sobre a vestimenta dele, cumprindo o Salmo 22:18 (João 19:23, 24).",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 22,
+      "versiculo": 18,
+      "texto": "Salmo 22:18"
+    },
+    "tema": "Salmo 22 roupas sortes"
+  },
+  {
+    "id": "dfae006b48f1",
+    "pergunta": "Na visão de Daniel, o bode peludo representava o rei de qual nação?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Babilônia",
+      "Média e Pérsia",
+      "Grécia",
+      "Roma"
+    ],
+    "correta": 2,
+    "explicacao": "O anjo explicou que o carneiro de dois chifres representava os reis da Média e da Pérsia, e o bode peludo, o rei da Grécia.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 8,
+      "versiculo": 20,
+      "versiculoFim": 21,
+      "texto": "Daniel 8:20, 21"
+    },
+    "tema": "Daniel 8 carneiro bode"
+  },
+  {
+    "id": "1717036072fb",
+    "pergunta": "Segundo Isaías 53:7, como o Messias foi levado?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Como um leão à caça",
+      "Como um cordeiro ao abate",
+      "Como um rei ao trono",
+      "Como um pássaro ao laço"
+    ],
+    "correta": 1,
+    "explicacao": "\"Foi levado como um cordeiro ao abate, [...] e ele não abriu a boca.\" Jesus ficou em silêncio diante dos acusadores (Mateus 27:12-14).",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 53,
+      "versiculo": 7,
+      "texto": "Isaías 53:7"
+    },
+    "tema": "Isaías 53 Messias"
+  },
+  {
+    "id": "36d262a2e8d3",
+    "pergunta": "Em que rio Jesus foi batizado por João?",
+    "categoria": "Lugares",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Nilo",
+      "Eufrates",
+      "Jordão",
+      "Tigre"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus foi da Galileia ao rio Jordão, ao encontro de João, para ser batizado por ele.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 3,
+      "versiculo": 13,
+      "texto": "Mateus 3:13"
+    },
+    "tema": "batismo de Jesus Jordão"
+  },
+  {
+    "id": "dc55f0593ad8",
+    "pergunta": "Em que cidade Jesus foi criado?",
+    "categoria": "Lugares",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Belém",
+      "Nazaré",
+      "Jerusalém",
+      "Cafarnaum"
+    ],
+    "correta": 1,
+    "explicacao": "Jesus nasceu em Belém, mas foi criado em Nazaré, na Galileia.",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 4,
+      "versiculo": 16,
+      "texto": "Lucas 4:16"
+    },
+    "tema": "Jesus Nazaré"
+  },
+  {
+    "id": "78b941ba53d6",
+    "pergunta": "Que cidade teve as muralhas derrubadas depois que os israelitas tocaram as buzinas e gritaram?",
+    "categoria": "Lugares",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jericó",
+      "Ai",
+      "Gaza",
+      "Hebrom"
+    ],
+    "correta": 0,
+    "explicacao": "Depois de marcharem ao redor de Jericó, os israelitas tocaram as buzinas e gritaram, e a muralha caiu por terra.",
+    "referencia": {
+      "livro": 6,
+      "capitulo": 6,
+      "versiculo": 20,
+      "texto": "Josué 6:20"
+    },
+    "tema": "Jericó muralhas"
+  },
+  {
+    "id": "8cadf3a88680",
+    "pergunta": "Sobre que cidades Jeová fez chover fogo e enxofre?",
+    "categoria": "Lugares",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Nínive e Babilônia",
+      "Sodoma e Gomorra",
+      "Tiro e Sídon",
+      "Jericó e Ai"
+    ],
+    "correta": 1,
+    "explicacao": "Jeová destruiu Sodoma e Gomorra por causa da grande maldade dos seus habitantes. Ló e suas filhas foram salvos.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 19,
+      "versiculo": 24,
+      "texto": "Gênesis 19:24"
+    },
+    "tema": "Sodoma e Gomorra"
+  },
+  {
+    "id": "1f88a1145c59",
+    "pergunta": "Onde a arca de Noé pousou depois do Dilúvio?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "No monte Sinai",
+      "No monte Carmelo",
+      "Nas montanhas de Ararate",
+      "No monte Sião"
+    ],
+    "correta": 2,
+    "explicacao": "No sétimo mês, no dia 17 do mês, a arca pousou nas montanhas de Ararate.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 8,
+      "versiculo": 4,
+      "texto": "Gênesis 8:4"
+    },
+    "tema": "arca Ararate"
+  },
+  {
+    "id": "5be3d7d285a1",
+    "pergunta": "De que cidade Abrão saiu com o pai, Tera, a caminho de Canaã?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Ur dos caldeus",
+      "Babilônia",
+      "Nínive",
+      "Damasco"
+    ],
+    "correta": 0,
+    "explicacao": "Tera, Abrão, Sarai e Ló saíram de Ur dos caldeus a caminho de Canaã e, com o tempo, foram morar em Harã.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 11,
+      "versiculo": 31,
+      "texto": "Gênesis 11:31"
+    },
+    "tema": "Abraão Ur dos caldeus"
+  },
+  {
+    "id": "c71bd10e0cd5",
+    "pergunta": "Para que cidade Jeová mandou Jonas pregar?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Társis",
+      "Jope",
+      "Nínive",
+      "Babilônia"
+    ],
+    "correta": 2,
+    "explicacao": "Jeová mandou Jonas a Nínive, \"a grande cidade\", mas Jonas tentou fugir num navio para Társis, saindo de Jope.",
+    "referencia": {
+      "livro": 32,
+      "capitulo": 1,
+      "versiculo": 2,
+      "versiculoFim": 3,
+      "texto": "Jonas 1:2, 3"
+    },
+    "tema": "Jonas Nínive"
+  },
+  {
+    "id": "507181fcf68d",
+    "pergunta": "Em que monte Elias desafiou os profetas de Baal?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Monte Carmelo",
+      "Monte Horebe",
+      "Monte das Oliveiras",
+      "Monte Moriá"
+    ],
+    "correta": 0,
+    "explicacao": "Elias reuniu o povo e os 450 profetas de Baal no monte Carmelo, onde Jeová respondeu com fogo do céu.",
+    "referencia": {
+      "livro": 11,
+      "capitulo": 18,
+      "versiculo": 19,
+      "versiculoFim": 20,
+      "texto": "1 Reis 18:19, 20"
+    },
+    "tema": "Elias monte Carmelo"
+  },
+  {
+    "id": "6d310b8e9f2c",
+    "pergunta": "Para que lugar Jesus foi com os discípulos para orar, na noite em que foi preso?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Betânia",
+      "Getsêmani",
+      "Gólgota",
+      "Emaús"
+    ],
+    "correta": 1,
+    "explicacao": "Jesus foi com os discípulos a um lugar chamado Getsêmani e disse: \"Sentem-se aqui enquanto eu vou ali para orar.\"",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 26,
+      "versiculo": 36,
+      "texto": "Mateus 26:36"
+    },
+    "tema": "Getsêmani"
+  },
+  {
+    "id": "c95cee1b7a3e",
+    "pergunta": "De que aldeia eram Lázaro e suas irmãs, Maria e Marta?",
+    "categoria": "Lugares",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Betânia",
+      "Caná",
+      "Naim",
+      "Betsaida"
+    ],
+    "correta": 0,
+    "explicacao": "Lázaro era de Betânia, a aldeia de Maria e Marta. Jesus o ressuscitou ali.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 11,
+      "versiculo": 1,
+      "texto": "João 11:1"
+    },
+    "tema": "Lázaro Betânia"
+  },
+  {
+    "id": "d2d78901750e",
+    "pergunta": "Em que planície os homens se fixaram e começaram a construir a torre de Babel?",
+    "categoria": "Lugares",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Planície de Moabe",
+      "Terra de Sinear",
+      "Vale do Jordão",
+      "Terra de Gósen"
+    ],
+    "correta": 1,
+    "explicacao": "Os homens encontraram uma planície na terra de Sinear e ali começaram a construir uma cidade e uma torre.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 11,
+      "versiculo": 2,
+      "versiculoFim": 4,
+      "texto": "Gênesis 11:2-4"
+    },
+    "tema": "torre de Babel Sinear"
+  },
+  {
+    "id": "abbdcb67cda4",
+    "pergunta": "Em que cidade os discípulos foram chamados de cristãos pela primeira vez?",
+    "categoria": "Lugares",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Jerusalém",
+      "Roma",
+      "Antioquia",
+      "Éfeso"
+    ],
+    "correta": 2,
+    "explicacao": "\"Foi primeiro em Antioquia que os discípulos, por direção divina, foram chamados de cristãos.\"",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 11,
+      "versiculo": 26,
+      "texto": "Atos 11:26"
+    },
+    "tema": "Antioquia cristãos"
+  },
+  {
+    "id": "672a150b92da",
+    "pergunta": "Em que cidade Paulo fez um discurso no meio do Areópago?",
+    "categoria": "Lugares",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Corinto",
+      "Atenas",
+      "Filipos",
+      "Tessalônica"
+    ],
+    "correta": 1,
+    "explicacao": "No Areópago, Paulo disse: \"Homens de Atenas\", e falou sobre o Deus que criou o mundo.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 17,
+      "versiculo": 22,
+      "texto": "Atos 17:22"
+    },
+    "tema": "Paulo Areópago Atenas"
+  },
+  {
+    "id": "be60ffddd8b3",
+    "pergunta": "Qual é o primeiro livro da Bíblia?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Êxodo",
+      "Gênesis",
+      "Mateus",
+      "Salmos"
+    ],
+    "correta": 1,
+    "explicacao": "Gênesis começa assim: \"No princípio Deus criou os céus e a terra.\"",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Gênesis 1:1"
+    },
+    "tema": "livro de Gênesis"
+  },
+  {
+    "id": "185ca362cf6f",
+    "pergunta": "Qual é o último livro da Bíblia?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Judas",
+      "Malaquias",
+      "Apocalipse",
+      "Atos"
+    ],
+    "correta": 2,
+    "explicacao": "Apocalipse (Revelação) é o último livro. Ele foi dado por meio de Jesus ao apóstolo João.",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Apocalipse 1:1"
+    },
+    "tema": "livro de Apocalipse"
+  },
+  {
+    "id": "d8e867bcb5c7",
+    "pergunta": "Que livro conta a história de um homem íntegro, da terra de Uz, que perdeu quase tudo mas continuou fiel?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jó",
+      "Rute",
+      "Jonas",
+      "Ester"
+    ],
+    "correta": 0,
+    "explicacao": "\"Na terra de Uz, havia um homem chamado Jó. Ele era íntegro e justo, temia a Deus e rejeitava o que era mau.\"",
+    "referencia": {
+      "livro": 18,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Jó 1:1"
+    },
+    "tema": "livro de Jó"
+  },
+  {
+    "id": "2f679fa708e1",
+    "pergunta": "Qual destes livros é um dos quatro Evangelhos?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Romanos",
+      "Marcos",
+      "Hebreus",
+      "Gálatas"
+    ],
+    "correta": 1,
+    "explicacao": "Os Evangelhos são Mateus, Marcos, Lucas e João. Marcos começa: \"Princípio das boas novas a respeito de Jesus Cristo.\"",
+    "referencia": {
+      "livro": 41,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Marcos 1:1"
+    },
+    "tema": "Evangelhos"
+  },
+  {
+    "id": "93dbdc7fafea",
+    "pergunta": "Qual é o livro da Bíblia com mais capítulos?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Isaías",
+      "Gênesis",
+      "Salmos",
+      "Jeremias"
+    ],
+    "correta": 2,
+    "explicacao": "Salmos tem 150 capítulos. O último termina com o convite: \"Louvem a Jah!\"",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 150,
+      "versiculo": 1,
+      "texto": "Salmo 150:1"
+    },
+    "tema": "livro de Salmos"
+  },
+  {
+    "id": "dcb6eba619f6",
+    "pergunta": "Qual é o primeiro livro das Escrituras Gregas Cristãs?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Mateus",
+      "João",
+      "Atos",
+      "Romanos"
+    ],
+    "correta": 0,
+    "explicacao": "Mateus começa assim: \"O livro da história de Jesus Cristo, filho de Davi, filho de Abraão.\"",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Mateus 1:1"
+    },
+    "tema": "livro de Mateus"
+  },
+  {
+    "id": "9363e45e87f4",
+    "pergunta": "Que livro conta como uma jovem judia se tornou rainha da Pérsia e ajudou a salvar seu povo?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Rute",
+      "Ester",
+      "Neemias",
+      "Daniel"
+    ],
+    "correta": 1,
+    "explicacao": "O rei amou Ester e a fez rainha no lugar de Vasti. Depois, ela arriscou a vida para salvar os judeus.",
+    "referencia": {
+      "livro": 17,
+      "capitulo": 2,
+      "versiculo": 17,
+      "texto": "Ester 2:17"
+    },
+    "tema": "rainha Ester"
+  },
+  {
+    "id": "c7ddc6b739cc",
+    "pergunta": "Que livro começa com \"Provérbios de Salomão, filho de Davi, rei de Israel\"?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Eclesiastes",
+      "Provérbios",
+      "Salmos",
+      "Cântico de Salomão"
+    ],
+    "correta": 1,
+    "explicacao": "O livro de Provérbios reúne conselhos práticos e sábios, em grande parte do rei Salomão.",
+    "referencia": {
+      "livro": 20,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Provérbios 1:1"
+    },
+    "tema": "livro de Provérbios"
+  },
+  {
+    "id": "8559bd8ed8c2",
+    "pergunta": "Que livro traz, no capítulo 11, a definição: \"A fé é a firme confiança de que virá o que se espera\"?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Romanos",
+      "Tiago",
+      "Hebreus",
+      "1 Pedro"
+    ],
+    "correta": 2,
+    "explicacao": "Hebreus 11 define a fé e cita exemplos de pessoas fiéis, como Abel, Noé, Abraão e Moisés.",
+    "referencia": {
+      "livro": 58,
+      "capitulo": 11,
+      "versiculo": 1,
+      "texto": "Hebreus 11:1"
+    },
+    "tema": "Hebreus 11 fé"
+  },
+  {
+    "id": "0c577072552a",
+    "pergunta": "A quem foram dirigidos os livros de Lucas e de Atos?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Timóteo",
+      "Tito",
+      "Teófilo",
+      "Filêmon"
+    ],
+    "correta": 2,
+    "explicacao": "Lucas escreveu seu relato \"em ordem lógica\" para o \"Excelentíssimo Teófilo\", e Atos começa: \"No primeiro relato, Teófilo…\"",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Atos 1:1"
+    },
+    "tema": "Teófilo Lucas Atos"
+  },
+  {
+    "id": "8a82791beaf4",
+    "pergunta": "Em que livro um profeta é levado a um vale cheio de ossos secos?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Daniel",
+      "Ezequiel",
+      "Jeremias",
+      "Isaías"
+    ],
+    "correta": 1,
+    "explicacao": "Ezequiel viu um vale cheio de ossos que voltaram à vida, uma imagem da restauração do povo de Deus.",
+    "referencia": {
+      "livro": 26,
+      "capitulo": 37,
+      "versiculo": 1,
+      "texto": "Ezequiel 37:1"
+    },
+    "tema": "Ezequiel vale de ossos"
+  },
+  {
+    "id": "7bd68a9b7e08",
+    "pergunta": "Em que carta Paulo faz um apelo a favor de Onésimo?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Colossenses",
+      "Tito",
+      "Filêmon",
+      "Filipenses"
+    ],
+    "correta": 2,
+    "explicacao": "Na carta a Filêmon, Paulo pede que ele receba de volta Onésimo, que tinha se afastado, \"não mais como escravo, mas [...] como irmão amado\".",
+    "referencia": {
+      "livro": 57,
+      "capitulo": 1,
+      "versiculo": 10,
+      "texto": "Filêmon 10"
+    },
+    "tema": "Filêmon Onésimo"
+  },
+  {
+    "id": "5f449affdac6",
+    "pergunta": "Que livro de um só capítulo foi escrito por alguém que se apresenta como \"irmão de Tiago\"?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Judas",
+      "2 João",
+      "Obadias",
+      "Filêmon"
+    ],
+    "correta": 0,
+    "explicacao": "A carta começa: \"Judas, escravo de Jesus Cristo, mas irmão de Tiago.\"",
+    "referencia": {
+      "livro": 65,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Judas 1"
+    },
+    "tema": "carta de Judas"
+  },
+  {
+    "id": "a910027958c2",
+    "pergunta": "Em que livro aparece a jovem chamada de \"sulamita\"?",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Rute",
+      "Ester",
+      "Cântico de Salomão",
+      "Eclesiastes"
+    ],
+    "correta": 2,
+    "explicacao": "Cântico de Salomão fala do amor leal entre a jovem sulamita e um pastor.",
+    "referencia": {
+      "livro": 22,
+      "capitulo": 6,
+      "versiculo": 13,
+      "texto": "Cântico de Salomão 6:13"
+    },
+    "tema": "Cântico de Salomão sulamita"
+  }
+]
