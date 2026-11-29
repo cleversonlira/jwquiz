@@ -1,0 +1,201 @@
+// Teste de ponta a ponta no navegador: vários dispositivos e várias abas, simulando toques humanos.
+// Uso (com o servidor rodando): npm run test:browser
+// Usa o Chrome instalado (CHROME_PATH) ou o Chromium do Playwright (npx playwright install chromium).
+const { chromium } = require('playwright');
+const assert = require('assert');
+const URL = process.env.URL || 'http://localhost:3000';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const problems = [];
+
+function watch(page, label) {
+  page.on('pageerror', (e) => problems.push(`[${label}] erro JS: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(`[${label}] console: ${m.text()}`); });
+  page.on('response', (r) => { if (r.status() >= 400) problems.push(`[${label}] HTTP ${r.status()} ${r.url()}`); });
+}
+
+// Toque "humano": encosta, segura 250 ms, solta. Se a tela for redesenhada nesse meio-tempo, o toque se perde.
+async function humanTap(page, selector) {
+  const el = await page.$(selector);
+  if (!el) return false;
+  const box = await el.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await sleep(250);
+  await page.mouse.up();
+  return true;
+}
+
+// Com o servidor protegido por senha (HOST_PASSWORD na VPS), passe a mesma senha ao teste:
+// ele entra pela tela de login, como uma pessoa faria.
+async function loginIfAsked(page) {
+  if (!new globalThis.URL(page.url()).pathname.startsWith('/login')) return;
+  if (!process.env.HOST_PASSWORD) throw new Error('O servidor pediu login: defina HOST_PASSWORD.');
+  await page.fill('#password', process.env.HOST_PASSWORD);
+  await page.click('#submit');
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 5000 });
+}
+
+async function newHost(browser) {
+  const ctx = await browser.newContext();
+  const host = await ctx.newPage();
+  watch(host, 'apresentador');
+  await host.goto(`${URL}/host`);
+  await loginIfAsked(host);
+  await host.waitForSelector('#cats .toggle');
+  await host.selectOption('#count', '5');
+  await host.selectOption('#time', '30');
+  await host.click('#create');
+  await host.waitForSelector('.room-code');
+  return { ctx, host, code: (await host.textContent('.room-code')).trim() };
+}
+
+async function join(page, code, name) {
+  await page.goto(`${URL}/?sala=${code}`);
+  await page.waitForSelector('#join', { timeout: 3000 });
+  await page.fill('#name', name);
+  await page.click('#join button');
+  await page.waitForFunction((n) => document.getElementById('badge').textContent.startsWith(n), name, { timeout: 3000 });
+}
+
+async function playRound(host, players, round) {
+  await humanTap(host, '#next');
+  await Promise.all(players.map(({ p }) => p.waitForSelector('.opt:not([disabled])', { timeout: 3000 })));
+  // Toques escalonados: cada jogador encosta 120 ms depois do anterior, e cada um segura 250 ms,
+  // então sempre há alguém com o dedo na tela quando a resposta de outro chega.
+  await Promise.all(players.map(async ({ p }, i) => {
+    await sleep(i * 120);
+    await humanTap(p, `.opt[data-i="${i % 4}"]`);
+  }));
+  await sleep(400);
+  const answered = await host.textContent('#answered');
+  const lost = [];
+  for (const { name, p } of players) {
+    if (!(await p.textContent('#app')).includes('Resposta enviada')) lost.push(name);
+  }
+  console.log(`  rodada ${round}: apresentador mostra "${answered}"${lost.length ? ` — PERDERAM O TOQUE: ${lost.join(', ')}` : ' — todos registrados ✓'}`);
+  assert.equal(answered, `${players.length} de ${players.length} responderam`);
+  assert.equal(lost.length, 0);
+  await humanTap(host, '#reveal');
+  await Promise.all(players.map(({ p }) => p.waitForSelector('.result', { timeout: 3000 })));
+}
+
+(async () => {
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+
+  // ---------- 1. Cinco dispositivos separados ----------
+  console.log('1) Cinco dispositivos separados, toques simultâneos');
+  {
+    const { host, code } = await newHost(browser);
+    const players = [];
+    for (const name of ['Ana', 'Beto', 'Caio', 'Duda', 'Eva']) {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+      const p = await ctx.newPage();
+      watch(p, name);
+      await join(p, code, name);
+      players.push({ name, p });
+    }
+    await sleep(300);
+    const chips = await host.$$eval('.chip', (els) => els.length);
+    console.log(`  apresentador vê ${chips} participantes`);
+    assert.equal(chips, 5);
+    for (let r = 1; r <= 3; r++) await playRound(host, players, r);
+    await humanTap(host, '#scoreboard');
+    await host.waitForSelector('.board li');
+    console.log('  placar: ' + (await host.$$eval('.board li', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()).join(' | '))));
+  }
+
+  // ---------- 2. Três abas do mesmo navegador ----------
+  console.log('2) Três abas no MESMO navegador');
+  {
+    const { host, code } = await newHost(browser);
+    const shared = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const players = [];
+    for (const name of ['Aba1', 'Aba2', 'Aba3']) {
+      const p = await shared.newPage();
+      watch(p, name);
+      await join(p, code, name);
+      players.push({ name, p });
+    }
+    await sleep(300);
+    const names = await host.$$eval('.chip', (els) => els.map((e) => e.textContent.replace('✕', '').trim()));
+    console.log(`  apresentador vê: ${names.join(', ')}`);
+    assert.deepEqual(names.sort(), ['Aba1', 'Aba2', 'Aba3']);
+    // Joga até alguém pontuar (no máx. 4 rodadas), para o cenário 4 ter uma pontuação a comparar
+    for (let r = 1; r <= 4; r++) {
+      await playRound(host, players, r);
+      const pts = await Promise.all(players.map(({ p }) => p.$eval('.score-badge b', (e) => Number(e.textContent))));
+      if (Math.max(...pts) > 0) break;
+    }
+
+    // ---------- 3. Recarregar a aba no meio do jogo ----------
+    console.log('3) Recarregar a aba de um jogador no meio do jogo');
+    await players[1].p.reload();
+    await players[1].p.waitForSelector('.result, .board, .question-text', { timeout: 3000 });
+    const badge = await players[1].p.textContent('#badge');
+    console.log(`  depois de recarregar: "${badge}"`);
+    assert(badge.startsWith('Aba2'));
+    assert.equal(await host.$$eval('#pcount', (e) => e[0].textContent), '3 participante(s)');
+
+    // ---------- 4. Fechar a aba e entrar de novo com o mesmo nome ----------
+    console.log('4) Fechar a aba e entrar de novo com o mesmo nome (outro navegador)');
+    // Usa o jogador com mais pontos, para a comparação valer alguma coisa
+    const scores = await Promise.all(players.map(({ p }) => p.$eval('.score-badge b', (e) => Number(e.textContent))));
+    const best = scores.indexOf(Math.max(...scores));
+    const bestName = players[best].name;
+    const scoreBefore = String(scores[best]);
+    await players[best].p.close();
+    await sleep(400);
+    const ctx2 = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const again = await ctx2.newPage();
+    watch(again, 'Aba1-de-novo');
+    await join(again, code, bestName);
+    const scoreAfter = await again.$eval('.score-badge b', (e) => e.textContent);
+    console.log(`  ${bestName}: pontuação antes ${scoreBefore}, depois de voltar ${scoreAfter}`);
+    assert(Number(scoreBefore) > 0, 'precisa de um jogador com pontos para o teste valer');
+    assert.equal(scoreAfter, scoreBefore);
+    assert.equal(await host.$$eval('#pcount', (e) => e[0].textContent), '3 participante(s)');
+
+    // Nome em uso por alguém ONLINE continua bloqueado
+    const ctx3 = await browser.newContext();
+    const intruso = await ctx3.newPage();
+    await intruso.goto(`${URL}/?sala=${code}`);
+    await intruso.waitForSelector('#join');
+    await intruso.fill('#name', players.find((x, i) => i !== best).name);
+    await intruso.click('#join button');
+    await intruso.waitForFunction(() => document.getElementById('err').textContent.length > 0);
+    console.log(`  nome de alguém online: "${await intruso.textContent('#err')}"`);
+
+    // ---------- 5. Apresentador abre a sala em outra aba ----------
+    console.log('5) Apresentador abre a sala em uma segunda aba');
+    const host2 = await host.context().newPage();
+    watch(host2, 'apresentador-aba2');
+    await host2.goto(`${URL}/host`);
+    await host2.waitForSelector('#next, #scoreboard', { timeout: 3000 });
+    await host.waitForSelector('#takeback', { timeout: 3000 });
+    console.log(`  aba antiga mostra: "${(await host.textContent('h2')).trim()}"; aba nova controla a sala ✓`);
+  }
+
+  // ---------- 6. Quem já jogou abre o QR de uma sala NOVA na mesma aba ----------
+  console.log('6) Jogador que já jogou abre o link de uma sala nova na mesma aba');
+  {
+    const { code: c1 } = await newHost(browser);
+    const { code: c2 } = await newHost(browser);
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const p = await ctx.newPage();
+    watch(p, 'veterano');
+    await join(p, c1, 'Veterano');
+    await p.goto(`${URL}/?sala=${c1}`); // mesmo QR de novo: continua na mesma sala
+    await p.waitForFunction((c) => document.getElementById('badge').textContent.includes(c), c1, { timeout: 3000 });
+    await join(p, c2, 'Veterano'); // QR da sala nova: precisa cair na tela de entrar da sala nova
+    console.log(`  agora está em: "${await p.textContent('#badge')}" ✓`);
+    assert((await p.textContent('#badge')).includes(c2));
+  }
+
+  await browser.close();
+  console.log(problems.length ? `\nPROBLEMAS NO NAVEGADOR:\n${problems.join('\n')}` : '\nNenhum erro de JavaScript nem resposta HTTP de erro nos navegadores.');
+  console.log('OK: todos os cenários passaram');
+})().catch(async (e) => {
+  console.error('\nFALHOU:', e.message);
+  if (problems.length) console.error(problems.join('\n'));
+  process.exit(1);
+});
