@@ -1,0 +1,22 @@
+# Produção na VPS. Fica em /opt/quiz; deploy/vps/deploy.sh copia.
+# O app escuta só em 127.0.0.1:8795; o nginx do host termina o TLS e repassa (inclusive WebSocket).
+name: quiz
+
+services:
+  app:
+    build:
+      context: ./src
+    image: quiz:latest
+    restart: unless-stopped
+    # .env (criado pelo deploy --setup na VPS): PUBLIC_URL e ADMIN_PASSWORD
+    env_file: .env
+    environment:
+      QUESTIONS_FILE: /dados/questions.json
+    ports: ["127.0.0.1:8795:3000"]
+    # dados/: as perguntas cadastradas pelo /admin; sobrevivem aos deploys.
+    volumes: [dados:/dados]
+    mem_limit: 256m
+    cpus: 0.5
+
+volumes:
+  dados:
