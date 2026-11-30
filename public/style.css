@@ -381,3 +381,15 @@ input[type=password] {
 .my-rooms .forget { padding: 6px 10px; background: transparent; color: var(--muted); }
 button.small { padding: 6px 12px; font-size: 14px; }
 .pill.closed { color: #f08a7c; border-color: rgba(229,96,79,.5); }
+
+/* ---------- páginas de texto (privacidade) ---------- */
+.prose { line-height: 1.6; }
+.prose h1 { line-height: 1.2; }
+.prose h2 { margin-top: 28px; }
+.prose ul { padding-left: 22px; }
+.prose li { margin-bottom: 6px; }
+
+/* ---------- instalar o app ---------- */
+.install { text-align: center; }
+.install button { font-size: 16px; padding: 10px 18px; }
+.install p { margin: 0; font-size: 15px; }

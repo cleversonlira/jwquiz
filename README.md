@@ -87,6 +87,18 @@ Para ninguém abusar da criação de salas, o servidor tem limites, ajustáveis 
 
 Qualquer sala parada há 6 horas também é apagada. Sem `PUBLIC_URL` (uso local), o próprio computador que roda o servidor não entra no limite por IP. Nomes de participantes passam por um filtro básico de palavrões.
 
+### App instalável (PWA)
+
+O site pode ser instalado no celular e no computador como um app, com ícone próprio e em tela cheia:
+
+- **Android e computador (Chrome/Edge):** botão **"Instalar o app"** na página inicial, ou o menu do navegador.
+- **iPhone/iPad (Safari):** Compartilhar → **Adicionar à Tela de Início**. A página inicial mostra essa instrução.
+
+O jogo é ao vivo e precisa de internet. Sem conexão, o app mostra uma página "Sem conexão" e recarrega sozinho quando a internet volta. O service worker (`public/sw.js`) não guarda as telas do jogo em cache, então cada deploy chega a todos na hora.
+
+- **Ícones:** desenhados em `scripts/make-icons.js`. Para mudar, edite o SVG ali e rode `node scripts/make-icons.js`, que gera os PNGs em `public/icons/`.
+- **Privacidade:** a página `/privacidade` explica quais dados o app usa. As lojas de apps exigem esse link.
+
 ### Login do cadastro
 
 Com `ADMIN_PASSWORD` configurada, quem abre o `/admin` vê uma tela de login. O acesso vale por 30 dias naquele navegador, e "Sair" encerra o acesso.

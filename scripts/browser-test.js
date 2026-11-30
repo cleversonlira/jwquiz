@@ -242,6 +242,45 @@ async function playRound(host, players, round) {
     console.log('  escolha → entrar com código → voltar ✓');
   }
 
+  // ---------- 10. App instalável (PWA) ----------
+  console.log('10) App instalável (PWA) e página "Sem conexão"');
+  {
+    // Contexto comum do Playwright é anônimo, e o Chrome não instala apps em aba anônima:
+    // aqui usa um perfil de verdade, numa pasta temporária.
+    const profile = require('fs').mkdtempSync(require('path').join(require('os').tmpdir(), 'quiz-pwa-'));
+    const ctx = await chromium.launchPersistentContext(profile, {
+      viewport: { width: 390, height: 800 },
+      ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+    });
+    const p = ctx.pages()[0] || await ctx.newPage();
+    watch(p, 'pwa');
+    await p.goto(URL);
+    await p.evaluate(() => navigator.serviceWorker.ready);
+    const manifest = await (await p.request.get(`${URL}/manifest.webmanifest`)).json();
+    for (const icon of manifest.icons) {
+      assert.equal((await p.request.get(new globalThis.URL(icon.src, URL).href)).status(), 200, icon.src);
+    }
+    const cdp = await ctx.newCDPSession(p);
+    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
+    assert.deepEqual(installabilityErrors, [], JSON.stringify(installabilityErrors));
+    console.log(`  "${manifest.name}": ${manifest.icons.length} ícones ok, Chrome considera o app instalável ✓`);
+
+    await p.reload();
+    assert(await p.evaluate(() => !!navigator.serviceWorker.controller), 'service worker deve controlar a página');
+    await ctx.setOffline(true);
+    await p.goto(`${URL}/?sala=1234`).catch(() => {});
+    await p.waitForSelector('text=Sem conexão', { timeout: 3000 });
+    console.log('  sem internet: mostra a página "Sem conexão" ✓');
+    await ctx.setOffline(false);
+    await p.reload();
+    await p.waitForSelector('#join', { timeout: 3000 });
+    console.log('  internet de volta: o link da sala abre normalmente ✓');
+    assert.equal((await p.request.get(`${URL}/privacidade`)).status(), 200);
+    console.log('  página de privacidade no ar ✓');
+    await ctx.close();
+    require('fs').rmSync(profile, { recursive: true, force: true });
+  }
+
   await browser.close();
   console.log(problems.length ? `\nPROBLEMAS NO NAVEGADOR:\n${problems.join('\n')}` : '\nNenhum erro de JavaScript nem resposta HTTP de erro nos navegadores.');
   console.log('OK: todos os cenários passaram');

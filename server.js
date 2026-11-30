@@ -42,6 +42,12 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 
 const app = express();
 app.get('/host.html', (_req, res) => res.redirect('/host'));
+// O service worker não pode ficar em cache no navegador: é por ele que as atualizações chegam.
+app.get('/sw.js', (_req, res) => {
+  res.set('Cache-Control', 'no-cache');
+  res.sendFile(path.join(__dirname, 'public', 'sw.js'));
+});
+app.get('/privacidade', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'privacidade.html')));
 app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html' }));
 
 // ---------- login do cadastro de perguntas (ver lib/auth.js) ----------

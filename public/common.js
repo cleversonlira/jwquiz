@@ -117,3 +117,49 @@ function watchConnection(socket, onReconnect) {
   socket.on('disconnect', () => el.classList.remove('hidden'));
   socket.on('connect', () => { el.classList.add('hidden'); onReconnect(); });
 }
+
+// ---------- app instalável (PWA) ----------
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
+
+const Install = {
+  prompt: null, // evento do Chrome/Android/desktop que permite abrir a janela de instalar
+  get standalone() {
+    return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  },
+  get ios() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  },
+};
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  Install.prompt = e;
+  renderInstall();
+});
+addEventListener('appinstalled', () => {
+  Install.prompt = null;
+  renderInstall();
+});
+
+// Mostra "Instalar o app" num elemento #install, se a página tiver um. No iPhone não existe
+// botão de instalar: mostra o caminho pelo menu Compartilhar do Safari.
+function renderInstall() {
+  const box = document.getElementById('install');
+  if (!box) return;
+  if (Install.standalone) return (box.innerHTML = '');
+  if (Install.prompt) {
+    box.innerHTML = '<button class="ghost" id="install-btn">📲 Instalar o app</button>';
+    document.getElementById('install-btn').onclick = async () => {
+      const p = Install.prompt;
+      Install.prompt = null;
+      p.prompt();
+      await p.userChoice.catch(() => {});
+      renderInstall();
+    };
+  } else if (Install.ios) {
+    box.innerHTML = '<p class="muted">📲 Para instalar: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>';
+  } else {
+    box.innerHTML = '';
+  }
+}

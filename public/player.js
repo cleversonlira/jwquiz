@@ -73,8 +73,10 @@ function renderHome() {
           <span class="muted">Entro numa sala com o código ou o QR code e respondo pelo celular.</span>
         </button>
       </div>
+      <div class="install" id="install"></div>
     </div>`;
   document.getElementById('role-player').onclick = () => renderJoin();
+  renderInstall();
 }
 
 function renderJoin(error = '') {
