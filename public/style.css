@@ -356,3 +356,28 @@ input[type=password] {
 @keyframes login-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .login-card, .shake { animation: none; } }
 .pw-field input[aria-invalid="true"] { border-color: var(--bad); }
+
+/* ---------- tela inicial: anfitrião ou jogador ---------- */
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 560px) { .roles { grid-template-columns: 1fr; } }
+.role {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  background: var(--card); color: var(--text); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 24px 18px; font-weight: 400; font-size: 16px; text-decoration: none; cursor: pointer;
+  transition: border-color .15s ease, transform .08s ease;
+}
+.role:hover { border-color: var(--gold); filter: none; }
+.role:active { transform: scale(.98); }
+.role:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.role b { font-size: 22px; color: var(--gold); }
+.role-icon { font-size: 44px; line-height: 1; }
+
+/* ---------- anfitrião: minhas salas e entrada fechada ---------- */
+.my-rooms { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.my-rooms li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.my-rooms .status { flex: 1 1 160px; min-width: 0; }
+.my-rooms .room-num { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: var(--gold); }
+.my-rooms button { padding: 8px 14px; font-size: 15px; }
+.my-rooms .forget { padding: 6px 10px; background: transparent; color: var(--muted); }
+button.small { padding: 6px 12px; font-size: 14px; }
+.pill.closed { color: #f08a7c; border-color: rgba(229,96,79,.5); }

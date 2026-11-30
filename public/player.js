@@ -14,13 +14,17 @@ if (session && urlRoom && session.code !== urlRoom) {
   tabStore(SESSION_KEY, null);
 }
 
+// Sem sala em andamento: quem chegou pelo link/QR de uma sala vai direto para "entrar";
+// quem abriu o site pelo endereço vê a escolha "anfitrião ou jogador".
+const firstScreen = () => (urlRoom ? renderJoin() : renderHome());
+
 watchConnection(socket, () => {
-  if (!session) return renderJoin();
+  if (!session) return firstScreen();
   socket.emit('player:resume', session, (res) => {
     if (!res.ok) {
       session = null;
       tabStore(SESSION_KEY, null);
-      renderJoin();
+      firstScreen();
     }
   });
 });
@@ -51,6 +55,28 @@ socket.on('player:kicked', () => {
   renderJoin('Você foi removido da sala pelo apresentador.');
 });
 
+function renderHome() {
+  lastKey = null;
+  badge.textContent = '';
+  app.innerHTML = `
+    <div class="stack">
+      <h1 class="center">Como você vai participar?</h1>
+      <div class="roles">
+        <a class="role" href="/host" id="role-host">
+          <span class="role-icon" aria-hidden="true">🎤</span>
+          <b>Sou anfitrião</b>
+          <span class="muted">Crio a sala, escolho as perguntas e conduzo o jogo na TV ou no projetor.</span>
+        </a>
+        <button class="role" type="button" id="role-player">
+          <span class="role-icon" aria-hidden="true">📱</span>
+          <b>Sou jogador</b>
+          <span class="muted">Entro numa sala com o código ou o QR code e respondo pelo celular.</span>
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('role-player').onclick = () => renderJoin();
+}
+
 function renderJoin(error = '') {
   lastKey = null;
   badge.textContent = '';
@@ -68,7 +94,13 @@ function renderJoin(error = '') {
       </div>
       <div class="error" id="err">${esc(error)}</div>
       <button class="block" type="submit">Entrar</button>
+      <a class="login-back" href="/" id="back">← Voltar</a>
     </form>`;
+  document.getElementById('back').onclick = (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', '/');
+    renderHome();
+  };
   const form = document.getElementById('join');
   (fromUrl ? form.name : form.code).focus();
   form.addEventListener('submit', (e) => {
@@ -108,7 +140,7 @@ function optionsHtml({ clickable, chosen, correct }) {
 }
 
 function render() {
-  if (!state || !session) return renderJoin();
+  if (!state || !session) return firstScreen();
   badge.textContent = `${state.name} · sala ${state.code}`;
 
   switch (state.phase) {
@@ -192,7 +224,7 @@ function render() {
         tabStore(SESSION_KEY, null);
         session = null;
         state = null;
-        renderJoin();
+        renderHome();
       };
       break;
   }

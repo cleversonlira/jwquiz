@@ -1,21 +1,46 @@
 const socket = io();
 const app = document.getElementById('app');
 const badge = document.getElementById('badge');
-const SESSION_KEY = 'quiz.host';
+// Cada aba controla uma sala (sessionStorage), e o navegador lembra todas as salas que criou
+// (localStorage, "Minhas salas"), para o anfitrião retomar uma sala depois de fechar a aba
+// ou conduzir duas salas em abas diferentes.
+const CURRENT_KEY = 'quiz.host.current';
+const ROOMS_KEY = 'quiz.host.rooms';
 
-let session = store(SESSION_KEY); // { code, hostToken }
+const myRooms = () => store(ROOMS_KEY) || [];
+const saveMyRooms = (list) => store(ROOMS_KEY, list.slice(-20));
+function rememberRoom({ code, hostToken }) {
+  saveMyRooms([...myRooms().filter((r) => r.code !== code), { code, hostToken }]);
+}
+function forgetRoom(code) {
+  saveMyRooms(myRooms().filter((r) => r.code !== code));
+}
+
+// Versão anterior guardava uma única sala em 'quiz.host'.
+const legacy = store('quiz.host');
+if (legacy?.code) rememberRoom(legacy);
+if (legacy) store('quiz.host', null);
+
+let session = tabStore(CURRENT_KEY); // { code, hostToken }
 let state = null;
 
-watchConnection(socket, () => {
-  if (!session) return renderSetup();
-  socket.emit('host:resume', session, (res) => {
-    if (!res.ok) {
-      session = null;
-      store(SESSION_KEY, null);
-      renderSetup();
-    }
+function setSession(s) {
+  session = s;
+  tabStore(CURRENT_KEY, s);
+  if (s) rememberRoom(s);
+}
+
+function resume(s) {
+  setSession(s);
+  socket.emit('host:resume', s, (res) => {
+    if (res.ok) return;
+    forgetRoom(s.code);
+    setSession(null);
+    renderSetup('Essa sala não existe mais (salas paradas são apagadas depois de um tempo).');
   });
-});
+}
+
+watchConnection(socket, () => (session ? resume(session) : renderSetup()));
 
 // Várias atualizações chegam enquanto o apresentador usa a tela (cada resposta, cada
 // participante que entra). Redesenhar tudo recriaria os botões e poderia "engolir" um
@@ -29,6 +54,7 @@ function screenKey(s) {
 }
 
 socket.on('host:state', (s) => {
+  if (!session || s.code !== session.code) return; // atualização de uma sala que esta aba deixou
   state = s;
   syncCountdown(s.phase === 'question' ? s.question : null, () => render());
   const key = screenKey(s);
@@ -53,6 +79,7 @@ socket.on('host:replaced', () => {
 function patch() {
   const pcount = document.getElementById('pcount');
   if (pcount) pcount.textContent = `${state.players.length} participante(s)`;
+  updateLock();
   switch (state.phase) {
     case 'lobby':
       return renderLobbyPlayers();
@@ -70,8 +97,9 @@ function patch() {
 function renderLobbyPlayers() {
   const box = document.getElementById('lobby-players');
   if (!box) return;
+  const full = state.players.length >= state.maxPlayers;
   box.innerHTML = `
-    <h2>Participantes (${state.players.length})</h2>
+    <h2>Participantes (${state.players.length})${full ? ' <span class="pill closed">sala cheia</span>' : ''}</h2>
     <div class="chips">${state.players.length
       ? state.players.map((p) => `<span class="chip ${p.online ? '' : 'off'}">${esc(p.name)}
           <button title="Remover" data-kick="${esc(p.id)}">✕</button></span>`).join('')
@@ -94,11 +122,73 @@ function renderAnswered() {
   document.getElementById('answered-bar').style.width = `${pct}%`;
 }
 
-function renderSetup() {
+// Entrada na sala: o anfitrião pode fechar a qualquer momento (só quem já estava volta).
+function lockButton() {
+  return `<button id="lock" class="ghost small" type="button"></button>`;
+}
+function updateLock() {
+  const b = document.getElementById('lock');
+  if (!b) return;
+  b.textContent = state.closed ? '🔒 Entrada fechada · abrir' : '🔓 Fechar entrada';
+  b.title = state.closed
+    ? 'Ninguém novo consegue entrar. Quem já estava na sala pode voltar.'
+    : 'Impede que pessoas novas entrem na sala.';
+  b.onclick = () => socket.emit('host:lock', !state.closed);
+}
+
+function roomStatus(r) {
+  const people = `${r.players} participante(s)`;
+  if (r.phase === 'lobby') return `aguardando início · ${people}`;
+  if (r.phase === 'end') return `terminada · ${people}`;
+  return `pergunta ${r.number} de ${r.total} · ${people}`;
+}
+
+// "Minhas salas": pergunta ao servidor quais salas guardadas ainda existem e esquece as outras.
+function renderMyRooms() {
+  const box = document.getElementById('my-rooms');
+  const saved = myRooms();
+  if (!box || !saved.length) return;
+  socket.emit('host:check', saved, (alive) => {
+    const live = new Set(alive.map((r) => r.code));
+    saveMyRooms(myRooms().filter((r) => live.has(r.code)));
+    if (!alive.length || !document.body.contains(box)) return;
+    box.innerHTML = `
+      <div class="card stack">
+        <h2 style="margin:0">Minhas salas</h2>
+        <ul class="my-rooms">${alive.reverse().map((r) => `
+          <li>
+            <span class="room-num">${esc(r.code)}</span>
+            <span class="muted status">${roomStatus(r)}</span>
+            <button type="button" data-resume="${esc(r.code)}">Retomar</button>
+            <button type="button" class="forget" title="Esquecer esta sala" data-forget="${esc(r.code)}">✕</button>
+          </li>`).join('')}
+        </ul>
+      </div>`;
+    box.querySelectorAll('[data-resume]').forEach((b) => {
+      b.onclick = () => {
+        const s = myRooms().find((r) => r.code === b.dataset.resume);
+        if (s) resume(s);
+      };
+    });
+    box.querySelectorAll('[data-forget]').forEach((b) => {
+      b.onclick = () => {
+        if (!confirm(`Esquecer a sala ${b.dataset.forget}? Você não conseguirá mais controlá-la.`)) return;
+        forgetRoom(b.dataset.forget);
+        b.closest('li').remove();
+        if (!box.querySelector('li')) box.innerHTML = '';
+      };
+    });
+  });
+}
+
+function renderSetup(notice = '') {
   lastKey = null;
-  badge.innerHTML = '<a href="/sair" style="font-weight:600">Sair</a>';
+  state = null;
+  badge.innerHTML = '<a href="/" style="font-weight:600">Início</a>';
   app.innerHTML = `
+    <div id="my-rooms" style="max-width:560px;margin:0 auto 16px"></div>
     <form class="card stack" id="setup" style="max-width:560px;margin:0 auto">
+      ${notice ? `<p class="muted" style="margin:0">${esc(notice)}</p>` : ''}
       <h1>Nova partida</h1>
       <div>
         <label>Categorias</label>
@@ -138,8 +228,8 @@ function renderSetup() {
       </label>
       <div class="error" id="err"></div>
       <button class="block" type="submit" id="create">Criar sala</button>
-      <p class="center"><a href="/admin">Gerenciar perguntas</a></p>
     </form>`;
+  renderMyRooms();
 
   const form = document.getElementById('setup');
   let catalog = [];
@@ -190,10 +280,12 @@ function renderSetup() {
       categorias: cats.length === allCats ? null : cats,
       dificuldades: difs.length === Bible.DIFFICULTIES.length ? null : difs,
     };
+    const btn = document.getElementById('create');
+    btn.disabled = true;
     socket.emit('host:create', opts, (res) => {
+      btn.disabled = false;
       if (!res.ok) return (document.getElementById('err').textContent = res.error);
-      session = { code: res.code, hostToken: res.hostToken };
-      store(SESSION_KEY, session);
+      setSession({ code: res.code, hostToken: res.hostToken });
     });
   });
 }
@@ -203,11 +295,10 @@ function bind(id, event) {
   if (el) el.onclick = () => socket.emit(event);
 }
 
+// Volta para a tela de criar sala. A sala atual continua existindo e aparece em "Minhas salas".
 function newGame() {
-  if (!confirm('Começar uma nova partida? A sala atual será abandonada.')) return;
-  store(SESSION_KEY, null);
-  session = null;
-  state = null;
+  socket.emit('host:leave');
+  setSession(null);
   renderSetup();
 }
 
@@ -231,6 +322,8 @@ function topBar() {
     ${q && ['question', 'reveal'].includes(state.phase) ? questionTags(q) : ''}
     <span class="pill">Sala ${state.code}</span>
     <span class="pill" id="pcount">${state.players.length} participante(s)</span>
+    <span class="spacer"></span>
+    ${state.phase === 'end' ? '' : lockButton()}
   </div>`;
 }
 
@@ -252,6 +345,7 @@ function render() {
           </div>
           <div class="card stack">
             <div id="lobby-players" class="stack"></div>
+            <div class="row"><span class="spacer"></span>${lockButton()}</div>
             <button id="next" class="block">Liberar primeira pergunta</button>
           </div>
         </div>`;
@@ -329,4 +423,5 @@ function render() {
       document.getElementById('again').onclick = newGame;
       break;
   }
+  updateLock();
 }

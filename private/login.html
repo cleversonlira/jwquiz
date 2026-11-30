@@ -14,8 +14,8 @@
     <form class="login-card" id="login" novalidate>
       <div class="login-icon" aria-hidden="true">📖</div>
       <div class="login-brand"><b>Quiz Bíblico</b> · ao vivo</div>
-      <h1 id="title">Área do apresentador</h1>
-      <p class="muted" id="subtitle">Digite a senha para criar e conduzir as partidas.</p>
+      <h1 id="title">Cadastro de perguntas</h1>
+      <p class="muted" id="subtitle">Digite a senha para criar e editar as perguntas do quiz.</p>
 
       <label for="password">Senha</label>
       <div class="pw-field">
@@ -31,18 +31,11 @@
 
       <button class="block" type="submit" id="submit">Entrar</button>
 
-      <a class="login-back" href="/">Vai jogar? Entre com o código da sala&nbsp;→</a>
+      <a class="login-back" href="/">← Voltar ao início</a>
     </form>
   </main>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const next = params.get('next') === '/admin' ? '/admin' : '/host';
-    if (next === '/admin') {
-      document.getElementById('title').textContent = 'Cadastro de perguntas';
-      document.getElementById('subtitle').textContent = 'Digite a senha para criar e editar as perguntas do quiz.';
-    }
-
     const form = document.getElementById('login');
     const input = document.getElementById('password');
     const err = document.getElementById('err');
@@ -68,7 +61,7 @@
         const res = await fetch('/login', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: input.value, next }),
+          body: JSON.stringify({ password: input.value }),
         });
         const data = await res.json().catch(() => ({}));
         if (data.ok) return location.replace(data.next);

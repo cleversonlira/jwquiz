@@ -13,8 +13,19 @@ const PORT = Number(process.env.PORT) || 3000;
 const LATENCY_GRACE_MS = 400; // tolerância para respostas enviadas no último instante
 const ROOM_TTL_MS = 6 * 60 * 60 * 1000;
 
+// Limites contra abuso: qualquer pessoa pode criar sala, sem login. Ajustáveis por variável de ambiente.
+const envInt = (name, def) => (Number.isFinite(Number(process.env[name])) && process.env[name] !== '' ? Number(process.env[name]) : def);
+const LIMITS = {
+  roomsPerIp: envInt('ROOMS_PER_IP', 5), // salas criadas por IP...
+  roomsPerIpWindowMs: envInt('ROOMS_PER_IP_WINDOW_MS', 10 * 60 * 1000), // ...nesta janela de tempo
+  maxRooms: envInt('MAX_ROOMS', 200), // salas ativas no servidor
+  emptyRoomTtlMs: envInt('EMPTY_ROOM_TTL_MS', 30 * 60 * 1000), // sala sem ninguém é apagada depois disso
+  maxPlayers: envInt('MAX_PLAYERS', 100), // participantes por sala
+};
+
 const { QuestionStore } = require('./lib/questions-store');
 const { createAuth } = require('./lib/auth');
+const { badName } = require('./lib/names');
 const Bible = require('./public/books.js');
 
 // Em produção (Docker), QUESTIONS_FILE aponta para um volume persistente, para que as perguntas
@@ -33,21 +44,20 @@ const app = express();
 app.get('/host.html', (_req, res) => res.redirect('/host'));
 app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html' }));
 
-// ---------- login do apresentador e do cadastro (ver lib/auth.js) ----------
-const auth = createAuth({
-  adminPassword: ADMIN_PASSWORD,
-  hostPassword: process.env.HOST_PASSWORD || '',
-  behindProxy: !!process.env.PUBLIC_URL,
-});
+// ---------- login do cadastro de perguntas (ver lib/auth.js) ----------
+// O anfitrião (/host) não tem login: qualquer um cria a sua sala. Quem controla cada sala é
+// decidido pelo hostToken que o servidor entrega a quem a criou.
+const BEHIND_PROXY = !!process.env.PUBLIC_URL;
+const auth = createAuth({ adminPassword: ADMIN_PASSWORD, behindProxy: BEHIND_PROXY });
 
-app.get('/login', (req, res) => {
-  if (!auth.loginNeeded(req.query.next)) return res.redirect(auth.safeNext(req.query.next));
+app.get('/login', (_req, res) => {
+  if (!auth.loginNeeded()) return res.redirect('/admin');
   res.sendFile(path.join(__dirname, 'private', 'login.html'));
 });
 app.post('/login', express.json({ limit: '2kb' }), auth.login);
 app.get('/sair', auth.logout);
 
-app.get('/host', auth.requireHost, (_req, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
+app.get('/host', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'host.html')));
 app.get('/admin', auth.requireAdmin, (_req, res) => res.sendFile(path.join(__dirname, 'private', 'admin.html')));
 app.get('/admin.js', auth.requireAdmin, (_req, res) => res.sendFile(path.join(__dirname, 'private', 'admin.js')));
 
@@ -95,6 +105,27 @@ function log(code, msg) {
 
 function token() {
   return crypto.randomBytes(16).toString('hex');
+}
+
+// Atrás do nginx, o IP real vem no cabeçalho X-Real-IP. Sem proxy (uso local), o próprio
+// computador que roda o servidor não entra no limite por IP.
+function socketIp(socket) {
+  if (BEHIND_PROXY) return String(socket.handshake.headers['x-real-ip'] || socket.handshake.address || '');
+  return socket.handshake.address || '';
+}
+const isLoopbackIp = (ip) => ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+
+const createdByIp = new Map(); // ip -> [instantes em que criou sala]
+function roomQuotaWaitMs(ip) {
+  if (!BEHIND_PROXY && isLoopbackIp(ip)) return 0;
+  const now = Date.now();
+  const recent = (createdByIp.get(ip) || []).filter((t) => now - t < LIMITS.roomsPerIpWindowMs);
+  createdByIp.set(ip, recent);
+  if (recent.length < LIMITS.roomsPerIp) return 0;
+  return LIMITS.roomsPerIpWindowMs - (now - recent[0]);
+}
+function countRoomCreated(ip) {
+  createdByIp.set(ip, [...(createdByIp.get(ip) || []), Date.now()]);
 }
 
 function newRoomCode() {
@@ -192,6 +223,8 @@ function hostView(room) {
     answered: room.answers.size,
     players: leaderboard(room),
     isLast: room.index === room.questions.length - 1,
+    closed: room.closed,
+    maxPlayers: LIMITS.maxPlayers,
   };
   if (room.phase === 'reveal' || room.phase === 'scoreboard') view.reveal = revealInfo(room);
   return view;
@@ -239,12 +272,25 @@ function broadcast(room) {
 
 io.on('connection', (socket) => {
   // ---- host ----
-  const isHost = () => auth.socketIsHost(socket);
-  const NOT_HOST = 'Acesso de apresentador expirou. Recarregue a página e digite a senha.';
+  // A aba deixa de controlar a sala atual (foi criar ou retomar outra). A sala continua existindo,
+  // e o anfitrião pode retomá-la depois pelo hostToken.
+  function releaseHost() {
+    if (socket.data?.role !== 'host') return;
+    const room = rooms.get(socket.data.code);
+    if (room && room.hostSocket === socket.id) room.hostSocket = null;
+    socket.data = {};
+  }
+  socket.on('host:leave', releaseHost);
 
   socket.on('host:create', async (opts = {}, ack) => {
-    if (!isHost()) return ack?.({ ok: false, error: NOT_HOST });
-    const code = newRoomCode();
+    const ip = socketIp(socket);
+    const wait = roomQuotaWaitMs(ip);
+    if (wait) {
+      return ack?.({ ok: false, error: `Você criou muitas salas em pouco tempo. Tente de novo em ${Math.ceil(wait / 60000)} min.` });
+    }
+    if (rooms.size >= LIMITS.maxRooms) {
+      return ack?.({ ok: false, error: 'O servidor está cheio no momento. Tente de novo em alguns minutos.' });
+    }
     const all = store.all();
     if (!all.length) return ack?.({ ok: false, error: 'Nenhuma pergunta cadastrada. Cadastre perguntas em /admin.' });
     const cats = Array.isArray(opts.categorias) ? new Set(opts.categorias) : null; // null = todas
@@ -258,13 +304,15 @@ io.on('connection', (socket) => {
       const rank = { facil: 0, medio: 1, dificil: 2 };
       qs = qs.slice().sort((a, b) => rank[a.dificuldade] - rank[b.dificuldade]); // sort estável mantém a ordem dentro de cada nível
     }
+    releaseHost();
+    const code = newRoomCode();
     const joinUrl = `${publicBaseUrl()}/?sala=${code}`;
     const room = {
       code,
       hostToken: token(),
       hostSocket: socket.id,
       joinUrl,
-      qr: await QRCode.toDataURL(joinUrl, { margin: 1, width: 360 }),
+      qr: null,
       phase: 'lobby',
       questions: qs,
       index: -1,
@@ -276,9 +324,12 @@ io.on('connection', (socket) => {
       locked: false,
       timer: null,
       players: new Map(),
+      closed: false, // entrada fechada pelo anfitrião: só quem já estava na sala volta
       touched: Date.now(),
     };
-    rooms.set(code, room);
+    rooms.set(code, room); // reserva o código antes do await, para duas criações simultâneas não pegarem o mesmo
+    countRoomCreated(ip);
+    room.qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360 });
     log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s)`);
     socket.data = { role: 'host', code };
     ack?.({ ok: true, code, hostToken: room.hostToken });
@@ -287,13 +338,13 @@ io.on('connection', (socket) => {
 
   // Categoria/dificuldade de cada pergunta, para a tela de criar sala montar os filtros e contar.
   socket.on('host:catalog', (_data, ack) => {
-    if (!isHost()) return ack?.([]);
     ack?.(store.all().map((q) => ({ categoria: q.categoria, dificuldade: q.dificuldade })));
   });
 
   socket.on('host:resume', ({ code, hostToken } = {}, ack) => {
     const room = rooms.get(code);
     if (!room || room.hostToken !== hostToken) return ack?.({ ok: false });
+    if (socket.data?.code !== room.code) releaseHost();
     if (room.hostSocket && room.hostSocket !== socket.id) {
       io.to(room.hostSocket).emit('host:replaced'); // a aba antiga deixa de controlar a sala
     }
@@ -302,6 +353,23 @@ io.on('connection', (socket) => {
     log(code, 'apresentador reconectou');
     ack?.({ ok: true });
     broadcast(room);
+  });
+
+  // "Minhas salas": o navegador do anfitrião guarda { code, hostToken } das salas que criou.
+  // Responde só sobre as que ainda existem e cujo token confere.
+  socket.on('host:check', (list, ack) => {
+    if (!Array.isArray(list)) return ack?.([]);
+    ack?.(list.slice(0, 50).flatMap(({ code, hostToken } = {}) => {
+      const room = rooms.get(String(code));
+      if (!room || room.hostToken !== hostToken) return [];
+      return [{
+        code: room.code,
+        phase: room.phase,
+        players: room.players.size,
+        number: room.index + 1,
+        total: room.questions.length,
+      }];
+    }));
   });
 
   function hostRoom() {
@@ -368,6 +436,14 @@ io.on('connection', (socket) => {
     broadcast(room);
   });
 
+  socket.on('host:lock', (closed) => {
+    const room = hostRoom();
+    if (!room) return;
+    room.closed = !!closed;
+    log(room.code, room.closed ? 'entrada fechada' : 'entrada aberta');
+    broadcast(room);
+  });
+
   socket.on('host:kick', (playerId) => {
     const room = hostRoom();
     const p = room?.players.get(playerId);
@@ -401,6 +477,11 @@ io.on('connection', (socket) => {
       ack?.({ ok: true, code: room.code, playerId: existing.id, token: existing.token });
       return broadcast(room);
     }
+    if (room.closed) return ack?.({ ok: false, error: 'O apresentador fechou a entrada nesta sala.' });
+    if (room.players.size >= LIMITS.maxPlayers) {
+      return ack?.({ ok: false, error: `A sala está cheia (${LIMITS.maxPlayers} participantes).` });
+    }
+    if (badName(clean)) return ack?.({ ok: false, error: 'Escolha outro nome.' });
     const player = { id: token().slice(0, 12), token: token(), name: clean, score: 0, hits: 0, sockets: new Set(), online: true };
     room.players.set(player.id, player);
     attachPlayer(room, player);
@@ -447,15 +528,24 @@ io.on('connection', (socket) => {
   });
 });
 
-// Clean up abandoned rooms
-setInterval(() => {
+// Apaga salas abandonadas: qualquer sala parada há 6 h, e salas sem nenhum participante depois de 30 min.
+function cleanupRooms() {
   const now = Date.now();
-  for (const [code, room] of rooms) if (now - room.touched > ROOM_TTL_MS) rooms.delete(code);
-}, 10 * 60 * 1000).unref();
+  for (const [code, room] of rooms) {
+    const idle = now - room.touched;
+    if (idle > ROOM_TTL_MS || (room.players.size === 0 && idle > LIMITS.emptyRoomTtlMs)) {
+      clearTimeout(room.timer);
+      rooms.delete(code);
+      log(code, 'sala apagada por inatividade');
+    }
+  }
+  for (const ip of createdByIp.keys()) roomQuotaWaitMs(ip); // limpa IPs sem criações recentes
+}
+setInterval(cleanupRooms, Math.min(60 * 1000, LIMITS.emptyRoomTtlMs)).unref();
 
 server.listen(PORT, () => {
   console.log(`\nQuiz Bíblico rodando!`);
-  console.log(`  Apresentador: http://localhost:${PORT}/host`);
+  console.log(`  Anfitrião: http://localhost:${PORT}/host`);
   console.log(`  Participantes: ${publicBaseUrl()}`);
   console.log(`  Cadastro de perguntas: http://localhost:${PORT}/admin${ADMIN_PASSWORD ? ' (protegido por senha em outros aparelhos)' : ''}\n`);
 });

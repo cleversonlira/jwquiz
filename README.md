@@ -9,7 +9,7 @@ npm install
 npm start
 ```
 
-1. No computador ligado à TV ou ao projetor, abra **http://localhost:3000/host** e crie a sala.
+1. No computador ligado à TV ou ao projetor, abra **http://localhost:3000**, escolha **Sou anfitrião** (ou vá direto a `/host`) e crie a sala.
 2. Os participantes, **na mesma rede Wi-Fi**, leem o QR code ou abrem o endereço que aparece na tela e digitam o código da sala e o nome.
 3. Use **Liberar pergunta → Revelar resposta → Placar → Próxima**. No fim aparece o pódio com a pontuação de todos.
 
@@ -25,7 +25,7 @@ PUBLIC_URL=https://meu-quiz.exemplo.com npm start
 
 ## Cadastro de perguntas
 
-Abra **http://localhost:3000/admin**, ou clique em "Gerenciar perguntas" na tela do apresentador. Nessa tela você pode:
+Abra **http://localhost:3000/admin**. Nessa tela você pode:
 
 - criar, editar e excluir perguntas com 2 a 4 opções (dá para fazer perguntas de verdadeiro ou falso);
 - classificar cada pergunta por **categoria** (escolha uma da lista ou digite uma nova) e **dificuldade** (Fácil, Médio ou Difícil), e filtrar a lista por elas;
@@ -62,18 +62,37 @@ Os arquivos ficam em `deploy/vps/`, no mesmo padrão dos outros projetos: Docker
 
 1. Crie no DNS um registro **A** do domínio escolhido apontando para o IP da VPS.
 2. Primeira vez: `DOMAIN=quiz.seudominio.com deploy/vps/deploy.sh --setup`
-   - cria `/opt/quiz/.env` na VPS com `PUBLIC_URL` e duas senhas aleatórias (mostradas no fim): `ADMIN_PASSWORD` para o `/admin` e `HOST_PASSWORD` para o `/host`. Depois você pode trocá-las no `.env`;
+   - cria `/opt/quiz/.env` na VPS com `PUBLIC_URL` e uma senha aleatória para o `/admin` (`ADMIN_PASSWORD`, mostrada no fim). Depois você pode trocá-la no `.env`;
    - sobe o contêiner (porta interna 127.0.0.1:8795), configura o nginx com WebSocket e emite o certificado.
 3. Atualizações: `deploy/vps/deploy.sh`
 
 As perguntas cadastradas pelo `/admin` no servidor ficam no volume Docker `quiz_dados` e **não** são sobrescritas pelos deploys. O `questions.json` do projeto só é usado para iniciar o volume na primeira vez. Para trazer as perguntas do servidor para cá, use o link "Exportar" do `/admin`.
 
-### Login do apresentador e do cadastro
+### Anfitriões e jogadores
 
-Com senha configurada (`HOST_PASSWORD` e `ADMIN_PASSWORD`), quem abre o `/host` ou o `/admin` vê uma tela de login. Se a senha for a mesma para os dois, um único login libera as duas áreas. O acesso vale por 30 dias naquele navegador, e "Sair" encerra o acesso. Os participantes continuam entrando sem senha.
+A página inicial pergunta **"Sou anfitrião"** ou **"Sou jogador"**. Quem chega pelo QR code de uma sala vai direto para a tela de entrar.
+
+O anfitrião **não precisa de login**: qualquer pessoa cria a sua sala, e várias salas funcionam ao mesmo tempo. Quem controla cada sala é o navegador que a criou. Ele guarda as salas em **"Minhas salas"**, na tela de criar sala, de onde dá para retomar uma sala depois de fechar a aba. Cada aba controla uma sala, então o mesmo anfitrião pode conduzir duas salas em abas diferentes.
+
+Durante o jogo, o anfitrião pode **remover um participante** (✕ ao lado do nome, na sala de espera) e **fechar a entrada** da sala: ninguém novo entra, e quem já estava pode voltar.
+
+Para ninguém abusar da criação de salas, o servidor tem limites, ajustáveis por variável de ambiente:
+
+| Limite | Padrão | Variável |
+|---|---|---|
+| Salas criadas por IP | 5 a cada 10 min | `ROOMS_PER_IP`, `ROOMS_PER_IP_WINDOW_MS` |
+| Salas ativas no servidor | 200 | `MAX_ROOMS` |
+| Sala sem participantes é apagada após | 30 min | `EMPTY_ROOM_TTL_MS` |
+| Participantes por sala | 100 | `MAX_PLAYERS` |
+
+Qualquer sala parada há 6 horas também é apagada. Sem `PUBLIC_URL` (uso local), o próprio computador que roda o servidor não entra no limite por IP. Nomes de participantes passam por um filtro básico de palavrões.
+
+### Login do cadastro
+
+Com `ADMIN_PASSWORD` configurada, quem abre o `/admin` vê uma tela de login. O acesso vale por 30 dias naquele navegador, e "Sair" encerra o acesso.
 
 - **Tentativas erradas:** depois de 8 senhas erradas, aquele IP fica bloqueado por 10 minutos.
-- **Uso local:** sem senha definida, o `/host` fica aberto e o `/admin` só abre no próprio computador.
+- **Uso local:** sem senha definida, o `/admin` só abre no próprio computador.
 - **Trocar a senha:** edite `/opt/quiz/.env` na VPS e rode `deploy/vps/deploy.sh`. Todos os acessos abertos são encerrados.
 - **Scripts:** a API do cadastro também aceita `curl -u admin:SENHA`.
-- **Teste de navegador contra o servidor protegido:** `URL=https://... HOST_PASSWORD=... npm run test:browser`.
+- **Instalações antigas:** a variável `HOST_PASSWORD` no `.env` deixou de ser usada e pode ser apagada.

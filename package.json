@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node scripts/smoke-test.js",
     "start": "node server.js",
-    "test:browser": "node scripts/browser-test.js"
+    "test:browser": "node scripts/browser-test.js",
+    "test:limits": "node scripts/limits-test.js"
   },
   "keywords": [],
   "author": "",

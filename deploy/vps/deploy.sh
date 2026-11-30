@@ -5,7 +5,7 @@
 #   deploy/vps/deploy.sh                                   # atualização: envia o código, reconstrói, reinicia
 #
 # A imagem é construída na VPS. O domínio fica salvo em /opt/quiz/.env depois do --setup.
-# /admin e /host exigem usuário "admin" e as senhas geradas na VPS (ADMIN_PASSWORD e HOST_PASSWORD em /opt/quiz/.env).
+# /admin exige a senha gerada na VPS (ADMIN_PASSWORD em /opt/quiz/.env). O /host é aberto: qualquer um cria a sua sala.
 set -euo pipefail
 
 VPS="${VPS:-root@46.202.88.184}"
@@ -31,16 +31,6 @@ if [[ ! -f "$REMOTE/.env" ]]; then
 fi
 REMOTO
 fi
-
-# Senha do apresentador (/host), separada da do cadastro: pode ser passada a quem conduz as partidas.
-# Criada também em instalações antigas que ainda não a têm.
-ssh "$VPS" REMOTE="$REMOTE" bash -s <<'REMOTO'
-set -euo pipefail
-if [[ -f "$REMOTE/.env" ]] && ! grep -q '^HOST_PASSWORD=' "$REMOTE/.env"; then
-  printf 'HOST_PASSWORD=%s\n' "$(openssl rand -base64 12 | tr -d '/+=')" >> "$REMOTE/.env"
-  echo "[deploy] senha do /host gerada em $REMOTE/.env"
-fi
-REMOTO
 
 DOMAIN="$(ssh "$VPS" "sed -n 's|^PUBLIC_URL=https\?://||p' $REMOTE/.env 2>/dev/null")"
 [[ -n "$DOMAIN" ]] || { echo "[deploy] $REMOTE/.env não existe na VPS. Rode primeiro: DOMAIN=... $0 --setup" >&2; exit 1; }
@@ -93,6 +83,6 @@ certbot --nginx --non-interactive --redirect -d "$DOMAIN"
 echo "[deploy] nginx e TLS prontos"
 REMOTO
 fi
-info "Senhas (usuário: admin) — /admin: $(ssh "$VPS" "sed -n \"s/^ADMIN_PASSWORD=//p\" $REMOTE/.env | tr -d \"'\"")  /host: $(ssh "$VPS" "sed -n \"s/^HOST_PASSWORD=//p\" $REMOTE/.env | tr -d \"'\"")"
+info "Senha do /admin: $(ssh "$VPS" "sed -n \"s/^ADMIN_PASSWORD=//p\" $REMOTE/.env | tr -d \"'\"")"
 
-info "Pronto: https://$DOMAIN/host"
+info "Pronto: https://$DOMAIN"

@@ -25,22 +25,14 @@ async function humanTap(page, selector) {
   return true;
 }
 
-// Com o servidor protegido por senha (HOST_PASSWORD na VPS), passe a mesma senha ao teste:
-// ele entra pela tela de login, como uma pessoa faria.
-async function loginIfAsked(page) {
-  if (!new globalThis.URL(page.url()).pathname.startsWith('/login')) return;
-  if (!process.env.HOST_PASSWORD) throw new Error('O servidor pediu login: defina HOST_PASSWORD.');
-  await page.fill('#password', process.env.HOST_PASSWORD);
-  await page.click('#submit');
-  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 5000 });
-}
 
-async function newHost(browser) {
-  const ctx = await browser.newContext();
+// O anfitrião entra pela página inicial ("Sou anfitrião"), sem login.
+async function newHost(browser, ctx) {
+  ctx = ctx || await browser.newContext();
   const host = await ctx.newPage();
   watch(host, 'apresentador');
-  await host.goto(`${URL}/host`);
-  await loginIfAsked(host);
+  await host.goto(URL);
+  await host.click('#role-host');
   await host.waitForSelector('#cats .toggle');
   await host.selectOption('#count', '5');
   await host.selectOption('#time', '30');
@@ -170,6 +162,7 @@ async function playRound(host, players, round) {
     const host2 = await host.context().newPage();
     watch(host2, 'apresentador-aba2');
     await host2.goto(`${URL}/host`);
+    await host2.click(`[data-resume="${code}"]`, { timeout: 3000 }); // "Minhas salas"
     await host2.waitForSelector('#next, #scoreboard', { timeout: 3000 });
     await host.waitForSelector('#takeback', { timeout: 3000 });
     console.log(`  aba antiga mostra: "${(await host.textContent('h2')).trim()}"; aba nova controla a sala ✓`);
@@ -189,6 +182,64 @@ async function playRound(host, players, round) {
     await join(p, c2, 'Veterano'); // QR da sala nova: precisa cair na tela de entrar da sala nova
     console.log(`  agora está em: "${await p.textContent('#badge')}" ✓`);
     assert((await p.textContent('#badge')).includes(c2));
+  }
+
+  // ---------- 7. Um anfitrião, duas salas em duas abas do mesmo navegador ----------
+  console.log('7) Um anfitrião com duas salas em duas abas do mesmo navegador');
+  {
+    const ctx = await browser.newContext();
+    const a = await newHost(browser, ctx);
+    const b = await newHost(browser, ctx);
+    assert.notEqual(a.code, b.code);
+    for (const [h, code] of [[a.host, a.code], [b.host, b.code]]) {
+      await h.reload();
+      await h.waitForSelector('.room-code', { timeout: 3000 });
+      assert.equal((await h.textContent('.room-code')).trim(), code, 'cada aba volta para a sua própria sala');
+    }
+    const t = await ctx.newPage();
+    watch(t, 'apresentador-aba3');
+    await t.goto(`${URL}/host`);
+    await t.waitForSelector(`[data-resume="${a.code}"]`, { timeout: 3000 });
+    const listed = await t.$$eval('[data-resume]', (els) => els.map((e) => e.dataset.resume));
+    console.log(`  abas controlam ${a.code} e ${b.code}; "Minhas salas" na terceira aba: ${listed.join(', ')} ✓`);
+    assert(listed.includes(a.code) && listed.includes(b.code));
+  }
+
+  // ---------- 8. Fechar a entrada da sala ----------
+  console.log('8) Anfitrião fecha a entrada da sala');
+  {
+    const { host, code } = await newHost(browser);
+    const p1 = await (await browser.newContext()).newPage();
+    watch(p1, 'antes');
+    await join(p1, code, 'Antes');
+    await humanTap(host, '#lock');
+    await host.waitForFunction(() => document.getElementById('lock').textContent.includes('fechada'), null, { timeout: 3000 });
+    const p2 = await (await browser.newContext()).newPage();
+    await p2.goto(`${URL}/?sala=${code}`);
+    await p2.waitForSelector('#join');
+    await p2.fill('#name', 'Depois');
+    await p2.click('#join button');
+    await p2.waitForFunction(() => document.getElementById('err').textContent.length > 0, null, { timeout: 3000 });
+    console.log(`  novo participante com a entrada fechada: "${await p2.textContent('#err')}"`);
+    await p1.reload(); // quem já estava continua na sala
+    await p1.waitForFunction(() => document.getElementById('badge').textContent.startsWith('Antes'), null, { timeout: 3000 });
+    await humanTap(host, '#lock');
+    await host.waitForFunction(() => !document.getElementById('lock').textContent.includes('fechada'), null, { timeout: 3000 });
+    await join(p2, code, 'Depois');
+    console.log('  entrada reaberta: o novo participante entrou ✓');
+  }
+
+  // ---------- 9. Página inicial para quem vai jogar ----------
+  console.log('9) Página inicial: "Sou jogador"');
+  {
+    const p = await (await browser.newContext({ viewport: { width: 390, height: 800 } })).newPage();
+    watch(p, 'inicio');
+    await p.goto(URL);
+    await p.click('#role-player');
+    await p.waitForSelector('#join #code');
+    await p.click('#back');
+    await p.waitForSelector('#role-host');
+    console.log('  escolha → entrar com código → voltar ✓');
   }
 
   await browser.close();
