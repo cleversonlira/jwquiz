@@ -52,24 +52,35 @@ function refreshCategoryControls() {
   fd.innerHTML = `<option value="">Todas as dificuldades</option>` + Bible.DIFFICULTIES
     .map((d) => `<option value="${d.id}">${d.label} (${questions.filter((q) => q.dificuldade === d.id).length})</option>`).join('');
   fd.value = curD;
+
+  const pers = new Map();
+  for (const q of questions) if (q.personagem) pers.set(q.personagem, (pers.get(q.personagem) || 0) + 1);
+  const names = [...pers.keys()].sort((a, b) => a.localeCompare(b, 'pt'));
+  $('pers-list').innerHTML = names.map((p) => `<option value="${esc(p)}">`).join('');
+  const fp = $('f-pers');
+  const curP = fp.value;
+  fp.innerHTML = `<option value="">Todos os personagens</option>` +
+    names.map((p) => `<option value="${esc(p)}">${esc(p)} (${pers.get(p)})</option>`).join('');
+  fp.value = pers.has(curP) ? curP : '';
 }
 
 function renderList() {
   const term = normalize($('search').value.trim());
   const cat = $('f-cat').value;
   const dif = $('f-dif').value;
+  const pers = $('f-pers').value;
   $('count').textContent = questions.length;
   const items = questions
     .map((q, i) => ({ q, n: i + 1 }))
-    .filter(({ q }) => (!cat || q.categoria === cat) && (!dif || q.dificuldade === dif))
-    .filter(({ q }) => !term || normalize([q.pergunta, q.referencia.texto, q.categoria, ...q.opcoes].join(' ')).includes(term));
+    .filter(({ q }) => (!cat || q.categoria === cat) && (!dif || q.dificuldade === dif) && (!pers || q.personagem === pers))
+    .filter(({ q }) => !term || normalize([q.pergunta, q.referencia.texto, q.categoria, q.personagem || '', ...q.opcoes].join(' ')).includes(term));
 
   $('list').innerHTML = items.length
     ? items.map(({ q, n }) => `
       <li class="${q.id === editingId ? 'active' : ''}" data-id="${esc(q.id)}" tabindex="0">
         <span class="qn">${n}</span>
         <div class="qbody">
-          <div class="qtags">${questionTags({ category: q.categoria, difficulty: q.dificuldade })}</div>
+          <div class="qtags">${questionTags({ category: q.categoria, difficulty: q.dificuldade })}${q.personagem ? ` <span class="pill">👤 ${esc(q.personagem)}</span>` : ''}</div>
           <div class="qtext">${esc(q.pergunta)}</div>
           <div class="qmeta">✓ ${esc(q.opcoes[q.correta])} · <span class="qref">📖 ${esc(q.referencia.texto)}</span></div>
         </div>
@@ -154,6 +165,7 @@ function fillForm(q) {
   // Nova pergunta herda a categoria/dificuldade da última salva, agilizando cadastros em sequência.
   $('categoria').value = q ? q.categoria : lastClass.categoria;
   form.dificuldade.value = q ? q.dificuldade : lastClass.dificuldade;
+  $('personagem').value = q ? q.personagem || '' : lastClass.personagem || '';
   document.querySelectorAll('.opt-input').forEach((el, i) => (el.value = q?.opcoes[i] || ''));
   if (q) form.correta.value = String(q.correta);
   $('livro').value = q ? String(q.referencia.livro) : '';
@@ -200,6 +212,7 @@ function collect() {
     pergunta: $('pergunta').value,
     categoria: $('categoria').value,
     dificuldade: form.dificuldade.value,
+    personagem: $('personagem').value,
     opcoes: filled.map((o) => o.v),
     correta: filled.findIndex((o) => o.i === chosen),
     explicacao: $('explicacao').value,
@@ -218,7 +231,7 @@ form.addEventListener('submit', async (e) => {
       ? await api('PUT', `/api/questions/${editingId}`, body)
       : await api('POST', '/api/questions', body);
     const wasNew = !editingId;
-    lastClass = { categoria: question.categoria, dificuldade: question.dificuldade };
+    lastClass = { categoria: question.categoria, dificuldade: question.dificuldade, personagem: question.personagem || '' };
     await loadQuestions();
     if (wasNew) {
       toast('Pergunta adicionada ✓');
@@ -252,6 +265,7 @@ $('new').onclick = startNew;
 $('search').oninput = renderList;
 $('f-cat').onchange = renderList;
 $('f-dif').onchange = renderList;
+$('f-pers').onchange = renderList;
 
 let toastTimer;
 function toast(msg) {

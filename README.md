@@ -15,6 +15,8 @@ npm start
 
 Ao criar a sala, você escolhe quais categorias e dificuldades entram na partida, vendo quantas perguntas estão disponíveis. Também pode marcar "Começar pelas mais fáceis", para a dificuldade aumentar ao longo do jogo.
 
+Para uma partida só sobre uma pessoa da Bíblia, escolha em **"Perguntas sobre"** a opção **"Somente Ezequiel"**, por exemplo. A lista mostra os personagens que têm perguntas marcadas no cadastro.
+
 Cada acerto vale conforme a dificuldade: **Fácil 100, Médio 150 e Difícil 200 pontos**. Com o cronômetro ligado (10, 20, 30 ou 60 s, escolhido ao criar a sala), a resposta certa ganha também um bônus por rapidez de até o mesmo valor (até +200 numa difícil respondida na hora), diminuindo de forma linear até 0 no fim do tempo. Quando o tempo acaba, as respostas são bloqueadas e o apresentador revela quando quiser. Se um participante recarregar a página ou o celular bloquear, ele volta para a partida automaticamente. Se fechar a aba, basta entrar de novo com o mesmo nome para recuperar a pontuação. Cada aba do navegador conta como um participante diferente.
 
 Para hospedar na internet, defina `PUBLIC_URL`, que é o endereço usado no QR code:
@@ -29,6 +31,7 @@ Abra **http://localhost:3000/admin**. Nessa tela você pode:
 
 - criar, editar e excluir perguntas com 2 a 4 opções (dá para fazer perguntas de verdadeiro ou falso);
 - classificar cada pergunta por **categoria** (escolha uma da lista ou digite uma nova) e **dificuldade** (Fácil, Médio ou Difícil), e filtrar a lista por elas;
+- marcar o **personagem** da pergunta (opcional, ex.: Ezequiel). Basta digitar um nome novo para criar outro personagem, que passa a aparecer como opção ao criar a sala;
 - escolher a referência em listas (livro, capítulo, versículo inicial e final). O texto, como "Mateus 26:14-16", e o link do jw.org são gerados automaticamente, e você pode conferir o link antes de salvar;
 - escrever a explicação e o termo usado em "Pesquisar o assunto";
 - buscar perguntas e exportar todas num arquivo JSON, como backup.

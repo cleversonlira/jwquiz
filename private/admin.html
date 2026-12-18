@@ -27,6 +27,7 @@
           <input type="text" id="search" placeholder="Buscar por pergunta, resposta ou referência…" autocomplete="off">
           <select id="f-cat" aria-label="Filtrar por categoria"></select>
           <select id="f-dif" aria-label="Filtrar por dificuldade"></select>
+          <select id="f-pers" aria-label="Filtrar por personagem"></select>
         </div>
         <ul class="qlist" id="list"></ul>
       </section>
@@ -50,6 +51,12 @@
               <label>Dificuldade</label>
               <div class="segmented" id="dif-seg"></div>
             </div>
+          </div>
+
+          <div>
+            <label for="personagem">Personagem <span class="hint">(opcional) · para partidas só sobre essa pessoa</span></label>
+            <input type="text" id="personagem" list="pers-list" maxlength="40" placeholder="Ex.: Ezequiel" autocomplete="off">
+            <datalist id="pers-list"></datalist>
           </div>
 
           <div>

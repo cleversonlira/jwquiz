@@ -270,7 +270,7 @@ fieldset.ref legend { color: var(--muted); font-size: 14px; padding: 0 6px; }
 .qtags .pill { font-size: 12px; padding: 2px 9px; }
 
 .filters { display: grid; gap: 8px; grid-template-columns: 1fr; }
-@media (min-width: 640px) { .filters { grid-template-columns: 1fr 190px 190px; } }
+@media (min-width: 640px) { .filters { grid-template-columns: repeat(3, 1fr); } .filters input { grid-column: 1 / -1; } }
 .filters input, .filters select { font-size: 16px; padding: 11px 14px; }
 
 .class-grid { display: grid; gap: 12px; grid-template-columns: 1fr; }

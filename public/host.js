@@ -190,6 +190,10 @@ function renderSetup(notice = '') {
     <form class="card stack" id="setup" style="max-width:560px;margin:0 auto">
       ${notice ? `<p class="muted" style="margin:0">${esc(notice)}</p>` : ''}
       <h1>Nova partida</h1>
+      <div id="who-box" class="hidden">
+        <label for="who">Perguntas sobre</label>
+        <select id="who"><option value="">Todos os assuntos</option></select>
+      </div>
       <div>
         <label>Categorias</label>
         <div class="toggles" id="cats"><span class="muted">Carregando…</span></div>
@@ -239,10 +243,21 @@ function renderSetup(notice = '') {
     <label class="toggle"><input type="checkbox" name="${name}" value="${esc(value)}" checked>
       <span>${esc(label)} <small>${count}</small></span></label>`;
 
+  // Com um personagem escolhido, os números ao lado de cada categoria/dificuldade contam só as perguntas dele.
+  const byWho = () => catalog.filter((q) => !form.who.value || q.personagem === form.who.value);
+
+  function updateCounts() {
+    const list = byWho();
+    form.querySelectorAll('.toggle input').forEach((i) => {
+      const key = i.name === 'cat' ? 'categoria' : 'dificuldade';
+      i.parentElement.querySelector('small').textContent = list.filter((q) => q[key] === i.value).length;
+    });
+  }
+
   function updateAvailable() {
     const cats = new Set(checked('cats'));
     const difs = new Set(checked('difs'));
-    const n = catalog.filter((q) => cats.has(q.categoria) && difs.has(q.dificuldade)).length;
+    const n = byWho().filter((q) => cats.has(q.categoria) && difs.has(q.dificuldade)).length;
     const count = Number(form.count.value);
     let msg = `${n} pergunta(s) disponível(is) com esses filtros.`;
     if (n && count > n) msg += ` A partida terá ${n}.`;
@@ -261,9 +276,20 @@ function renderSetup(notice = '') {
       : '<span class="muted">Nenhuma pergunta cadastrada.</span>';
     document.getElementById('difs').innerHTML = Bible.DIFFICULTIES
       .map((d) => toggle('dif', d.id, d.label, list.filter((q) => q.dificuldade === d.id).length)).join('');
+    const whoCounts = new Map();
+    for (const q of list) if (q.personagem) whoCounts.set(q.personagem, (whoCounts.get(q.personagem) || 0) + 1);
+    if (whoCounts.size) {
+      form.who.innerHTML += [...whoCounts.keys()].sort((a, b) => a.localeCompare(b, 'pt'))
+        .map((p) => `<option value="${esc(p)}">Somente ${esc(p)} (${whoCounts.get(p)})</option>`).join('');
+      document.getElementById('who-box').classList.remove('hidden');
+    }
     form.querySelectorAll('.toggle input').forEach((i) => (i.onchange = updateAvailable));
     updateAvailable();
   });
+  form.who.onchange = () => {
+    updateCounts();
+    updateAvailable();
+  };
   form.count.onchange = updateAvailable;
 
   form.addEventListener('submit', (e) => {
@@ -279,6 +305,7 @@ function renderSetup(notice = '') {
       // null = todas (inclui categorias criadas depois que a tela foi aberta)
       categorias: cats.length === allCats ? null : cats,
       dificuldades: difs.length === Bible.DIFFICULTIES.length ? null : difs,
+      personagem: form.who.value || null,
     };
     const btn = document.getElementById('create');
     btn.disabled = true;

@@ -301,8 +301,10 @@ io.on('connection', (socket) => {
     if (!all.length) return ack?.({ ok: false, error: 'Nenhuma pergunta cadastrada. Cadastre perguntas em /admin.' });
     const cats = Array.isArray(opts.categorias) ? new Set(opts.categorias) : null; // null = todas
     const difs = Array.isArray(opts.dificuldades) ? new Set(opts.dificuldades) : null;
-    const pool = all.filter((q) => (!cats || cats.has(q.categoria)) && (!difs || difs.has(q.dificuldade)));
-    if (!pool.length) return ack?.({ ok: false, error: 'Nenhuma pergunta com essas categorias e dificuldades.' });
+    const personagem = typeof opts.personagem === 'string' && opts.personagem ? opts.personagem : null; // null = todos
+    const pool = all.filter((q) => (!cats || cats.has(q.categoria)) && (!difs || difs.has(q.dificuldade))
+      && (!personagem || q.personagem === personagem));
+    if (!pool.length) return ack?.({ ok: false, error: 'Nenhuma pergunta com esses filtros.' });
     let qs = opts.shuffle === false ? pool.slice() : shuffle(pool);
     const limit = Number(opts.count);
     if (limit > 0) qs = qs.slice(0, limit);
@@ -342,9 +344,9 @@ io.on('connection', (socket) => {
     broadcast(room);
   });
 
-  // Categoria/dificuldade de cada pergunta, para a tela de criar sala montar os filtros e contar.
+  // Categoria/dificuldade/personagem de cada pergunta, para a tela de criar sala montar os filtros e contar.
   socket.on('host:catalog', (_data, ack) => {
-    ack?.(store.all().map((q) => ({ categoria: q.categoria, dificuldade: q.dificuldade })));
+    ack?.(store.all().map((q) => ({ categoria: q.categoria, dificuldade: q.dificuldade, personagem: q.personagem || '' })));
   });
 
   socket.on('host:resume', ({ code, hostToken } = {}, ack) => {
