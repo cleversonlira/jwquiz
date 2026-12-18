@@ -190,6 +190,10 @@ function renderSetup(notice = '') {
     <form class="card stack" id="setup" style="max-width:560px;margin:0 auto">
       ${notice ? `<p class="muted" style="margin:0">${esc(notice)}</p>` : ''}
       <h1>Nova partida</h1>
+      <div id="book-box" class="hidden">
+        <label for="book">Livro da Bíblia</label>
+        <select id="book"><option value="">Todos os livros</option></select>
+      </div>
       <div id="who-box" class="hidden">
         <label for="who">Perguntas sobre</label>
         <select id="who"><option value="">Todos os assuntos</option></select>
@@ -251,8 +255,9 @@ function renderSetup(notice = '') {
     <label class="toggle"><input type="checkbox" name="${name}" value="${esc(value)}" checked>
       <span>${esc(label)} <small>${count}</small></span></label>`;
 
-  // Com um personagem escolhido, os números ao lado de cada categoria/dificuldade contam só as perguntas dele.
-  const byWho = () => catalog.filter((q) => !form.who.value || q.personagem === form.who.value);
+  // Com um livro ou personagem escolhido, os números ao lado de cada categoria/dificuldade contam só as perguntas dele.
+  const byWho = () => catalog.filter((q) => (!form.who.value || q.personagem === form.who.value)
+    && (!form.book.value || q.livro === Number(form.book.value)));
 
   function updateCounts() {
     const list = byWho();
@@ -291,10 +296,17 @@ function renderSetup(notice = '') {
         .map((p) => `<option value="${esc(p)}">Somente ${esc(p)} (${whoCounts.get(p)})</option>`).join('');
       document.getElementById('who-box').classList.remove('hidden');
     }
+    const bookCounts = new Map();
+    for (const q of list) if (q.livro) bookCounts.set(q.livro, (bookCounts.get(q.livro) || 0) + 1);
+    if (bookCounts.size) {
+      form.book.innerHTML += Bible.BOOKS.filter((b) => bookCounts.has(b.number))
+        .map((b) => `<option value="${b.number}">Somente ${esc(b.name)} (${bookCounts.get(b.number)})</option>`).join('');
+      document.getElementById('book-box').classList.remove('hidden');
+    }
     form.querySelectorAll('.toggle input').forEach((i) => (i.onchange = updateAvailable));
     updateAvailable();
   });
-  form.who.onchange = () => {
+  form.who.onchange = form.book.onchange = () => {
     updateCounts();
     updateAvailable();
   };
@@ -316,6 +328,7 @@ function renderSetup(notice = '') {
       categorias: cats.length === allCats ? null : cats,
       dificuldades: difs.length === Bible.DIFFICULTIES.length ? null : difs,
       personagem: form.who.value || null,
+      livro: Number(form.book.value) || null,
     };
     const btn = document.getElementById('create');
     btn.disabled = true;

@@ -320,8 +320,9 @@ io.on('connection', (socket) => {
     const cats = Array.isArray(opts.categorias) ? new Set(opts.categorias) : null; // null = todas
     const difs = Array.isArray(opts.dificuldades) ? new Set(opts.dificuldades) : null;
     const personagem = typeof opts.personagem === 'string' && opts.personagem ? opts.personagem : null; // null = todos
+    const livro = Number.isInteger(opts.livro) && opts.livro > 0 ? opts.livro : null; // null = todos os livros
     const pool = all.filter((q) => (!cats || cats.has(q.categoria)) && (!difs || difs.has(q.dificuldade))
-      && (!personagem || q.personagem === personagem));
+      && (!personagem || q.personagem === personagem) && (!livro || q.referencia?.livro === livro));
     if (!pool.length) return ack?.({ ok: false, error: 'Nenhuma pergunta com esses filtros.' });
     let qs = opts.shuffle === false ? pool.slice() : shuffle(pool);
     const limit = Number(opts.count);
@@ -365,9 +366,11 @@ io.on('connection', (socket) => {
     broadcast(room);
   });
 
-  // Categoria/dificuldade/personagem de cada pergunta, para a tela de criar sala montar os filtros e contar.
+  // Categoria/dificuldade/personagem/livro de cada pergunta, para a tela de criar sala montar os filtros e contar.
   socket.on('host:catalog', (_data, ack) => {
-    ack?.(store.all().map((q) => ({ categoria: q.categoria, dificuldade: q.dificuldade, personagem: q.personagem || '' })));
+    ack?.(store.all().map((q) => ({
+      categoria: q.categoria, dificuldade: q.dificuldade, personagem: q.personagem || '', livro: q.referencia?.livro || 0,
+    })));
   });
 
   socket.on('host:resume', ({ code, hostToken } = {}, ack) => {

@@ -17,6 +17,8 @@ Ao criar a sala, você escolhe quais categorias e dificuldades entram na partida
 
 Para uma partida só sobre uma pessoa da Bíblia, escolha em **"Perguntas sobre"** a opção **"Somente Ezequiel"**, por exemplo. A lista mostra os personagens que têm perguntas marcadas no cadastro.
 
+Para uma partida só sobre um livro, escolha em **"Livro da Bíblia"** a opção **"Somente Gênesis"**, por exemplo. O livro é o da referência de cada pergunta, e dá para combinar com o personagem, as categorias e a dificuldade.
+
 Também dá para marcar **"Eu libero as alternativas de cada pergunta"**: a pergunta e as alternativas aparecem, mas só podem ser tocadas depois que o apresentador toca em **"Liberar alternativas"**, quando todos já leram. O cronômetro e o bônus por rapidez só começam a contar nesse momento.
 
 Com **"Permitir trocar a resposta"**, o participante pode tocar em outra alternativa até o tempo acabar (sem cronômetro, até o apresentador revelar). Vale a última escolha, e o bônus por rapidez conta a partir dela. Sem essa opção, a primeira resposta é a final.

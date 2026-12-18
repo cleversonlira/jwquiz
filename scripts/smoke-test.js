@@ -164,6 +164,11 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
   assert(jesus.seen.every((q) => q.category === 'Vida de Jesus' && q.difficulty === 'facil'));
   console.log(`Filtro "Vida de Jesus" + Fácil: ${jesus.seen.length} perguntas, todas corretas`);
 
+  const livro = catalog.find((q) => q.livro).livro;
+  const book = await playQuestions({ count: 0, livro });
+  assert.equal(book.seen.length, catalog.filter((q) => q.livro === livro).length);
+  console.log(`Filtro por livro (${livro}): ${book.seen.length} perguntas`);
+
   const prog = await playQuestions({ count: 0, progressive: true });
   const order = prog.seen.map((q) => ({ facil: 0, medio: 1, dificil: 2 }[q.difficulty]));
   assert.deepEqual(order, order.slice().sort());
