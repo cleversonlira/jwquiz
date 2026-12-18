@@ -230,7 +230,8 @@
       "versiculo": 16,
       "texto": "Daniel 6:16"
     },
-    "tema": "Daniel cova dos leões"
+    "tema": "Daniel cova dos leões",
+    "personagem": "Daniel"
   },
   {
     "id": "0187a49bea79",
@@ -678,7 +679,8 @@
       "versiculo": 5,
       "texto": "Daniel 5:5"
     },
-    "tema": "Belsazar escrita na parede"
+    "tema": "Belsazar escrita na parede",
+    "personagem": "Daniel"
   },
   {
     "id": "feffbe367a98",
@@ -1249,7 +1251,8 @@
       "versiculo": 44,
       "texto": "Daniel 2:44"
     },
-    "tema": "Reino de Deus Daniel 2:44"
+    "tema": "Reino de Deus Daniel 2:44",
+    "personagem": "Daniel"
   },
   {
     "id": "209c93bc1624",
@@ -1376,7 +1379,8 @@
       "versiculoFim": 21,
       "texto": "Daniel 8:20, 21"
     },
-    "tema": "Daniel 8 carneiro bode"
+    "tema": "Daniel 8 carneiro bode",
+    "personagem": "Daniel"
   },
   {
     "id": "1717036072fb",
@@ -2444,5 +2448,524 @@
     },
     "tema": "Jeová Está Ali",
     "personagem": "Ezequiel"
+  },
+  {
+    "id": "f543ffe8fb79",
+    "pergunta": "Que nome babilônico o chefe dos oficiais da corte deu a Daniel?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Beltessazar",
+      "Belsazar",
+      "Abednego",
+      "Mesaque"
+    ],
+    "correta": 0,
+    "explicacao": "Daniel recebeu o nome Beltessazar. Hananias, Misael e Azarias passaram a se chamar Sadraque, Mesaque e Abednego.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 1,
+      "versiculo": 7,
+      "texto": "Daniel 1:7"
+    },
+    "tema": "Daniel Beltessazar",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "b954282e9e07",
+    "pergunta": "O que Daniel pediu para comer, em vez das iguarias do rei?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Pão e mel",
+      "Vegetais e água",
+      "Peixe e frutas",
+      "Só pão"
+    ],
+    "correta": 1,
+    "explicacao": "Daniel decidiu não se contaminar com as iguarias e o vinho do rei. Pediu vegetais para comer e água para beber, por um teste de dez dias.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 1,
+      "versiculo": 8,
+      "versiculoFim": 12,
+      "texto": "Daniel 1:8-12"
+    },
+    "tema": "Daniel vegetais e água",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "45ca60b26f61",
+    "pergunta": "Quantos dias durou o teste da alimentação de Daniel e seus três amigos?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "3",
+      "7",
+      "10",
+      "40"
+    ],
+    "correta": 2,
+    "explicacao": "Depois de dez dias, eles pareciam mais saudáveis e mais bem nutridos do que todos os jovens que comiam as iguarias do rei.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 1,
+      "versiculo": 12,
+      "versiculoFim": 15,
+      "texto": "Daniel 1:12-15"
+    },
+    "tema": "Daniel teste dez dias",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "709f6c7f77cd",
+    "pergunta": "Quais eram os nomes hebraicos dos três amigos de Daniel?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Sadraque, Mesaque e Abednego",
+      "Esdras, Neemias e Ageu",
+      "Hananias, Misael e Azarias",
+      "Calebe, Josué e Arão"
+    ],
+    "correta": 2,
+    "explicacao": "Hananias, Misael e Azarias eram os nomes hebraicos. Sadraque, Mesaque e Abednego foram os nomes dados a eles em Babilônia.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 1,
+      "versiculo": 6,
+      "versiculoFim": 7,
+      "texto": "Daniel 1:6, 7"
+    },
+    "tema": "Hananias Misael Azarias",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "90abb01afaf4",
+    "pergunta": "No sonho de Nabucodonosor, de que material era a cabeça da imagem?",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Prata",
+      "Ferro",
+      "Cobre",
+      "Ouro"
+    ],
+    "correta": 3,
+    "explicacao": "A cabeça era de ouro fino. Daniel explicou que ela representava o próprio Nabucodonosor, rei de Babilônia.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 2,
+      "versiculo": 32,
+      "versiculoFim": 38,
+      "texto": "Daniel 2:32-38"
+    },
+    "tema": "imagem do sonho de Nabucodonosor",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "0e4ee8fc5625",
+    "pergunta": "No sonho da imagem, o que a destruiu?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Uma pedra cortada do monte sem mãos humanas",
+      "Um raio do céu",
+      "Um grande exército",
+      "Um terremoto"
+    ],
+    "correta": 0,
+    "explicacao": "Uma pedra cortada sem mãos atingiu os pés da imagem e a esmigalhou. A pedra virou um grande monte que encheu toda a terra: o Reino de Deus.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 2,
+      "versiculo": 34,
+      "versiculoFim": 35,
+      "texto": "Daniel 2:34, 35"
+    },
+    "tema": "pedra cortada do monte Daniel 2",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "01be2ca9769f",
+    "pergunta": "De que eram feitos os pés da imagem do sonho de Nabucodonosor?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Só de ferro",
+      "De ferro misturado com barro",
+      "De cobre",
+      "De prata"
+    ],
+    "correta": 1,
+    "explicacao": "As pernas eram de ferro e os pés, em parte de ferro e em parte de barro: um reino em parte forte e em parte frágil.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 2,
+      "versiculo": 33,
+      "texto": "Daniel 2:33"
+    },
+    "tema": "pés de ferro e barro",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "3536c07e6910",
+    "pergunta": "Por que Sadraque, Mesaque e Abednego foram jogados na fornalha?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Roubaram o tesouro do rei",
+      "Fugiram de Babilônia",
+      "Recusaram-se a adorar a imagem de ouro",
+      "Desobedeceram a Daniel"
+    ],
+    "correta": 2,
+    "explicacao": "Eles não se curvaram diante da imagem de ouro que Nabucodonosor levantou, porque adoravam somente a Jeová.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 3,
+      "versiculo": 14,
+      "versiculoFim": 18,
+      "texto": "Daniel 3:14-18"
+    },
+    "tema": "fornalha ardente",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "c693b6e2f1bf",
+    "pergunta": "Quantas vezes mais quente Nabucodonosor mandou aquecer a fornalha?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "2",
+      "3",
+      "7",
+      "10"
+    ],
+    "correta": 2,
+    "explicacao": "Furioso, o rei mandou aquecer a fornalha sete vezes mais do que o normal.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 3,
+      "versiculo": 19,
+      "texto": "Daniel 3:19"
+    },
+    "tema": "fornalha sete vezes mais quente",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "46c5191ed570",
+    "pergunta": "Quantos homens Nabucodonosor viu andando no meio do fogo?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "correta": 2,
+    "explicacao": "Ele viu quatro homens soltos andando no fogo, sem nenhum dano, e o quarto parecia um filho dos deuses.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 3,
+      "versiculo": 24,
+      "versiculoFim": 25,
+      "texto": "Daniel 3:24, 25"
+    },
+    "tema": "quarto homem na fornalha",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "ffb82d605bc9",
+    "pergunta": "O que aconteceu com Nabucodonosor por \"sete tempos\", como Daniel tinha explicado?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Ficou cego",
+      "Foi preso pelos medos",
+      "Viveu no templo de Jerusalém",
+      "Perdeu a razão e comeu vegetação como os touros"
+    ],
+    "correta": 3,
+    "explicacao": "Ele foi expulso do meio dos homens e comeu vegetação como os touros, até reconhecer que o Altíssimo é o Governante no reino da humanidade.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 4,
+      "versiculo": 32,
+      "versiculoFim": 33,
+      "texto": "Daniel 4:32, 33"
+    },
+    "tema": "Nabucodonosor sete tempos",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "e59c03639805",
+    "pergunta": "Que palavras foram escritas na parede durante o banquete de Belsazar?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "MENE, MENE, TEQUEL e PARSIM",
+      "SANTO, SANTO, SANTO",
+      "JEOVÁ ESTÁ ALI",
+      "REI DOS REIS"
+    ],
+    "correta": 0,
+    "explicacao": "Daniel explicou: Deus contou os dias do reino, Belsazar foi pesado na balança e achado em falta, e o reino seria dado aos medos e aos persas.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 5,
+      "versiculo": 25,
+      "versiculoFim": 28,
+      "texto": "Daniel 5:25-28"
+    },
+    "tema": "MENE MENE TEQUEL PARSIM",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "43d834651dea",
+    "pergunta": "Quem recebeu o reino de Babilônia na noite em que Belsazar foi morto?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Ciro, o persa",
+      "Dario, o medo",
+      "Nabucodonosor",
+      "Assuero"
+    ],
+    "correta": 1,
+    "explicacao": "Naquela mesma noite, Belsazar foi morto, e Dario, o medo, recebeu o reino, com cerca de 62 anos.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 5,
+      "versiculo": 30,
+      "versiculoFim": 31,
+      "texto": "Daniel 5:30, 31"
+    },
+    "tema": "Dario o medo",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "d84722326849",
+    "pergunta": "Quantas vezes por dia Daniel orava, mesmo depois do decreto do rei?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "1",
+      "2",
+      "3",
+      "7"
+    ],
+    "correta": 2,
+    "explicacao": "Daniel continuou orando três vezes por dia, de joelhos, diante das janelas abertas na direção de Jerusalém, como fazia antes.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 6,
+      "versiculo": 10,
+      "texto": "Daniel 6:10"
+    },
+    "tema": "Daniel orava três vezes por dia",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "2051f1a40145",
+    "pergunta": "Segundo Daniel, por que os leões não lhe fizeram mal?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Estavam doentes",
+      "O rei deu comida a eles",
+      "Deus enviou seu anjo e fechou a boca dos leões",
+      "Daniel lutou com eles"
+    ],
+    "correta": 2,
+    "explicacao": "Daniel disse ao rei que Deus enviou seu anjo e fechou a boca dos leões, porque ele foi achado inocente.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 6,
+      "versiculo": 22,
+      "texto": "Daniel 6:22"
+    },
+    "tema": "Daniel cova dos leões anjo",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "e30b3662767e",
+    "pergunta": "Na visão de Daniel 7, como era o primeiro animal que saiu do mar?",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Um urso",
+      "Um leopardo com quatro asas",
+      "Um carneiro com dois chifres",
+      "Um leão com asas de águia"
+    ],
+    "correta": 3,
+    "explicacao": "O primeiro animal era como um leão com asas de águia. Depois vieram um urso, um leopardo e um quarto animal terrível, com dentes de ferro e dez chifres.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 7,
+      "versiculo": 3,
+      "versiculoFim": 7,
+      "texto": "Daniel 7:3-7"
+    },
+    "tema": "quatro animais Daniel 7",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "79b3cd9aad05",
+    "pergunta": "Na visão de Daniel 7, quem recebeu do Antigo de Dias o domínio sobre todos os povos?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Alguém como filho do homem",
+      "O quarto animal",
+      "O rei de Babilônia",
+      "O chifre pequeno"
+    ],
+    "correta": 0,
+    "explicacao": "Alguém como filho do homem veio com as nuvens e recebeu domínio, glória e um reino que não será destruído. Isso se refere a Jesus.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 7,
+      "versiculo": 13,
+      "versiculoFim": 14,
+      "texto": "Daniel 7:13, 14"
+    },
+    "tema": "filho do homem Antigo de Dias",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "52faf04fce03",
+    "pergunta": "Na visão de Daniel, o carneiro de dois chifres representava os reis de que nação?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Egito e Etiópia",
+      "Média e Pérsia",
+      "Assíria e Babilônia",
+      "Grécia e Roma"
+    ],
+    "correta": 1,
+    "explicacao": "O anjo explicou que o carneiro de dois chifres representava os reis da Média e da Pérsia.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 8,
+      "versiculo": 20,
+      "texto": "Daniel 8:20"
+    },
+    "tema": "carneiro de dois chifres",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "c2df657a3300",
+    "pergunta": "Que anjo foi enviado para ajudar Daniel a entender as visões?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Miguel",
+      "Rafael",
+      "Gabriel",
+      "Uriel"
+    ],
+    "correta": 2,
+    "explicacao": "Gabriel foi enviado para ajudar Daniel a entender a visão, e depois voltou quando Daniel estava orando.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 9,
+      "versiculo": 21,
+      "versiculoFim": 22,
+      "texto": "Daniel 9:21, 22"
+    },
+    "tema": "anjo Gabriel Daniel",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "da1e4d540c39",
+    "pergunta": "Como o anjo chamou Daniel ao falar com ele?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Servo fiel",
+      "Filho do homem",
+      "Profeta de Judá",
+      "Homem muito precioso"
+    ],
+    "correta": 3,
+    "explicacao": "O anjo chamou Daniel de \"homem muito precioso\", mostrando o quanto Deus o valorizava.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 10,
+      "versiculo": 11,
+      "texto": "Daniel 10:11"
+    },
+    "tema": "Daniel homem muito precioso",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "f4ea9e40b270",
+    "pergunta": "Que príncipe Daniel diz que se levantará a favor do povo de Deus no tempo do fim?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Miguel",
+      "Gabriel",
+      "Ciro",
+      "O rei do norte"
+    ],
+    "correta": 0,
+    "explicacao": "Miguel, o grande príncipe que defende o povo de Deus, se levantará, e haverá um tempo de aflição como nunca houve.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 12,
+      "versiculo": 1,
+      "texto": "Daniel 12:1"
+    },
+    "tema": "Miguel grande príncipe",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "11e9e1d96917",
+    "pergunta": "O que Daniel 12:4 diz que se tornaria abundante no tempo do fim?",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "As riquezas",
+      "O verdadeiro conhecimento",
+      "As guerras",
+      "Os falsos profetas"
+    ],
+    "correta": 1,
+    "explicacao": "Muitos iriam vaguear, e o verdadeiro conhecimento se tornaria abundante.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 12,
+      "versiculo": 4,
+      "texto": "Daniel 12:4"
+    },
+    "tema": "verdadeiro conhecimento abundante",
+    "personagem": "Daniel"
+  },
+  {
+    "id": "dcedb689c624",
+    "pergunta": "Que promessa Jeová fez a Daniel no fim do livro?",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Que ele nunca morreria",
+      "Que voltaria a Jerusalém",
+      "Que se levantaria para receber a sua porção no fim dos dias",
+      "Que seria rei de Babilônia"
+    ],
+    "correta": 2,
+    "explicacao": "Daniel descansaria na morte, mas se levantaria para receber a sua porção no fim dos dias: uma promessa de ressurreição.",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 12,
+      "versiculo": 13,
+      "texto": "Daniel 12:13"
+    },
+    "tema": "Daniel ressurreição porção",
+    "personagem": "Daniel"
   }
 ]
