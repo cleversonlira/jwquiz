@@ -17,6 +17,10 @@ Ao criar a sala, você escolhe quais categorias e dificuldades entram na partida
 
 Para uma partida só sobre uma pessoa da Bíblia, escolha em **"Perguntas sobre"** a opção **"Somente Ezequiel"**, por exemplo. A lista mostra os personagens que têm perguntas marcadas no cadastro.
 
+Também dá para marcar **"Eu libero as alternativas de cada pergunta"**: a pergunta e as alternativas aparecem, mas só podem ser tocadas depois que o apresentador toca em **"Liberar alternativas"**, quando todos já leram. O cronômetro e o bônus por rapidez só começam a contar nesse momento.
+
+Com **"Permitir trocar a resposta"**, o participante pode tocar em outra alternativa até o tempo acabar (sem cronômetro, até o apresentador revelar). Vale a última escolha, e o bônus por rapidez conta a partir dela. Sem essa opção, a primeira resposta é a final.
+
 Cada acerto vale conforme a dificuldade: **Fácil 100, Médio 150 e Difícil 200 pontos**. Com o cronômetro ligado (10, 20, 30 ou 60 s, escolhido ao criar a sala), a resposta certa ganha também um bônus por rapidez de até o mesmo valor (até +200 numa difícil respondida na hora), diminuindo de forma linear até 0 no fim do tempo. Quando o tempo acaba, as respostas são bloqueadas e o apresentador revela quando quiser. Se um participante recarregar a página ou o celular bloquear, ele volta para a partida automaticamente. Se fechar a aba, basta entrar de novo com o mesmo nome para recuperar a pontuação. Cada aba do navegador conta como um participante diferente.
 
 Para hospedar na internet, defina `PUBLIC_URL`, que é o endereço usado no QR code:

@@ -49,7 +49,7 @@ let lastKey = null;
 
 function screenKey(s) {
   const n = s.question?.number ?? 0;
-  if (s.phase === 'question') return `question:${n}:${s.question.locked}`;
+  if (s.phase === 'question') return `question:${n}:${s.question.locked}:${s.question.waitingOpen}`;
   return `${s.phase}:${n}`;
 }
 
@@ -230,6 +230,14 @@ function renderSetup(notice = '') {
       <label class="row" style="color:var(--text);font-size:17px">
         <input type="checkbox" id="progressive" style="width:22px;height:22px"> Começar pelas mais fáceis
       </label>
+      <label class="row" style="color:var(--text);font-size:17px">
+        <input type="checkbox" id="manualOpen" style="width:22px;height:22px"> Eu libero as alternativas de cada pergunta
+      </label>
+      <p class="muted" style="font-size:14px;margin:-6px 0 0 32px">A pergunta aparece, mas só dá para responder depois que você tocar em "Liberar alternativas". O cronômetro começa nesse momento.</p>
+      <label class="row" style="color:var(--text);font-size:17px">
+        <input type="checkbox" id="allowChange" style="width:22px;height:22px"> Permitir trocar a resposta
+      </label>
+      <p class="muted" style="font-size:14px;margin:-6px 0 0 32px">Até o tempo acabar (sem cronômetro, até você revelar). Vale a última escolha, e o bônus de rapidez conta a partir dela.</p>
       <div class="error" id="err"></div>
       <button class="block" type="submit" id="create">Criar sala</button>
     </form>`;
@@ -302,6 +310,8 @@ function renderSetup(notice = '') {
       time: Number(form.time.value),
       shuffle: form.shuffle.checked,
       progressive: form.progressive.checked,
+      manualOpen: form.manualOpen.checked,
+      allowChange: form.allowChange.checked,
       // null = todas (inclui categorias criadas depois que a tela foi aberta)
       categorias: cats.length === allCats ? null : cats,
       dificuldades: difs.length === Bible.DIFFICULTIES.length ? null : difs,
@@ -382,14 +392,17 @@ function render() {
 
     case 'question': {
       const locked = state.question.locked || timeIsUp();
+      const waiting = state.question.waitingOpen;
       app.innerHTML = `
         <div class="stack">
           ${topBar()}
-          ${state.question.timeLimitMs && !locked ? timerHtml() : ''}
+          ${state.question.timeLimitMs && !locked && !waiting ? timerHtml() : ''}
           ${locked && state.question.timeLimitMs ? '<p class="timeup">⏱️ Tempo esgotado</p>' : ''}
           <div class="question-text">${esc(state.question.text)}</div>
+          ${waiting ? waitingOpenHtml('Leia a pergunta com todos. Quando estiverem prontos, libere as alternativas.') : ''}
           ${questionOptions(null)}
-          <div class="card stack">
+          ${waiting ? '<button id="open" class="block">Liberar alternativas</button>' : ''}
+          <div class="card stack${waiting ? ' hidden' : ''}">
             <div class="row"><b id="answered"></b><span class="spacer"></span><span class="muted" id="answered-pct"></span></div>
             <div class="progress"><div id="answered-bar"></div></div>
             <button id="reveal" class="block">Revelar resposta</button>
@@ -398,6 +411,7 @@ function render() {
       renderAnswered();
       tickCountdown();
       bind('reveal', 'host:reveal');
+      bind('open', 'host:open');
       break;
     }
 

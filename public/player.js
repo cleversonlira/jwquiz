@@ -158,19 +158,25 @@ function render() {
     case 'question': {
       const answered = state.myAnswer !== null;
       const locked = state.question.locked || timeIsUp();
+      const waiting = state.question.waitingOpen;
+      const canChange = answered && !locked && state.question.allowChange;
+      const clickable = !locked && !waiting && (!answered || canChange);
       let footer = '';
-      if (answered) footer = `<p class="center muted">Resposta enviada! Aguarde o apresentador revelar<span class="waiting-dot"></span></p>`;
+      if (canChange) {
+        footer = `<p class="center muted">Resposta enviada! Você pode trocar ${state.question.timeLimitMs ? 'até o tempo acabar' : 'até o apresentador revelar'}.</p>`;
+      } else if (answered) footer = `<p class="center muted">Resposta enviada! Aguarde o apresentador revelar<span class="waiting-dot"></span></p>`;
       else if (locked) footer = `<p class="timeup">⏱️ Tempo esgotado!</p>`;
       app.innerHTML = `
         <div class="stack">
           ${header()}
-          ${state.question.timeLimitMs && !locked ? timerHtml() : ''}
+          ${state.question.timeLimitMs && !locked && !waiting ? timerHtml() : ''}
           <div class="question-text">${esc(state.question.text)}</div>
-          ${optionsHtml({ clickable: !answered && !locked, chosen: state.myAnswer })}
+          ${waiting ? waitingOpenHtml('Leia com atenção. O apresentador vai liberar as alternativas.') : ''}
+          ${optionsHtml({ clickable, chosen: state.myAnswer })}
           ${footer}
         </div>`;
       tickCountdown();
-      if (!answered && !locked) {
+      if (clickable) {
         app.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
           if (timeIsUp()) return render();
           const i = Number(b.dataset.i);

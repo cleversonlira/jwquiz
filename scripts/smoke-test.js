@@ -73,6 +73,66 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
   assert(r2.reveal.bonus > 30 && r2.reveal.bonus < 60);
   assert.equal(r3.reveal.gained, 0);
   assert.equal(r3.myAnswer, null);
+
+  // ---- apresentador libera as alternativas: antes disso, resposta não vale; o cronômetro começa ao liberar ----
+  const host3 = conn();
+  const code3 = (await call(host3, 'host:create', { count: 1, shuffle: false, time: 2, manualOpen: true })).code;
+  const [l1, l2] = [conn(), conn()];
+  await call(l1, 'player:join', { code: code3, name: 'Apressado' });
+  await call(l2, 'player:join', { code: code3, name: 'Paciente' });
+  const q3 = next(l1, 'player:state', (s) => s.phase === 'question');
+  host3.emit('host:next');
+  const rs = await q3;
+  assert.equal(rs.question.waitingOpen, true, 'alternativas devem esperar o apresentador');
+  assert.equal(rs.question.remainingMs, null, 'cronômetro parado até liberar');
+  l1.emit('player:answer', 0); // antes de liberar: deve ser rejeitada
+  await sleep(2600); // mais que o cronômetro: ele não pode ter corrido
+  const opened = next(l2, 'player:state', (s) => s.phase === 'question' && !s.question.waitingOpen);
+  host3.emit('host:open');
+  const os = await opened;
+  assert(os.question.remainingMs > 1500, 'cronômetro começa ao liberar');
+  const got = next(host3, 'host:state', (s) => s.answered === 1);
+  l2.emit('player:answer', 0);
+  await got;
+  const rl1 = next(l1, 'player:state', (s) => s.phase === 'reveal');
+  const rl2 = next(l2, 'player:state', (s) => s.phase === 'reveal');
+  host3.emit('host:reveal');
+  const [x1, x2] = await Promise.all([rl1, rl2]);
+  assert.equal(x1.myAnswer, null, 'resposta antes de liberar não vale');
+  assert(x2.reveal.bonus > 90, `bônus quase cheio logo após liberar (veio ${x2.reveal.bonus})`);
+  console.log(`Liberação pelo apresentador: resposta antes rejeitada | logo depois: +${x2.reveal.gained} (${x2.reveal.myMs}ms)`);
+
+  // ---- troca de resposta: só com a opção ligada, dentro do tempo; vale a última ----
+  for (const allowChange of [false, true]) {
+    const h = conn();
+    const c = (await call(h, 'host:create', { count: 1, shuffle: false, time: 2, allowChange })).code;
+    const pl = conn();
+    await call(pl, 'player:join', { code: c, name: 'Indeciso' });
+    const qq = next(pl, 'player:state', (s) => s.phase === 'question');
+    h.emit('host:next');
+    const { question } = await qq;
+    const wrong = question.options.length - 1; // na 1ª pergunta sem sorteio, a correta é a 0
+    const first = next(pl, 'player:state', (s) => s.myAnswer === wrong);
+    pl.emit('player:answer', wrong);
+    await first;
+    await sleep(500);
+    pl.emit('player:answer', 0); // troca para a correta
+    await sleep(150);
+    const lockedH = next(h, 'host:state', (s) => s.question?.locked);
+    await lockedH;
+    pl.emit('player:answer', wrong); // depois do tempo: nunca vale
+    await sleep(150);
+    const rv = next(pl, 'player:state', (s) => s.phase === 'reveal');
+    h.emit('host:reveal');
+    const r = await rv;
+    if (allowChange) {
+      assert.equal(r.myAnswer, 0, 'a troca dentro do tempo deve valer');
+      assert(r.reveal.hit && r.reveal.myMs >= 450, `bônus conta da última escolha (veio ${r.reveal.myMs}ms)`);
+    } else {
+      assert.equal(r.myAnswer, wrong, 'sem a opção, a primeira resposta é a final');
+    }
+    console.log(`Troca ${allowChange ? 'permitida' : 'bloqueada'}: resposta final ${r.myAnswer}, +${r.reveal.gained}`);
+  }
   assert.equal(r1.reveal.fastest.name, 'Rápido');
 
 

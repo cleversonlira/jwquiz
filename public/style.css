@@ -208,6 +208,7 @@ button.block { width: 100%; }
 @keyframes pulse { 50% { transform: scale(1.08); } }
 
 .timeup { text-align: center; font-weight: 800; font-size: 20px; color: var(--bad); }
+.opening { text-align: center; font-weight: 700; font-size: 18px; color: var(--gold); margin: 0; }
 .fastest { text-align: center; font-weight: 700; color: var(--gold); }
 
 /* ---------- admin ---------- */

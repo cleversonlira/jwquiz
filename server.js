@@ -172,6 +172,21 @@ function currentQuestion(room) {
   return room.index >= 0 ? room.questions[room.index] : null;
 }
 
+// Libera as alternativas da pergunta atual e inicia o cronômetro.
+function openAnswers(room) {
+  room.opened = true;
+  room.startedAt = Date.now();
+  room.deadline = room.timeLimitMs ? room.startedAt + room.timeLimitMs : null;
+  if (room.deadline) {
+    room.timer = setTimeout(() => {
+      if (room.phase !== 'question') return;
+      room.locked = true; // tempo esgotado: o apresentador revela quando quiser
+      broadcast(room);
+    }, room.timeLimitMs + LATENCY_GRACE_MS);
+  }
+  broadcast(room);
+}
+
 // ---------- views ----------
 
 function publicQuestion(room) {
@@ -185,6 +200,9 @@ function publicQuestion(room) {
     difficulty: q.dificuldade,
     options: q.opcoes,
     timeLimitMs: room.timeLimitMs,
+    // Apresentador ainda não liberou as alternativas: aparecem, mas não podem ser escolhidas.
+    waitingOpen: room.phase === 'question' && !room.opened,
+    allowChange: room.allowChange,
     // Tempo restante relativo ao envio: o cliente soma ao próprio relógio, evitando diferença de relógios.
     remainingMs: room.deadline && room.phase === 'question' ? Math.max(0, room.deadline - Date.now()) : null,
     locked: room.locked,
@@ -327,6 +345,9 @@ io.on('connection', (socket) => {
       answers: new Map(), // playerId -> { choice, ms }
       gains: new Map(), // playerId -> { base, bonus } da última revelação
       timeLimitMs: Math.max(0, Math.min(120, Number(opts.time) || 0)) * 1000,
+      manualOpen: !!opts.manualOpen, // o apresentador libera as alternativas de cada pergunta
+      allowChange: !!opts.allowChange, // dá para trocar a resposta até o tempo acabar (ou até revelar, sem cronômetro)
+      opened: false, // alternativas da pergunta atual liberadas (o cronômetro começa aqui)
       startedAt: 0,
       deadline: null,
       locked: false,
@@ -338,7 +359,7 @@ io.on('connection', (socket) => {
     rooms.set(code, room); // reserva o código antes do await, para duas criações simultâneas não pegarem o mesmo
     countRoomCreated(ip);
     room.qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360 });
-    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s)`);
+    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s${room.manualOpen ? ', alternativas liberadas pelo apresentador' : ''}${room.allowChange ? ', troca de resposta permitida' : ''})`);
     socket.data = { role: 'host', code };
     ack?.({ ok: true, code, hostToken: room.hostToken });
     broadcast(room);
@@ -396,17 +417,18 @@ io.on('connection', (socket) => {
     room.phase = 'question';
     room.locked = false;
     log(room.code, `pergunta ${room.index + 1}/${room.questions.length} liberada`);
-    room.startedAt = Date.now();
-    room.deadline = room.timeLimitMs ? room.startedAt + room.timeLimitMs : null;
     clearTimeout(room.timer);
-    if (room.deadline) {
-      room.timer = setTimeout(() => {
-        if (room.phase !== 'question') return;
-        room.locked = true; // tempo esgotado: o apresentador revela quando quiser
-        broadcast(room);
-      }, room.timeLimitMs + LATENCY_GRACE_MS);
-    }
-    broadcast(room);
+    room.opened = false;
+    room.deadline = null;
+    if (room.manualOpen) return broadcast(room); // espera o apresentador liberar as alternativas
+    openAnswers(room);
+  });
+
+  socket.on('host:open', () => {
+    const room = hostRoom();
+    if (!room || room.phase !== 'question' || room.opened) return;
+    log(room.code, `alternativas da pergunta ${room.index + 1} liberadas`);
+    openAnswers(room);
   });
 
   socket.on('host:reveal', () => {
@@ -512,13 +534,15 @@ io.on('connection', (socket) => {
     if (socket.data?.role !== 'player') return;
     const room = rooms.get(socket.data.code);
     const player = room?.players.get(socket.data.playerId);
-    if (!player || room.phase !== 'question' || room.locked) return;
+    if (!player || room.phase !== 'question' || room.locked || !room.opened) return;
     const ms = Date.now() - room.startedAt;
     if (room.timeLimitMs && ms > room.timeLimitMs + LATENCY_GRACE_MS) return;
     const q = currentQuestion(room);
     const c = Number(choice);
     if (!Number.isInteger(c) || c < 0 || c >= q.opcoes.length) return;
-    if (room.answers.has(player.id)) return; // answer is final
+    const prev = room.answers.get(player.id);
+    if (prev && (!room.allowChange || prev.choice === c)) return; // sem troca, a primeira resposta é a final
+    // Na troca vale a última escolha, e o bônus de rapidez passa a contar a partir dela.
     room.answers.set(player.id, { choice: c, ms: Math.min(ms, room.timeLimitMs || ms) });
     broadcast(room);
   });

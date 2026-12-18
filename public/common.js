@@ -89,6 +89,10 @@ function timeIsUp() {
   return countdown !== null && timeLeftMs() === 0;
 }
 
+function waitingOpenHtml(text) {
+  return `<p class="opening">📖 ${text}</p>`;
+}
+
 function timerHtml() {
   return `<div class="timer" data-timer>
     <span class="timer-num"></span>
