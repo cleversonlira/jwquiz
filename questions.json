@@ -30881,5 +30881,2766 @@
       "texto": "Apocalipse 21:21"
     },
     "tema": "Nova Jerusalém"
+  },
+  {
+    "id": "52cb62fc8c71",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Rute",
+      "Orfa",
+      "Noemi",
+      "Mical"
+    ],
+    "correta": 0,
+    "explicacao": "Rute, a moabita, viúva de Malom (Rute 4:10), ficou com a sogra Noemi (1:16), respigou no campo de Boaz (2:3) e, casada com ele, foi mãe de Obede, avô de Davi (4:17).",
+    "referencia": {
+      "livro": 8,
+      "capitulo": 1,
+      "versiculo": 16,
+      "texto": "Rute 1:16"
+    },
+    "tema": "Rute",
+    "tipo": "quem",
+    "pistas": [
+      "Meu primeiro marido se chamava Malom.",
+      "Respiguei cevada no campo de um parente do meu sogro.",
+      "Eu me tornei bisavó do rei Davi.",
+      "Eu disse à minha sogra: \"Teu povo será o meu povo, e teu Deus, o meu Deus.\""
+    ]
+  },
+  {
+    "id": "0e63a7149c08",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Vasti",
+      "Ester",
+      "Abigail",
+      "Mical"
+    ],
+    "correta": 1,
+    "explicacao": "Ester, também chamada Hadassa, foi criada por Mordecai (Ester 2:7) e escolhida rainha no lugar de Vasti (2:17). Arriscou a vida ao entrar diante do rei Assuero sem ser chamada (4:16; 5:1, 2) e desmascarou o plano de Hamã.",
+    "referencia": {
+      "livro": 17,
+      "capitulo": 4,
+      "versiculo": 16,
+      "texto": "Ester 4:16"
+    },
+    "tema": "Ester",
+    "tipo": "quem",
+    "pistas": [
+      "Meu nome hebraico era Hadassa.",
+      "Fui criada pelo meu primo Mordecai.",
+      "Entrei sem ser chamada diante do rei, arriscando a vida para salvar meu povo.",
+      "Fui escolhida rainha da Pérsia no lugar de Vasti."
+    ]
+  },
+  {
+    "id": "5fcfdc1bf35a",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Eliseu",
+      "Isaías",
+      "Elias",
+      "Natã"
+    ],
+    "correta": 2,
+    "explicacao": "Elias foi alimentado por corvos (1 Reis 17:4-6), ressuscitou o filho da viúva de Sarefá (17:22), venceu os profetas de Baal no Carmelo (18:38) e foi levado num vendaval, deixando o manto para Eliseu (2 Reis 2:11-13).",
+    "referencia": {
+      "livro": 11,
+      "capitulo": 18,
+      "versiculo": 38,
+      "texto": "1 Reis 18:38"
+    },
+    "tema": "Elias",
+    "tipo": "quem",
+    "pistas": [
+      "Corvos me levaram pão e carne junto ao vale da torrente de Querite.",
+      "Ressuscitei o filho de uma viúva em Sarefá.",
+      "Fui levado num vendaval, e meu manto ficou com meu sucessor.",
+      "No monte Carmelo, desafiei os profetas de Baal, e Jeová mandou fogo do céu."
+    ]
+  },
+  {
+    "id": "950e89160998",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Filipe",
+      "Tiago",
+      "Barnabé",
+      "Estêvão"
+    ],
+    "correta": 3,
+    "explicacao": "Estêvão foi um dos sete homens escolhidos em Atos 6:3-5. Fez sua defesa diante do Sinédrio (Atos 7), viu Jesus à direita de Deus (7:55, 56) e foi apedrejado (7:59), com a aprovação de Saulo (8:1).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 7,
+      "versiculo": 59,
+      "texto": "Atos 7:59"
+    },
+    "tema": "Estêvão",
+    "tipo": "quem",
+    "pistas": [
+      "Fui um dos sete homens escolhidos para cuidar da distribuição diária de alimento.",
+      "Diante do Sinédrio, fiz um longo discurso sobre a história de Israel.",
+      "Antes de morrer, vi Jesus em pé à direita de Deus.",
+      "Fui morto apedrejado, e um jovem chamado Saulo aprovou minha morte."
+    ]
+  },
+  {
+    "id": "fc0416613756",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Zaqueu",
+      "Mateus",
+      "Nicodemos",
+      "Bartimeu"
+    ],
+    "correta": 0,
+    "explicacao": "Zaqueu, chefe dos cobradores de impostos em Jericó, subiu numa figueira-brava para ver Jesus. Jesus se hospedou na casa dele, e Zaqueu prometeu dar metade dos bens aos pobres e devolver quatro vezes o que tinha extorquido (Lucas 19:1-8).",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 19,
+      "versiculo": 2,
+      "versiculoFim": 8,
+      "texto": "Lucas 19:2-8"
+    },
+    "tema": "Zaqueu",
+    "tipo": "quem",
+    "pistas": [
+      "Eu morava em Jericó.",
+      "Era chefe dos cobradores de impostos e era rico.",
+      "Prometi dar metade dos meus bens aos pobres e devolver quatro vezes o que tinha extorquido.",
+      "Como eu era baixo, subi numa árvore para ver Jesus passar."
+    ]
+  },
+  {
+    "id": "aac1694eb69a",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Enoque",
+      "Noé",
+      "Metusalém",
+      "Abraão"
+    ],
+    "correta": 1,
+    "explicacao": "Noé, filho de Lameque (Gênesis 5:28, 29), pai de Sem, Cam e Jafé (6:10), construiu a arca conforme Jeová ordenou (6:14) e foi \"pregador da justiça\" (2 Pedro 2:5).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 6,
+      "versiculo": 14,
+      "texto": "Gênesis 6:14"
+    },
+    "tema": "Noé",
+    "tipo": "quem",
+    "pistas": [
+      "Meu pai se chamava Lameque.",
+      "A Bíblia me chama de \"pregador da justiça\".",
+      "Meus filhos se chamavam Sem, Cam e Jafé.",
+      "Construí uma arca e entrei nela com minha família antes do Dilúvio."
+    ]
+  },
+  {
+    "id": "29f12456d2d2",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Isaque",
+      "Jacó",
+      "Abraão",
+      "Ló"
+    ],
+    "correta": 2,
+    "explicacao": "Abraão saiu de Ur com Terá (Gênesis 11:31), obedeceu à ordem de deixar sua terra (12:1), morou em tendas (Hebreus 11:9), foi chamado amigo de Jeová (Tiago 2:23) e se dispôs a oferecer Isaque (Gênesis 22:2, 10).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 12,
+      "versiculo": 1,
+      "texto": "Gênesis 12:1"
+    },
+    "tema": "Abraão",
+    "tipo": "quem",
+    "pistas": [
+      "Morei em Ur dos caldeus antes de partir com meu pai, Terá.",
+      "Fui chamado de \"amigo de Jeová\".",
+      "Deixei minha terra e morei em tendas em Canaã.",
+      "Estive disposto a oferecer meu filho Isaque em sacrifício."
+    ]
+  },
+  {
+    "id": "52b40197c023",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Benjamim",
+      "Rúben",
+      "Judá",
+      "José"
+    ],
+    "correta": 3,
+    "explicacao": "José, filho de Jacó, foi vendido pelos irmãos (Gênesis 37:28), preso por causa da esposa de Potifar (39:19, 20), interpretou os sonhos do Faraó (41:25-32), foi posto sobre o Egito (41:41) e se casou com Asenate (41:45).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 41,
+      "versiculo": 41,
+      "texto": "Gênesis 41:41"
+    },
+    "tema": "José",
+    "tipo": "quem",
+    "pistas": [
+      "Minha esposa egípcia se chamava Asenate.",
+      "Fui preso injustamente por causa de uma acusação da esposa de Potifar.",
+      "Interpretei os sonhos do Faraó sobre vacas gordas e vacas magras.",
+      "Fui vendido como escravo pelos meus irmãos e depois cuidei dos alimentos do Egito."
+    ]
+  },
+  {
+    "id": "0a219d89b7a9",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Samuel",
+      "Natã",
+      "Gade",
+      "Eli"
+    ],
+    "correta": 0,
+    "explicacao": "Samuel, filho de Elcana e Ana (1 Samuel 1:19, 20), serviu no tabernáculo com Eli (3:1), atendeu ao chamado de Jeová (3:10) e ungiu Saul (10:1) e Davi (16:13).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 3,
+      "versiculo": 10,
+      "texto": "1 Samuel 3:10"
+    },
+    "tema": "Samuel",
+    "tipo": "quem",
+    "pistas": [
+      "Meu pai se chamava Elcana.",
+      "Ungi os dois primeiros reis de Israel.",
+      "Quando menino, servia no tabernáculo junto com o sumo sacerdote Eli.",
+      "Ouvi Jeová me chamar de noite e respondi: \"Fala, pois teu servo está escutando.\""
+    ]
+  },
+  {
+    "id": "18fe32e4b113",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Salomão",
+      "Davi",
+      "Saul",
+      "Jonatã"
+    ],
+    "correta": 1,
+    "explicacao": "Davi, o mais novo dos filhos de Jessé (1 Samuel 16:11), tocava harpa para Saul (16:23), venceu Golias (17:49, 50) e teve grande amizade com Jonatã (18:1).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 17,
+      "versiculo": 49,
+      "versiculoFim": 50,
+      "texto": "1 Samuel 17:49, 50"
+    },
+    "tema": "Davi",
+    "tipo": "quem",
+    "pistas": [
+      "Fui o filho mais novo de Jessé.",
+      "Tocava harpa para acalmar o rei Saul.",
+      "Meu melhor amigo era Jonatã.",
+      "Ainda jovem, derrubei o gigante Golias com uma funda e uma pedra."
+    ]
+  },
+  {
+    "id": "d8699ab21917",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Naum",
+      "Amós",
+      "Jonas",
+      "Oseias"
+    ],
+    "correta": 2,
+    "explicacao": "Jonas, filho de Amitai (Jonas 1:1), fugiu para Társis (1:3), foi engolido por um grande peixe (1:17), pregou em Nínive e depois ficou irritado quando a planta que lhe dava sombra secou (4:6-9).",
+    "referencia": {
+      "livro": 32,
+      "capitulo": 1,
+      "versiculo": 17,
+      "texto": "Jonas 1:17"
+    },
+    "tema": "Jonas",
+    "tipo": "quem",
+    "pistas": [
+      "Meu pai se chamava Amitai.",
+      "Fiquei irritado quando secou uma planta que me dava sombra.",
+      "Fui enviado a Nínive, mas tentei fugir num navio para Társis.",
+      "Passei três dias e três noites na barriga de um grande peixe."
+    ]
+  },
+  {
+    "id": "5b08801b2b5e",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Arão",
+      "Josué",
+      "Jetro",
+      "Moisés"
+    ],
+    "correta": 3,
+    "explicacao": "Moisés foi criado pela filha do Faraó (Êxodo 2:10), casou-se com Zípora (2:21), viu o espinheiro em chamas (3:2-4), tirou Israel do Egito e recebeu as tábuas da Lei (31:18).",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 3,
+      "versiculo": 2,
+      "versiculoFim": 4,
+      "texto": "Êxodo 3:2-4"
+    },
+    "tema": "Moisés",
+    "tipo": "quem",
+    "pistas": [
+      "Minha esposa se chamava Zípora.",
+      "Fui criado como filho da filha do Faraó.",
+      "Vi um espinheiro que queimava sem se consumir.",
+      "Conduzi Israel na saída do Egito e recebi os Dez Mandamentos."
+    ]
+  },
+  {
+    "id": "2809c317640c",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Pedro",
+      "André",
+      "João",
+      "Tiago"
+    ],
+    "correta": 0,
+    "explicacao": "Simão Pedro foi levado a Jesus por André (João 1:40-42), era pescador (Mateus 4:18), andou sobre as águas (14:29, 30) e negou Jesus três vezes, como Jesus tinha predito (26:75).",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 26,
+      "versiculo": 75,
+      "texto": "Mateus 26:75"
+    },
+    "tema": "Pedro",
+    "tipo": "quem",
+    "pistas": [
+      "Meu irmão André me levou para conhecer Jesus.",
+      "Eu era pescador na Galileia.",
+      "Andei sobre as águas por pouco tempo, mas comecei a afundar.",
+      "Neguei Jesus três vezes antes de o galo cantar."
+    ]
+  },
+  {
+    "id": "0869fd860d45",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Penina",
+      "Ana",
+      "Noemi",
+      "Débora"
+    ],
+    "correta": 1,
+    "explicacao": "Ana, esposa de Elcana, era provocada por Penina (1 Samuel 1:6). Orou no tabernáculo e Eli achou que estivesse bêbada (1:13). Prometeu dedicar o filho a Jeová (1:11) e todo ano levava um casaco sem mangas para Samuel (2:19).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 1,
+      "versiculo": 11,
+      "texto": "1 Samuel 1:11"
+    },
+    "tema": "Ana",
+    "tipo": "quem",
+    "pistas": [
+      "Meu marido tinha outra esposa, que me provocava.",
+      "O sumo sacerdote achou que eu estava bêbada enquanto orava.",
+      "Todo ano eu fazia uma pequena roupa sem mangas para meu filho.",
+      "Prometi a Jeová que, se tivesse um filho, ele serviria a Deus toda a vida. Ele se chamou Samuel."
+    ]
+  },
+  {
+    "id": "16aeb39d2f14",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Mical",
+      "Bate-Seba",
+      "Abigail",
+      "Ainoã"
+    ],
+    "correta": 2,
+    "explicacao": "Abigail era esposa de Nabal, homem rude (1 Samuel 25:3). Levou alimento aos homens de Davi (25:18) e o impediu de se vingar (25:32, 33). Depois da morte de Nabal, casou-se com Davi (25:42).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 25,
+      "versiculo": 3,
+      "texto": "1 Samuel 25:3"
+    },
+    "tema": "Abigail",
+    "tipo": "quem",
+    "pistas": [
+      "Levei pães, vinho, passas e figos para um grupo de homens no deserto.",
+      "Eu era sensata e bonita, mas meu marido era rude e mau.",
+      "Convenci Davi a não derramar sangue para se vingar.",
+      "Fui esposa de Nabal e, depois que ele morreu, casei-me com Davi."
+    ]
+  },
+  {
+    "id": "d2eddbc12a17",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Débora",
+      "Dalila",
+      "Mical",
+      "Jael"
+    ],
+    "correta": 3,
+    "explicacao": "Jael, esposa de Héber, o queneu (Juízes 4:17), deu leite a Sísera (4:19) e o matou com uma estaca de tenda (4:21). O cântico de Débora e Baraque a chama de a mais abençoada das mulheres (5:24).",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 4,
+      "versiculo": 21,
+      "texto": "Juízes 4:21"
+    },
+    "tema": "Jael",
+    "tipo": "quem",
+    "pistas": [
+      "Meu marido era Héber, o queneu.",
+      "No cântico de Débora e Baraque, fui chamada de a mais abençoada das mulheres.",
+      "Um fugitivo cansado me pediu água, e eu lhe dei leite.",
+      "Matei Sísera, chefe do exército cananeu, com uma estaca de tenda."
+    ]
+  },
+  {
+    "id": "88e8f16322f1",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Calebe",
+      "Josué",
+      "Otniel",
+      "Fineias"
+    ],
+    "correta": 0,
+    "explicacao": "Calebe, filho de Jefoné, da tribo de Judá (Números 13:6), foi um dos 12 espias e, com Josué, confiou em Jeová (14:6-9, 24). Aos 85 anos ainda estava forte e recebeu Hebrom (Josué 14:10-14).",
+    "referencia": {
+      "livro": 4,
+      "capitulo": 14,
+      "versiculo": 24,
+      "texto": "Números 14:24"
+    },
+    "tema": "Calebe",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era da tribo de Judá e filho de Jefoné.",
+      "Aos 85 anos, disse que ainda estava tão forte quanto antes.",
+      "Recebi Hebrom como herança.",
+      "Fui um dos 12 espias e, com Josué, dei um relatório positivo sobre Canaã."
+    ]
+  },
+  {
+    "id": "ade62c084cec",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Esdras",
+      "Neemias",
+      "Zorobabel",
+      "Mordecai"
+    ],
+    "correta": 1,
+    "explicacao": "Neemias, filho de Hacalias (Neemias 1:1), era copeiro de Artaxerxes (1:11; 2:1). Pediu para reconstruir Jerusalém (2:5), foi governador (5:14) e a muralha ficou pronta em 52 dias (6:15).",
+    "referencia": {
+      "livro": 16,
+      "capitulo": 2,
+      "versiculo": 5,
+      "texto": "Neemias 2:5"
+    },
+    "tema": "Neemias",
+    "tipo": "quem",
+    "pistas": [
+      "Meu pai se chamava Hacalias.",
+      "Eu era copeiro do rei Artaxerxes.",
+      "Fui nomeado governador de Judá.",
+      "Liderei a reconstrução das muralhas de Jerusalém em 52 dias."
+    ]
+  },
+  {
+    "id": "4620367a84e4",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Isaías",
+      "Habacuque",
+      "Jeremias",
+      "Sofonias"
+    ],
+    "correta": 2,
+    "explicacao": "Jeremias, filho de Hilquias, de Anatote (Jeremias 1:1), disse que era apenas um menino quando foi chamado (1:6). Ditou suas mensagens a Baruque (36:4) e foi jogado numa cisterna de lama (38:6).",
+    "referencia": {
+      "livro": 24,
+      "capitulo": 1,
+      "versiculo": 6,
+      "texto": "Jeremias 1:6"
+    },
+    "tema": "Jeremias",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era filho de Hilquias, um dos sacerdotes de Anatote.",
+      "Meu secretário Baruque escrevia as palavras que eu ditava.",
+      "Fui jogado numa cisterna cheia de lama.",
+      "Quando Jeová me chamou para ser profeta, eu disse: \"Sou apenas um menino.\""
+    ]
+  },
+  {
+    "id": "c6a3e039fd26",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Elias",
+      "Geazi",
+      "Micaías",
+      "Eliseu"
+    ],
+    "correta": 3,
+    "explicacao": "Eliseu foi chamado enquanto arava (1 Reis 19:19). Pediu duas partes do espírito de Elias (2 Reis 2:9) e pegou o manto dele (2:13). Em Dotã, seu servo viu cavalos e carros de fogo (6:17).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 2,
+      "versiculo": 9,
+      "texto": "2 Reis 2:9"
+    },
+    "tema": "Eliseu",
+    "tipo": "quem",
+    "pistas": [
+      "Eu estava arando com 12 juntas de bois quando fui chamado para ser profeta.",
+      "Meu servo viu cavalos e carros de fogo ao nosso redor em Dotã.",
+      "Pedi ao meu mestre duas partes do espírito dele.",
+      "Peguei o manto de Elias depois que ele foi levado num vendaval."
+    ]
+  },
+  {
+    "id": "00de9f58bf7c",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Naamã",
+      "Ben-Hadade",
+      "Hazael",
+      "Geazi"
+    ],
+    "correta": 0,
+    "explicacao": "Naamã, chefe do exército sírio, tinha lepra (2 Reis 5:1). Uma menina israelita indicou Eliseu (5:2, 3). Ele se irritou com a instrução do profeta (5:11), mas obedeceu e foi curado no Jordão (5:14).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 5,
+      "versiculo": 14,
+      "texto": "2 Reis 5:14"
+    },
+    "tema": "Naamã",
+    "tipo": "quem",
+    "pistas": [
+      "Uma menina israelita que servia minha esposa falou de um profeta em Samaria.",
+      "Fiquei furioso porque o profeta não saiu para me receber.",
+      "Eu era chefe do exército do rei da Síria.",
+      "Mergulhei sete vezes no rio Jordão e fiquei curado da lepra."
+    ]
+  },
+  {
+    "id": "3611a82fb78e",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Dorcas",
+      "Lídia",
+      "Priscila",
+      "Febe"
+    ],
+    "correta": 1,
+    "explicacao": "Lídia, de Tiatira, vendedora de púrpura, ouviu Paulo junto ao rio em Filipos; Jeová abriu o coração dela (Atos 16:13, 14). Foi batizada com sua casa e insistiu em hospedar os missionários (16:15).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 16,
+      "versiculo": 14,
+      "texto": "Atos 16:14"
+    },
+    "tema": "Lídia",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era da cidade de Tiatira.",
+      "Ouvi Paulo falar num lugar de oração junto a um rio, no sábado.",
+      "Insisti para que Paulo e seus companheiros ficassem hospedados na minha casa.",
+      "Eu vendia púrpura e fui batizada com minha casa em Filipos."
+    ]
+  },
+  {
+    "id": "df66604cb2f4",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Lídia",
+      "Priscila",
+      "Dorcas",
+      "Febe"
+    ],
+    "correta": 2,
+    "explicacao": "Dorcas, ou Tabita (nomes que significam \"gazela\"), era discípula em Jope, conhecida por boas obras e por fazer roupas. Morreu doente e foi ressuscitada por Pedro (Atos 9:36-41).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 9,
+      "versiculo": 36,
+      "texto": "Atos 9:36"
+    },
+    "tema": "Dorcas",
+    "tipo": "quem",
+    "pistas": [
+      "Meu nome significa \"gazela\".",
+      "Eu morava em Jope.",
+      "Fazia roupas e ajudava as viúvas.",
+      "Fiquei doente e morri, mas o apóstolo Pedro me ressuscitou."
+    ]
+  },
+  {
+    "id": "d6d3fd49957a",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Maria de Betânia",
+      "Maria Madalena",
+      "Salomé",
+      "Marta"
+    ],
+    "correta": 3,
+    "explicacao": "Marta, irmã de Maria e de Lázaro, morava em Betânia (João 11:1). Ficou ocupada servindo e reclamou da irmã (Lucas 10:40-42). Quando Lázaro morreu, demonstrou fé na ressurreição (João 11:24).",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 10,
+      "versiculo": 40,
+      "versiculoFim": 42,
+      "texto": "Lucas 10:40-42"
+    },
+    "tema": "Marta",
+    "tipo": "quem",
+    "pistas": [
+      "Eu morava na aldeia de Betânia.",
+      "Eu disse a Jesus que meu irmão se levantaria na ressurreição, no último dia.",
+      "Jesus me disse que eu estava ansiosa e preocupada com muitas coisas.",
+      "Reclamei com Jesus porque minha irmã Maria me deixou servir sozinha."
+    ]
+  },
+  {
+    "id": "2ea6f9971d18",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Nicodemos",
+      "José de Arimateia",
+      "Gamaliel",
+      "Simão, o fariseu"
+    ],
+    "correta": 0,
+    "explicacao": "Nicodemos, fariseu e governante dos judeus, foi a Jesus de noite (João 3:1-3). Defendeu Jesus no Sinédrio (7:50, 51) e levou mirra e aloés para o sepultamento dele (19:39).",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 3,
+      "versiculo": 1,
+      "versiculoFim": 2,
+      "texto": "João 3:1, 2"
+    },
+    "tema": "Nicodemos",
+    "tipo": "quem",
+    "pistas": [
+      "Levei cerca de 100 libras de mirra e aloés para o sepultamento de Jesus.",
+      "No Sinédrio, perguntei se a Lei condenava um homem sem antes ouvi-lo.",
+      "Eu era fariseu e governante dos judeus.",
+      "Fui falar com Jesus de noite, e ele me disse que era preciso nascer de novo."
+    ]
+  },
+  {
+    "id": "816be041e6cb",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Júlio",
+      "Cornélio",
+      "Cláudio Lísias",
+      "Sérgio Paulo"
+    ],
+    "correta": 1,
+    "explicacao": "Cornélio, oficial do exército em Cesareia (Atos 10:1, 2), recebeu de um anjo a ordem de chamar Pedro (10:5). Ele e sua casa foram os primeiros gentios incircuncisos a receber o espírito santo e foram batizados (10:44-48).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 10,
+      "versiculo": 1,
+      "texto": "Atos 10:1"
+    },
+    "tema": "Cornélio",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era oficial do exército da tropa italiana.",
+      "Dava muitas dádivas de misericórdia e orava a Deus constantemente.",
+      "Um anjo me mandou chamar um apóstolo que estava em Jope.",
+      "Fui o primeiro gentio incircunciso a receber o espírito santo, junto com minha casa."
+    ]
+  },
+  {
+    "id": "1198c11ef2ad",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Jael",
+      "Rute",
+      "Raabe",
+      "Tamar"
+    ],
+    "correta": 2,
+    "explicacao": "Raabe, de Jericó, escondeu os espias sob talos de linho (Josué 2:1, 6). Sua casa ficava na muralha (2:15), e ela amarrou o cordão vermelho na janela (2:21). Foi poupada com sua família (6:25).",
+    "referencia": {
+      "livro": 6,
+      "capitulo": 2,
+      "versiculo": 1,
+      "texto": "Josué 2:1"
+    },
+    "tema": "Raabe",
+    "tipo": "quem",
+    "pistas": [
+      "Minha casa ficava na muralha da cidade.",
+      "Escondi dois homens debaixo de talos de linho no terraço.",
+      "Pendurei um cordão vermelho na janela.",
+      "Morava em Jericó e fui poupada com minha família quando as muralhas caíram."
+    ]
+  },
+  {
+    "id": "d141204554d2",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Silas",
+      "Lucas",
+      "Tito",
+      "Barnabé"
+    ],
+    "correta": 3,
+    "explicacao": "José, chamado Barnabé (\"Filho do Consolo\"), era levita de Chipre e vendeu um terreno para ajudar os irmãos (Atos 4:36, 37). Foi enviado com Paulo na primeira viagem missionária (13:2-4).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 4,
+      "versiculo": 36,
+      "versiculoFim": 37,
+      "texto": "Atos 4:36, 37"
+    },
+    "tema": "Barnabé",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era levita, natural de Chipre.",
+      "Vendi um terreno e entreguei o dinheiro aos apóstolos.",
+      "Os apóstolos me deram um apelido que significa \"Filho do Consolo\".",
+      "Acompanhei Paulo na primeira viagem missionária."
+    ]
+  },
+  {
+    "id": "f1a063bfecad",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Timóteo",
+      "Tito",
+      "Silas",
+      "Epafras"
+    ],
+    "correta": 0,
+    "explicacao": "Timóteo, de Listra, tinha pai grego e mãe judia crente (Atos 16:1). Paulo o circuncidou (16:3). A fé da avó Loide e da mãe Eunice é elogiada em 2 Timóteo 1:5, e Paulo o chama de \"filho amado\" (1:2).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 16,
+      "versiculo": 1,
+      "versiculoFim": 3,
+      "texto": "Atos 16:1-3"
+    },
+    "tema": "Timóteo",
+    "tipo": "quem",
+    "pistas": [
+      "Meu pai era grego, e minha mãe, uma judia que tinha fé.",
+      "Paulo me circuncidou por causa dos judeus daquela região.",
+      "Minha avó Loide e minha mãe Eunice tinham uma fé sem hipocrisia.",
+      "Paulo me escreveu duas cartas e me chamou de \"filho amado\"."
+    ]
+  },
+  {
+    "id": "ffbcd08aaa83",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Apolo",
+      "Áquila",
+      "Silas",
+      "Aristarco"
+    ],
+    "correta": 1,
+    "explicacao": "Áquila, judeu do Ponto, saiu de Roma com Priscila por ordem de Cláudio (Atos 18:2). Fazia tendas com Paulo em Corinto (18:3) e, com a esposa, ajudou Apolo (18:26).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 18,
+      "versiculo": 2,
+      "versiculoFim": 3,
+      "texto": "Atos 18:2, 3"
+    },
+    "tema": "Áquila",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era judeu, natural do Ponto.",
+      "Tive de sair de Roma por ordem do imperador Cláudio.",
+      "Eu fazia tendas e trabalhei com Paulo em Corinto.",
+      "Com minha esposa, Priscila, expliquei a Apolo o caminho de Deus com mais exatidão."
+    ]
+  },
+  {
+    "id": "a6a076e9728a",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Joás",
+      "Ezequias",
+      "Josias",
+      "Uzias"
+    ],
+    "correta": 2,
+    "explicacao": "Josias começou a reinar com 8 anos (2 Reis 22:1). No seu reinado, Hilquias achou o livro da Lei (22:8). Celebrou uma grande Páscoa (23:22) e morreu em Megido, lutando contra o faraó Neco (23:29).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 22,
+      "versiculo": 1,
+      "texto": "2 Reis 22:1"
+    },
+    "tema": "Josias",
+    "tipo": "quem",
+    "pistas": [
+      "Morri ferido numa batalha em Megido contra o faraó Neco.",
+      "Celebrei uma Páscoa como não havia sido celebrada desde os dias dos juízes.",
+      "No meu reinado, o sumo sacerdote achou o livro da Lei no templo.",
+      "Comecei a reinar em Judá com apenas 8 anos de idade."
+    ]
+  },
+  {
+    "id": "ecd9843d0f27",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Baruque",
+      "Gedalias",
+      "Aicão",
+      "Ebede-Meleque"
+    ],
+    "correta": 3,
+    "explicacao": "Ebede-Meleque, eunuco etíope da casa do rei Zedequias, intercedeu por Jeremias e o tirou da cisterna com cordas e trapos (Jeremias 38:7-13). Jeová prometeu salvá-lo porque confiou nele (39:16-18).",
+    "referencia": {
+      "livro": 24,
+      "capitulo": 38,
+      "versiculo": 7,
+      "versiculoFim": 13,
+      "texto": "Jeremias 38:7-13"
+    },
+    "tema": "Ebede-Meleque",
+    "tipo": "quem",
+    "pistas": [
+      "Jeová prometeu que eu sobreviveria à destruição de Jerusalém porque confiei nele.",
+      "Eu era um eunuco etíope na casa do rei Zedequias.",
+      "Pedi ao rei permissão para salvar um profeta da morte.",
+      "Usei trapos velhos e cordas para tirar Jeremias de uma cisterna."
+    ]
+  },
+  {
+    "id": "1a7f06d43402",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Apolo",
+      "Áquila",
+      "Silas",
+      "Tito"
+    ],
+    "correta": 0,
+    "explicacao": "Apolo, judeu de Alexandria, eloquente e versado nas Escrituras, conhecia só o batismo de João até Priscila e Áquila o ajudarem (Atos 18:24-26). Paulo escreveu: \"Eu plantei, Apolo regou, mas Deus fazia crescer\" (1 Coríntios 3:6).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 18,
+      "versiculo": 24,
+      "versiculoFim": 26,
+      "texto": "Atos 18:24-26"
+    },
+    "tema": "Apolo",
+    "tipo": "quem",
+    "pistas": [
+      "Eu era natural de Alexandria.",
+      "Era eloquente e conhecia bem as Escrituras.",
+      "Eu só conhecia o batismo de João até que um casal me explicou melhor o caminho de Deus.",
+      "Paulo escreveu que ele plantou, eu reguei, mas Deus fazia crescer."
+    ]
+  },
+  {
+    "id": "56b535bde07c",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Estêvão",
+      "Filipe",
+      "Prócoro",
+      "Silas"
+    ],
+    "correta": 1,
+    "explicacao": "Filipe, o evangelizador, foi um dos sete (Atos 6:5), pregou em Samaria (8:5, 12) e explicou Isaías ao eunuco etíope, batizando-o (8:35-38). Anos depois, hospedou Paulo em Cesareia; tinha quatro filhas que profetizavam (21:8, 9).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 8,
+      "versiculo": 35,
+      "texto": "Atos 8:35"
+    },
+    "tema": "Filipe",
+    "tipo": "quem",
+    "pistas": [
+      "Tive quatro filhas virgens que profetizavam.",
+      "Fui um dos sete homens escolhidos para cuidar da distribuição de alimento.",
+      "Preguei sobre o Cristo em Samaria, e muitos foram batizados.",
+      "Expliquei Isaías a um eunuco etíope numa carruagem e depois o batizei."
+    ]
+  },
+  {
+    "id": "0b05506ff26f",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Epafras",
+      "Onésimo",
+      "Epafrodito",
+      "Tíquico"
+    ],
+    "correta": 2,
+    "explicacao": "Epafrodito foi enviado pela congregação de Filipos para ajudar Paulo e levar os presentes dela (Filipenses 2:25; 4:18). Ficou muito doente, quase morreu, mas se recuperou (2:27).",
+    "referencia": {
+      "livro": 50,
+      "capitulo": 2,
+      "versiculo": 25,
+      "texto": "Filipenses 2:25"
+    },
+    "tema": "Epafrodito",
+    "tipo": "quem",
+    "pistas": [
+      "Fiquei tão doente que quase morri, mas Deus teve misericórdia de mim.",
+      "Levei a Paulo os presentes da congregação de Filipos.",
+      "Paulo me chamou de \"meu irmão, colaborador e companheiro de armas\"."
+    ]
+  },
+  {
+    "id": "48a683b1aae5",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Arão",
+      "Balaão",
+      "Labão",
+      "Jetro"
+    ],
+    "correta": 3,
+    "explicacao": "Jetro, sacerdote de Midiã, tinha sete filhas (Êxodo 2:16) e deu Zípora em casamento a Moisés (2:21). Visitou Moisés no deserto (18:1) e o aconselhou a delegar os casos menores (18:21, 22).",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 18,
+      "versiculo": 1,
+      "texto": "Êxodo 18:1"
+    },
+    "tema": "Jetro",
+    "tipo": "quem",
+    "pistas": [
+      "Eu tinha sete filhas.",
+      "Eu era sacerdote de Midiã.",
+      "Aconselhei meu genro a escolher homens capazes para julgar os casos menores.",
+      "Minha filha Zípora se casou com Moisés."
+    ]
+  },
+  {
+    "id": "098dfc8c741d",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Ezequias",
+      "Josias",
+      "Acaz",
+      "Manassés"
+    ],
+    "correta": 0,
+    "explicacao": "Ezequias, rei de Judá, destruiu a serpente de cobre (2 Reis 18:4), fez um canal de água para a cidade (20:20), viu Jeová derrotar os assírios (19:35) e teve 15 anos acrescentados à sua vida (20:6).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 18,
+      "versiculo": 1,
+      "texto": "2 Reis 18:1"
+    },
+    "tema": "Ezequias",
+    "tipo": "quem",
+    "pistas": [
+      "Destruí a serpente de cobre que Moisés tinha feito, porque o povo queimava incenso a ela.",
+      "Mandei fazer um canal para levar água para dentro de Jerusalém.",
+      "Jeová acrescentou 15 anos à minha vida.",
+      "Quando o rei assírio Senaqueribe ameaçou Jerusalém, orei, e um anjo matou 185 mil soldados."
+    ]
+  },
+  {
+    "id": "627acd2414fa",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Débora",
+      "Huldá",
+      "Miriã",
+      "Noadia"
+    ],
+    "correta": 1,
+    "explicacao": "Huldá era profetisa, esposa de Salum, o encarregado do guarda-roupa (2 Reis 22:14). Consultada a pedido de Josias depois que o livro da Lei foi achado, anunciou a calamidade, mas disse que Josias não a veria (22:15-20).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 22,
+      "versiculo": 14,
+      "texto": "2 Reis 22:14"
+    },
+    "tema": "Huldá",
+    "tipo": "quem",
+    "pistas": [
+      "Meu marido, Salum, cuidava do guarda-roupa.",
+      "Fui consultada por mensageiros enviados pelo rei Josias.",
+      "Anunciei que a calamidade viria sobre Jerusalém, mas não nos dias daquele rei.",
+      "Fui uma profetisa nos dias em que o livro da Lei foi encontrado no templo."
+    ]
+  },
+  {
+    "id": "1d43bf3a7904",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Lídia",
+      "Priscila",
+      "Febe",
+      "Trifena"
+    ],
+    "correta": 2,
+    "explicacao": "Febe era serva da congregação de Cencreia, porto perto de Corinto. Paulo a recomendou aos cristãos de Roma, pedindo que a recebessem e ajudassem, pois ela tinha ajudado a muitos, inclusive a ele (Romanos 16:1, 2).",
+    "referencia": {
+      "livro": 45,
+      "capitulo": 16,
+      "versiculo": 1,
+      "versiculoFim": 2,
+      "texto": "Romanos 16:1, 2"
+    },
+    "tema": "Febe",
+    "tipo": "quem",
+    "pistas": [
+      "Ajudei muitas pessoas, inclusive o apóstolo Paulo.",
+      "Paulo pediu aos irmãos em Roma que me recebessem e me ajudassem.",
+      "Eu servia na congregação de Cencreia, perto de Corinto."
+    ]
+  },
+  {
+    "id": "22369f8fba62",
+    "pergunta": "Quem sou eu?",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Obede",
+      "Elimeleque",
+      "Jessé",
+      "Boaz"
+    ],
+    "correta": 3,
+    "explicacao": "Boaz, parente de Elimeleque e homem rico de Belém (Rute 2:1), foi bondoso com Rute (2:15, 16) e casou-se com ela como resgatador (4:9, 10, 13). Mateus 1:5 diz que ele era filho de Raabe.",
+    "referencia": {
+      "livro": 8,
+      "capitulo": 2,
+      "versiculo": 1,
+      "texto": "Rute 2:1"
+    },
+    "tema": "Boaz",
+    "tipo": "quem",
+    "pistas": [
+      "Minha mãe era Raabe.",
+      "Eu morava em Belém e era dono de terras.",
+      "Mandei meus trabalhadores deixarem espigas para uma estrangeira respigar.",
+      "Como resgatador, casei-me com Rute, a moabita."
+    ]
+  },
+  {
+    "id": "c89039beca36",
+    "pergunta": "Coloque na ordem estes acontecimentos dos dias criativos.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jeová diz: \"Haja luz\"",
+      "Uma expansão separa as águas de cima das águas de baixo",
+      "Aparece a terra seca e nasce a vegetação",
+      "O sol, a lua e as estrelas passam a iluminar a terra"
+    ],
+    "correta": 0,
+    "explicacao": "Primeiro dia: a luz (Gên. 1:3-5). Segundo: a expansão entre as águas (1:6-8). Terceiro: a terra seca e a vegetação (1:9-13). Quarto: os luzeiros no céu (1:14-19).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 1,
+      "versiculo": 3,
+      "versiculoFim": 19,
+      "texto": "Gênesis 1:3-19"
+    },
+    "tema": "dias criativos",
+    "tipo": "ordem"
+  },
+  {
+    "id": "fa5aadaa1894",
+    "pergunta": "Coloque na ordem os acontecimentos do relato do Dilúvio.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jeová manda Noé construir uma arca",
+      "Chove sobre a terra por 40 dias e 40 noites",
+      "A arca pousa nos montes de Ararate",
+      "A pomba volta com uma folha de oliveira no bico"
+    ],
+    "correta": 0,
+    "explicacao": "Jeová mandou construir a arca (Gên. 6:14-22); a chuva caiu por 40 dias e 40 noites (7:12); a arca pousou nos montes de Ararate (8:4); depois a pomba voltou com uma folha de oliveira (8:11).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 6,
+      "versiculo": 14,
+      "texto": "Gênesis 6:14"
+    },
+    "tema": "Noé e o Dilúvio",
+    "tipo": "ordem"
+  },
+  {
+    "id": "4d3cbbfdbc92",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Abraão.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Abrão sai de Harã e vai para Canaã",
+      "Abrão e Ló se separam",
+      "Agar dá à luz Ismael",
+      "Abraão é testado: deve oferecer Isaque num monte em Moriá"
+    ],
+    "correta": 0,
+    "explicacao": "Abrão partiu de Harã rumo a Canaã (Gên. 12:4, 5); separou-se de Ló (13:11); Agar deu à luz Ismael (16:15); mais tarde, depois do nascimento de Isaque, Jeová o testou pedindo que oferecesse Isaque (22:1, 2).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 12,
+      "versiculo": 4,
+      "texto": "Gênesis 12:4"
+    },
+    "tema": "vida de Abraão",
+    "tipo": "ordem"
+  },
+  {
+    "id": "9fd5d2a0ab98",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de José.",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jacó dá a José uma túnica especial",
+      "Os irmãos vendem José aos ismaelitas",
+      "Na prisão, José interpreta os sonhos do copeiro e do padeiro",
+      "Faraó coloca José como administrador de todo o Egito"
+    ],
+    "correta": 0,
+    "explicacao": "Jacó deu a José uma túnica especial (Gên. 37:3); os irmãos o venderam (37:28); na prisão, interpretou os sonhos do copeiro e do padeiro (40:8-22); Faraó o pôs sobre todo o Egito (41:41).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 37,
+      "versiculo": 3,
+      "texto": "Gênesis 37:3"
+    },
+    "tema": "vida de José",
+    "tipo": "ordem"
+  },
+  {
+    "id": "170d32672eb0",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Jacó.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Esaú vende a Jacó o direito de primogênito",
+      "Jacó recebe a bênção de Isaque no lugar de Esaú",
+      "Jacó sonha com uma escada que chega ao céu",
+      "Jacó luta com um anjo e recebe o nome Israel"
+    ],
+    "correta": 0,
+    "explicacao": "Esaú vendeu o direito de primogênito por um ensopado (Gên. 25:33); Jacó recebeu a bênção de Isaque (27:27-29); fugindo, sonhou com a escada em Betel (28:12); ao voltar, lutou com um anjo e passou a se chamar Israel (32:24-28).",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 25,
+      "versiculo": 33,
+      "texto": "Gênesis 25:33"
+    },
+    "tema": "vida de Jacó",
+    "tipo": "ordem"
+  },
+  {
+    "id": "caca82a3227d",
+    "pergunta": "Em que ordem aconteceram estes fatos no Êxodo?",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jeová fala com Moisés numa sarça que pega fogo",
+      "Os primogênitos do Egito morrem na décima praga",
+      "Israel atravessa o mar Vermelho em terra seca",
+      "Jeová dá os Dez Mandamentos no monte Sinai"
+    ],
+    "correta": 0,
+    "explicacao": "Jeová falou a Moisés na sarça ardente (Êx. 3:2-4); veio a décima praga, a morte dos primogênitos (12:29); Israel atravessou o mar Vermelho (14:21, 22); no Sinai, Jeová deu os Dez Mandamentos (20:1-17).",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 3,
+      "versiculo": 2,
+      "texto": "Êxodo 3:2"
+    },
+    "tema": "Êxodo",
+    "tipo": "ordem"
+  },
+  {
+    "id": "0da4473145d4",
+    "pergunta": "Coloque na ordem os acontecimentos dos primeiros anos da vida de Moisés.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "O bebê Moisés é colocado num cesto no rio Nilo",
+      "Moisés mata um egípcio que batia num hebreu",
+      "Moisés foge para Midiã e se casa com Zípora",
+      "Moisés vê a sarça que pega fogo mas não se queima"
+    ],
+    "correta": 0,
+    "explicacao": "A mãe o pôs num cesto entre os juncos do Nilo (Êx. 2:3); adulto, matou um egípcio (2:11, 12); fugiu para Midiã e casou-se com Zípora (2:15, 21); anos depois viu a sarça ardente (3:2).",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 2,
+      "versiculo": 3,
+      "texto": "Êxodo 2:3"
+    },
+    "tema": "vida de Moisés",
+    "tipo": "ordem"
+  },
+  {
+    "id": "01022ed6ee67",
+    "pergunta": "Coloque na ordem estes acontecimentos de Israel no deserto.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Jeová começa a dar o maná",
+      "O povo faz um bezerro de ouro",
+      "Moisés envia 12 homens para espionar Canaã",
+      "Corá e outros se revoltam contra Moisés e Arão"
+    ],
+    "correta": 0,
+    "explicacao": "O maná começou a ser dado antes da chegada ao Sinai (Êx. 16:14, 15); no Sinai, o povo fez o bezerro de ouro (32:4); depois os 12 espias foram enviados (Núm. 13:1-3); mais tarde Corá se revoltou (Núm. 16:1-3).",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 16,
+      "versiculo": 15,
+      "texto": "Êxodo 16:15"
+    },
+    "tema": "Israel no deserto",
+    "tipo": "ordem"
+  },
+  {
+    "id": "134b16ab98da",
+    "pergunta": "Coloque na ordem os acontecimentos da conquista de Canaã.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Israel atravessa o rio Jordão em terra seca",
+      "As muralhas de Jericó caem",
+      "Israel é derrotado em Ai por causa do pecado de Acã",
+      "O sol fica parado sobre Gibeão"
+    ],
+    "correta": 0,
+    "explicacao": "Israel atravessou o Jordão (Jos. 3:17); as muralhas de Jericó caíram (6:20); Israel foi derrotado em Ai por causa de Acã (7:4, 5, 20, 21); na batalha para defender Gibeão, o sol ficou parado (10:12, 13).",
+    "referencia": {
+      "livro": 6,
+      "capitulo": 3,
+      "versiculo": 17,
+      "texto": "Josué 3:17"
+    },
+    "tema": "conquista de Canaã",
+    "tipo": "ordem"
+  },
+  {
+    "id": "ccf2f140e820",
+    "pergunta": "Coloque estes juízes na ordem em que aparecem no livro de Juízes.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Otniel, que livra Israel do rei da Mesopotâmia",
+      "Eúde, o canhoto que matou o rei Eglom",
+      "Gideão, que venceu os midianitas com 300 homens",
+      "Sansão, o nazireu de grande força"
+    ],
+    "correta": 0,
+    "explicacao": "Otniel é o primeiro juiz citado (Juí. 3:9); depois vem Eúde (3:15); mais adiante, Gideão (6:11); e, por último entre eles, Sansão (13:24, 25).",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 3,
+      "versiculo": 9,
+      "texto": "Juízes 3:9"
+    },
+    "tema": "juízes de Israel",
+    "tipo": "ordem"
+  },
+  {
+    "id": "aae1956ca7a0",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Gideão.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Um anjo aparece a Gideão enquanto ele malha trigo",
+      "Gideão derruba o altar de Baal do seu pai",
+      "Gideão pede um sinal usando lã de ovelha",
+      "Os 300 homens tocam trombetas e quebram jarros"
+    ],
+    "correta": 0,
+    "explicacao": "O anjo apareceu a Gideão no lagar (Juí. 6:11, 12); à noite, ele derrubou o altar de Baal (6:25-27); pediu o sinal com a lã (6:36-40); por fim, os 300 tocaram as trombetas e quebraram os jarros (7:19-22).",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 6,
+      "versiculo": 11,
+      "texto": "Juízes 6:11"
+    },
+    "tema": "Gideão",
+    "tipo": "ordem"
+  },
+  {
+    "id": "c28bcae8d6db",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Sansão.",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Sansão mata um leão com as mãos",
+      "Sansão amarra tochas em 300 raposas",
+      "Sansão arranca e carrega as portas da cidade de Gaza",
+      "Sansão derruba o templo de Dagom"
+    ],
+    "correta": 0,
+    "explicacao": "Sansão matou o leão (Juí. 14:5, 6); usou 300 raposas com tochas contra os filisteus (15:4, 5); carregou as portas de Gaza (16:3); por fim, derrubou o templo de Dagom (16:29, 30).",
+    "referencia": {
+      "livro": 7,
+      "capitulo": 14,
+      "versiculo": 6,
+      "texto": "Juízes 14:6"
+    },
+    "tema": "Sansão",
+    "tipo": "ordem"
+  },
+  {
+    "id": "0cf047ed2578",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Samuel.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Ana ora em Silo pedindo um filho",
+      "Samuel nasce",
+      "Jeová chama o menino Samuel durante a noite",
+      "Samuel unge Saul como rei"
+    ],
+    "correta": 0,
+    "explicacao": "Ana orou no tabernáculo em Silo (1 Sam. 1:9-11); Samuel nasceu (1:20); ainda menino, foi chamado por Jeová à noite (3:4-10); mais tarde ungiu Saul (10:1).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 1,
+      "versiculo": 20,
+      "texto": "1 Samuel 1:20"
+    },
+    "tema": "vida de Samuel",
+    "tipo": "ordem"
+  },
+  {
+    "id": "9092a6d0d4b0",
+    "pergunta": "Coloque na ordem os acontecimentos do reinado de Saul.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Samuel unge Saul com óleo",
+      "Saul oferece o sacrifício sem esperar Samuel em Gilgal",
+      "Saul poupa o rei Agague e o melhor do gado",
+      "Saul consulta uma médium em En-Dor"
+    ],
+    "correta": 0,
+    "explicacao": "Saul foi ungido por Samuel (1 Sam. 10:1); em Gilgal ofereceu o sacrifício sem esperar Samuel (13:8-10); poupou Agague, desobedecendo a Jeová (15:9); pouco antes de morrer consultou a médium em En-Dor (28:7, 8).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 15,
+      "versiculo": 9,
+      "texto": "1 Samuel 15:9"
+    },
+    "tema": "rei Saul",
+    "tipo": "ordem"
+  },
+  {
+    "id": "8303381b7fdc",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Davi.",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Samuel unge o jovem Davi",
+      "Davi derrota Golias",
+      "Davi poupa a vida de Saul numa caverna",
+      "Davi se torna rei em Hebrom"
+    ],
+    "correta": 0,
+    "explicacao": "Samuel ungiu Davi (1 Sam. 16:13); Davi derrotou Golias (17:50); poupou Saul na caverna (24:3-7); depois da morte de Saul, foi feito rei em Hebrom (2 Sam. 2:4).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 16,
+      "versiculo": 13,
+      "texto": "1 Samuel 16:13"
+    },
+    "tema": "vida de Davi",
+    "tipo": "ordem"
+  },
+  {
+    "id": "484fd557accd",
+    "pergunta": "Coloque na ordem os acontecimentos do reinado de Davi.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Davi leva a Arca para Jerusalém",
+      "Davi peca com Bate-Seba",
+      "O profeta Natã repreende Davi",
+      "Absalão se revolta contra o pai"
+    ],
+    "correta": 0,
+    "explicacao": "Davi levou a Arca para Jerusalém (2 Sam. 6:15); pecou com Bate-Seba (11:4); Natã o repreendeu (12:7); anos depois, Absalão se revoltou (15:10).",
+    "referencia": {
+      "livro": 10,
+      "capitulo": 12,
+      "versiculo": 7,
+      "texto": "2 Samuel 12:7"
+    },
+    "tema": "reinado de Davi",
+    "tipo": "ordem"
+  },
+  {
+    "id": "269c6c38b491",
+    "pergunta": "Coloque estes reis de Judá na ordem em que reinaram.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Ezequias",
+      "Manassés",
+      "Josias",
+      "Zedequias"
+    ],
+    "correta": 0,
+    "explicacao": "Ezequias reinou (2 Reis 18:1); seu filho Manassés o sucedeu (21:1); depois de Amom veio Josias (22:1); Zedequias foi o último rei de Judá antes da destruição de Jerusalém (24:18).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 18,
+      "versiculo": 1,
+      "texto": "2 Reis 18:1"
+    },
+    "tema": "reis de Judá",
+    "tipo": "ordem"
+  },
+  {
+    "id": "4fc414e11d23",
+    "pergunta": "Coloque na ordem os acontecimentos do reinado de Salomão.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Salomão pede sabedoria a Jeová em Gibeão",
+      "Salomão julga o caso das duas mulheres e do bebê",
+      "Salomão termina a construção do templo",
+      "A rainha de Sabá visita Salomão"
+    ],
+    "correta": 0,
+    "explicacao": "Em Gibeão, Salomão pediu sabedoria (1 Reis 3:5-9); julgou o caso das duas mulheres (3:16-28); terminou o templo (6:14, 38); depois recebeu a visita da rainha de Sabá (10:1).",
+    "referencia": {
+      "livro": 11,
+      "capitulo": 3,
+      "versiculo": 9,
+      "texto": "1 Reis 3:9"
+    },
+    "tema": "Salomão",
+    "tipo": "ordem"
+  },
+  {
+    "id": "3d32fba40e45",
+    "pergunta": "Coloque na ordem os acontecimentos da vida do profeta Elias.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Elias anuncia ao rei Acabe que não vai chover",
+      "Corvos levam pão e carne para Elias",
+      "Elias ressuscita o filho da viúva de Sarefá",
+      "Desce fogo do céu no monte Carmelo"
+    ],
+    "correta": 0,
+    "explicacao": "Elias anunciou a seca a Acabe (1 Reis 17:1); os corvos o alimentaram junto ao vale de Querite (17:6); ressuscitou o filho da viúva de Sarefá (17:22); no Carmelo, Jeová mandou fogo do céu (18:38).",
+    "referencia": {
+      "livro": 11,
+      "capitulo": 17,
+      "versiculo": 1,
+      "texto": "1 Reis 17:1"
+    },
+    "tema": "Elias",
+    "tipo": "ordem"
+  },
+  {
+    "id": "8a09c05f9cbe",
+    "pergunta": "Coloque na ordem os acontecimentos da vida do profeta Eliseu.",
+    "categoria": "Personagens",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Elias é levado num redemoinho",
+      "Eliseu torna boa a água de Jericó",
+      "O azeite da viúva enche muitas vasilhas",
+      "Naamã é curado da lepra no rio Jordão"
+    ],
+    "correta": 0,
+    "explicacao": "Elias foi levado num redemoinho e Eliseu ficou com a capa dele (2 Reis 2:11-13); Eliseu sanou a água de Jericó (2:19-22); multiplicou o azeite da viúva (4:1-7); Naamã foi curado no Jordão (5:14).",
+    "referencia": {
+      "livro": 12,
+      "capitulo": 2,
+      "versiculo": 11,
+      "texto": "2 Reis 2:11"
+    },
+    "tema": "Eliseu",
+    "tipo": "ordem"
+  },
+  {
+    "id": "bc949577e86b",
+    "pergunta": "Coloque na ordem os acontecimentos do exílio e da volta a Jerusalém.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Os babilônios destroem Jerusalém e o templo",
+      "Ciro permite que os judeus voltem a Jerusalém",
+      "O templo reconstruído é inaugurado",
+      "Neemias termina a reconstrução das muralhas"
+    ],
+    "correta": 0,
+    "explicacao": "Os babilônios destruíram Jerusalém em 607 a.C. (2 Reis 25:8-10); Ciro decretou a volta (Esd. 1:1-3); o templo foi terminado e inaugurado (Esd. 6:15, 16); décadas depois Neemias completou as muralhas (Nee. 6:15).",
+    "referencia": {
+      "livro": 15,
+      "capitulo": 1,
+      "versiculo": 1,
+      "versiculoFim": 3,
+      "texto": "Esdras 1:1-3"
+    },
+    "tema": "exílio e volta",
+    "tipo": "ordem"
+  },
+  {
+    "id": "fdf1444cc9fb",
+    "pergunta": "Coloque na ordem os acontecimentos do livro de Ester.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "A rainha Vasti se recusa a ir até o rei",
+      "Ester é escolhida como rainha",
+      "Ester vai ao rei sem ter sido chamada",
+      "Hamã é pendurado na estaca que preparou para Mordecai"
+    ],
+    "correta": 0,
+    "explicacao": "Vasti se recusou a atender o rei (Est. 1:12); Ester foi feita rainha (2:17); arriscando a vida, foi ao rei sem ser chamada (5:1, 2); Hamã foi pendurado na estaca que ele mesmo preparou (7:10).",
+    "referencia": {
+      "livro": 17,
+      "capitulo": 2,
+      "versiculo": 17,
+      "texto": "Ester 2:17"
+    },
+    "tema": "Ester",
+    "tipo": "ordem"
+  },
+  {
+    "id": "07acd990344f",
+    "pergunta": "Coloque na ordem os acontecimentos do livro de Daniel.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Daniel e seus amigos recusam a comida do rei",
+      "Três hebreus são jogados na fornalha ardente",
+      "Uma mão escreve na parede no banquete de Belsazar",
+      "Daniel é jogado na cova dos leões"
+    ],
+    "correta": 0,
+    "explicacao": "Daniel e os amigos recusaram as iguarias do rei (Dan. 1:8); Sadraque, Mesaque e Abednego foram lançados na fornalha (3:21); a mão escreveu na parede durante o banquete de Belsazar (5:5); no reinado de Dario, Daniel foi lançado na cova dos leões (6:16).",
+    "referencia": {
+      "livro": 27,
+      "capitulo": 1,
+      "versiculo": 8,
+      "texto": "Daniel 1:8"
+    },
+    "tema": "Daniel",
+    "tipo": "ordem"
+  },
+  {
+    "id": "2daeaad70ab4",
+    "pergunta": "Coloque na ordem os acontecimentos da vida de Jonas.",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jonas foge num navio que ia para Társis",
+      "Jonas é engolido por um grande peixe",
+      "Jonas prega em Nínive",
+      "A planta que dava sombra a Jonas seca"
+    ],
+    "correta": 0,
+    "explicacao": "Jonas fugiu num navio rumo a Társis (Jonas 1:3); foi lançado ao mar e engolido por um grande peixe (1:15, 17); depois pregou em Nínive (3:4); por fim, Jeová fez secar a planta que lhe dava sombra (4:6-8).",
+    "referencia": {
+      "livro": 32,
+      "capitulo": 1,
+      "versiculo": 3,
+      "texto": "Jonas 1:3"
+    },
+    "tema": "Jonas",
+    "tipo": "ordem"
+  },
+  {
+    "id": "cf5ca4669565",
+    "pergunta": "Coloque na ordem os acontecimentos do começo da vida de Jesus.",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "O anjo Gabriel visita Maria",
+      "Jesus nasce em Belém",
+      "Os astrólogos visitam o menino Jesus",
+      "José foge com Maria e Jesus para o Egito"
+    ],
+    "correta": 0,
+    "explicacao": "Gabriel anunciou a Maria que ela teria um filho (Luc. 1:26-31); Jesus nasceu em Belém (2:4-7); os astrólogos visitaram o menino (Mat. 2:11); depois José fugiu com a família para o Egito (2:13, 14).",
+    "referencia": {
+      "livro": 42,
+      "capitulo": 1,
+      "versiculo": 26,
+      "versiculoFim": 31,
+      "texto": "Lucas 1:26-31"
+    },
+    "tema": "nascimento de Jesus",
+    "tipo": "ordem"
+  },
+  {
+    "id": "15a47fab7d37",
+    "pergunta": "Coloque na ordem os acontecimentos do ministério de Jesus.",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Jesus é batizado no rio Jordão",
+      "Jesus é tentado pelo Diabo no deserto",
+      "Jesus transforma água em vinho em Caná",
+      "Jesus ressuscita Lázaro"
+    ],
+    "correta": 0,
+    "explicacao": "Jesus foi batizado (Mat. 3:16); logo depois foi tentado no deserto (4:1); em Caná fez seu primeiro milagre, transformando água em vinho (João 2:9, 11); perto do fim do ministério ressuscitou Lázaro (11:43, 44).",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 3,
+      "versiculo": 16,
+      "texto": "Mateus 3:16"
+    },
+    "tema": "ministério de Jesus",
+    "tipo": "ordem"
+  },
+  {
+    "id": "3df690223230",
+    "pergunta": "Coloque na ordem os acontecimentos dos últimos dias de Jesus na terra antes de morrer.",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jesus entra em Jerusalém montado num jumento",
+      "Jesus institui a Refeição Noturna do Senhor",
+      "Jesus é preso no jardim do Getsêmani",
+      "Jesus é pregado numa estaca"
+    ],
+    "correta": 0,
+    "explicacao": "Jesus entrou em Jerusalém montado num jumento (Mat. 21:7-9); dias depois instituiu a Refeição Noturna do Senhor (26:26-28); foi preso no Getsêmani (26:36, 50); e foi pregado numa estaca de tortura (27:35).",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 26,
+      "versiculo": 26,
+      "texto": "Mateus 26:26"
+    },
+    "tema": "última semana de Jesus",
+    "tipo": "ordem"
+  },
+  {
+    "id": "09bb07b8ab4c",
+    "pergunta": "Coloque na ordem estes acontecimentos depois da ressurreição de Jesus.",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Jesus aparece primeiro a Maria Madalena",
+      "Jesus anda com dois discípulos no caminho de Emaús",
+      "Jesus sobe ao céu diante dos discípulos",
+      "O espírito santo é derramado no Pentecostes"
+    ],
+    "correta": 0,
+    "explicacao": "Jesus apareceu primeiro a Maria Madalena (Mar. 16:9; João 20:16); no mesmo dia andou com dois discípulos rumo a Emaús (Luc. 24:13-15); 40 dias depois subiu ao céu (Atos 1:3, 9); dez dias mais tarde, no Pentecostes, o espírito santo foi derramado (2:1-4).",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 20,
+      "versiculo": 16,
+      "texto": "João 20:16"
+    },
+    "tema": "ressurreição de Jesus",
+    "tipo": "ordem"
+  },
+  {
+    "id": "5fb689206377",
+    "pergunta": "Coloque na ordem estes acontecimentos do começo da congregação cristã.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Os discípulos recebem espírito santo no Pentecostes",
+      "Pedro e João curam um coxo na porta do templo",
+      "Estêvão é apedrejado",
+      "Saulo fica cego no caminho para Damasco"
+    ],
+    "correta": 0,
+    "explicacao": "No Pentecostes os discípulos receberam espírito santo (Atos 2:1-4); Pedro e João curaram o coxo na porta Formosa (3:2-8); Estêvão foi apedrejado (7:58-60); Saulo ficou cego a caminho de Damasco (9:3-9).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 2,
+      "versiculo": 4,
+      "texto": "Atos 2:4"
+    },
+    "tema": "congregação do primeiro século",
+    "tipo": "ordem"
+  },
+  {
+    "id": "36092249a5f2",
+    "pergunta": "Coloque na ordem os acontecimentos da vida do apóstolo Paulo.",
+    "categoria": "Personagens",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Jesus fala com Saulo no caminho para Damasco",
+      "Paulo e Barnabé saem de Antioquia na primeira viagem missionária",
+      "Apóstolos e anciãos se reúnem em Jerusalém sobre a circuncisão",
+      "Paulo naufraga e chega à ilha de Malta"
+    ],
+    "correta": 0,
+    "explicacao": "Jesus falou a Saulo a caminho de Damasco (Atos 9:3-6); Paulo e Barnabé foram enviados de Antioquia (13:2-4); a questão da circuncisão foi decidida em Jerusalém (15:6, 28, 29); a caminho de Roma, Paulo naufragou e chegou a Malta (28:1).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 13,
+      "versiculo": 2,
+      "versiculoFim": 4,
+      "texto": "Atos 13:2-4"
+    },
+    "tema": "vida de Paulo",
+    "tipo": "ordem"
+  },
+  {
+    "id": "fe5d79d05b11",
+    "pergunta": "Coloque na ordem os acontecimentos da segunda viagem missionária de Paulo.",
+    "categoria": "Acontecimentos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Um terremoto abre a prisão de Paulo e Silas em Filipos",
+      "Os bereanos examinam as Escrituras todo dia",
+      "Paulo discursa no Areópago, em Atenas",
+      "Paulo faz tendas com Áquila e Priscila em Corinto"
+    ],
+    "correta": 0,
+    "explicacao": "Em Filipos, um terremoto abriu a prisão (Atos 16:25, 26); em Bereia, o povo examinava as Escrituras (17:10, 11); em Atenas, Paulo falou no Areópago (17:22); em Corinto, trabalhou com Áquila e Priscila (18:1-3).",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 17,
+      "versiculo": 11,
+      "texto": "Atos 17:11"
+    },
+    "tema": "viagens de Paulo",
+    "tipo": "ordem"
+  },
+  {
+    "id": "0bda6c1ee59f",
+    "pergunta": "Coloque estes livros na ordem em que aparecem na Bíblia.",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Êxodo",
+      "Juízes",
+      "Salmos",
+      "Malaquias"
+    ],
+    "correta": 0,
+    "explicacao": "Êxodo é o 2.º livro da Bíblia (Êx. 1:1); Juízes é o 7.º; Salmos é o 19.º; e Malaquias é o 39.º, o último das Escrituras Hebraicas.",
+    "referencia": {
+      "livro": 2,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Êxodo 1:1"
+    },
+    "tema": "ordem dos livros da Bíblia",
+    "tipo": "ordem"
+  },
+  {
+    "id": "f831333e3795",
+    "pergunta": "Coloque estes livros proféticos na ordem em que aparecem na Bíblia.",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Oseias",
+      "Joel",
+      "Amós",
+      "Obadias"
+    ],
+    "correta": 0,
+    "explicacao": "Depois de Daniel vêm os chamados profetas menores: Oseias é o 28.º livro (Os. 1:1), Joel o 29.º, Amós o 30.º e Obadias o 31.º.",
+    "referencia": {
+      "livro": 28,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Oseias 1:1"
+    },
+    "tema": "profetas menores",
+    "tipo": "ordem"
+  },
+  {
+    "id": "bfd6498bcb36",
+    "pergunta": "Coloque estes livros das Escrituras Gregas Cristãs na ordem em que aparecem na Bíblia.",
+    "categoria": "Livros da Bíblia",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Atos",
+      "Romanos",
+      "Gálatas",
+      "Hebreus"
+    ],
+    "correta": 0,
+    "explicacao": "Atos é o 44.º livro (Atos 1:1), logo depois dos Evangelhos; Romanos é o 45.º; Gálatas o 48.º; e Hebreus o 58.º.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Atos 1:1"
+    },
+    "tema": "ordem dos livros da Bíblia",
+    "tipo": "ordem"
+  },
+  {
+    "id": "99f3ed36b7a7",
+    "pergunta": "Coloque estes reis de Israel na ordem em que reinaram.",
+    "categoria": "Personagens",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Saul",
+      "Davi",
+      "Salomão",
+      "Roboão"
+    ],
+    "correta": 0,
+    "explicacao": "Saul foi o primeiro rei de Israel (1 Sam. 10:1); depois veio Davi (2 Sam. 5:3); seu filho Salomão o sucedeu (1 Reis 1:39); depois de Salomão reinou Roboão, quando o reino se dividiu (1 Reis 11:43; 12:16, 17).",
+    "referencia": {
+      "livro": 9,
+      "capitulo": 10,
+      "versiculo": 1,
+      "texto": "1 Samuel 10:1"
+    },
+    "tema": "reis de Israel",
+    "tipo": "ordem"
+  },
+  {
+    "id": "0837dcbd263a",
+    "pergunta": "Complete: \"Para que as pessoas saibam que tu, cujo nome é ___, só tu és o Altíssimo sobre toda a terra.\" (Salmo 83:18)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Jeová",
+      "Davi",
+      "Moisés",
+      "Baal"
+    ],
+    "correta": 0,
+    "explicacao": "O Salmo 83:18 mostra que Deus tem um nome pessoal, Jeová, e que só ele é o Altíssimo sobre toda a terra.",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 83,
+      "versiculo": 18,
+      "texto": "Salmo 83:18"
+    },
+    "tema": "nome de Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "285d7fb1b071",
+    "pergunta": "Complete: \"Quem não ama não conhece a Deus, porque Deus é ___.\" (1 João 4:8)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "ira",
+      "amor",
+      "indiferente",
+      "temor"
+    ],
+    "correta": 1,
+    "explicacao": "O amor é a qualidade principal de Jeová. Por isso, quem não ama não conhece a Deus de verdade.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 4,
+      "versiculo": 8,
+      "texto": "1 João 4:8"
+    },
+    "tema": "Deus é amor",
+    "tipo": "completar"
+  },
+  {
+    "id": "6888e9febf62",
+    "pergunta": "Complete: \"Venha o teu ___. Seja feita a tua vontade, como no céu, assim também na terra.\" (Mateus 6:10)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "templo",
+      "sábado",
+      "Reino",
+      "profeta"
+    ],
+    "correta": 2,
+    "explicacao": "Na oração-modelo, Jesus ensinou a pedir que o Reino de Deus venha e que a vontade de Deus seja feita na terra como no céu.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 6,
+      "versiculo": 10,
+      "texto": "Mateus 6:10"
+    },
+    "tema": "oração-modelo",
+    "tipo": "completar"
+  },
+  {
+    "id": "1406aec2b9ac",
+    "pergunta": "Complete: \"...para que todo aquele que exercer fé nele não seja destruído, mas tenha vida ___.\" (João 3:16)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "curta",
+      "passada",
+      "difícil",
+      "eterna"
+    ],
+    "correta": 3,
+    "explicacao": "João 3:16 mostra que Deus amou tanto o mundo que deu o seu Filho unigênito, para que quem exercer fé nele tenha vida eterna.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 3,
+      "versiculo": 16,
+      "texto": "João 3:16"
+    },
+    "tema": "vida eterna",
+    "tipo": "completar"
+  },
+  {
+    "id": "134bafdbe9dc",
+    "pergunta": "Complete: \"O fruto do espírito é amor, alegria, ___, paciência, bondade...\" (Gálatas 5:22)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "paz",
+      "riqueza",
+      "orgulho",
+      "fama"
+    ],
+    "correta": 0,
+    "explicacao": "Gálatas 5:22, 23 lista o fruto do espírito: amor, alegria, paz, paciência, bondade, benignidade, fé, brandura e autodomínio.",
+    "referencia": {
+      "livro": 48,
+      "capitulo": 5,
+      "versiculo": 22,
+      "texto": "Gálatas 5:22"
+    },
+    "tema": "fruto do espírito",
+    "tipo": "completar"
+  },
+  {
+    "id": "191145c33984",
+    "pergunta": "Complete: \"O amor é ___ e bondoso. O amor não é ciumento...\" (1 Coríntios 13:4)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "orgulhoso",
+      "paciente",
+      "egoísta",
+      "invejoso"
+    ],
+    "correta": 1,
+    "explicacao": "Em 1 Coríntios 13:4, Paulo começa a descrever o amor dizendo que ele é paciente e bondoso, e não ciumento.",
+    "referencia": {
+      "livro": 46,
+      "capitulo": 13,
+      "versiculo": 4,
+      "texto": "1 Coríntios 13:4"
+    },
+    "tema": "amor",
+    "tipo": "completar"
+  },
+  {
+    "id": "f34f51df2a20",
+    "pergunta": "Complete: \"Eu sou o caminho, a verdade e a ___. Ninguém vem ao Pai a não ser por meio de mim.\" (João 14:6)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "lei",
+      "morte",
+      "vida",
+      "sombra"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus disse que ele é o caminho, a verdade e a vida. Só por meio dele podemos nos aproximar do Pai, Jeová.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 14,
+      "versiculo": 6,
+      "texto": "João 14:6"
+    },
+    "tema": "Jesus o caminho",
+    "tipo": "completar"
+  },
+  {
+    "id": "8716091ec4a0",
+    "pergunta": "Complete: \"Por meio disto todos saberão que vocês são meus discípulos: se tiverem ___ entre si.\" (João 13:35)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "facil",
+    "opcoes": [
+      "dinheiro",
+      "divisões",
+      "segredos",
+      "amor"
+    ],
+    "correta": 3,
+    "explicacao": "Jesus disse que o amor entre os seus seguidores seria a marca que identificaria os seus verdadeiros discípulos.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 13,
+      "versiculo": 35,
+      "texto": "João 13:35"
+    },
+    "tema": "amor entre discípulos",
+    "tipo": "completar"
+  },
+  {
+    "id": "36a016033711",
+    "pergunta": "Complete: \"Ele enxugará dos seus olhos toda lágrima, e não haverá mais ___...\" (Apocalipse 21:4)",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "morte",
+      "alegria",
+      "vida",
+      "paz"
+    ],
+    "correta": 0,
+    "explicacao": "Apocalipse 21:4 promete que, sob o Reino de Deus, não haverá mais morte, nem pranto, nem clamor, nem dor.",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 21,
+      "versiculo": 4,
+      "texto": "Apocalipse 21:4"
+    },
+    "tema": "fim da morte",
+    "tipo": "completar"
+  },
+  {
+    "id": "4586c953615f",
+    "pergunta": "Complete: \"...e o seu nome será Conselheiro Maravilhoso, Deus Poderoso, Pai Eterno, Príncipe da ___.\" (Isaías 9:6)",
+    "categoria": "Profecias",
+    "dificuldade": "facil",
+    "opcoes": [
+      "Guerra",
+      "Paz",
+      "Babilônia",
+      "Escuridão"
+    ],
+    "correta": 1,
+    "explicacao": "Isaías 9:6 profetizou títulos do Messias. Jesus é o Príncipe da Paz, que trará paz verdadeira à terra.",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 9,
+      "versiculo": 6,
+      "texto": "Isaías 9:6"
+    },
+    "tema": "Príncipe da Paz",
+    "tipo": "completar"
+  },
+  {
+    "id": "003d3dbd269d",
+    "pergunta": "Complete: \"Jeová é o meu ___. Nada me faltará.\" (Salmo 23:1)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "inimigo",
+      "servo",
+      "Pastor",
+      "rival"
+    ],
+    "correta": 2,
+    "explicacao": "No Salmo 23, Davi compara Jeová a um pastor amoroso que cuida das suas ovelhas, de modo que nada lhes falta.",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 23,
+      "versiculo": 1,
+      "texto": "Salmo 23:1"
+    },
+    "tema": "Jeová Pastor",
+    "tipo": "completar"
+  },
+  {
+    "id": "bcf507030de2",
+    "pergunta": "Complete: \"Há mais felicidade em ___ do que em receber.\" (Atos 20:35)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "comprar",
+      "guardar",
+      "ganhar",
+      "dar"
+    ],
+    "correta": 3,
+    "explicacao": "Paulo citou estas palavras do Senhor Jesus aos anciãos de Éfeso: há mais felicidade em dar do que em receber.",
+    "referencia": {
+      "livro": 44,
+      "capitulo": 20,
+      "versiculo": 35,
+      "texto": "Atos 20:35"
+    },
+    "tema": "generosidade",
+    "tipo": "completar"
+  },
+  {
+    "id": "ee6b5627d22d",
+    "pergunta": "Complete: \"No ___ Deus criou os céus e a terra.\" (Gênesis 1:1)",
+    "categoria": "Ensinos",
+    "dificuldade": "facil",
+    "opcoes": [
+      "princípio",
+      "dilúvio",
+      "fim",
+      "exílio"
+    ],
+    "correta": 0,
+    "explicacao": "As primeiras palavras da Bíblia dizem que no princípio Deus criou os céus e a terra.",
+    "referencia": {
+      "livro": 1,
+      "capitulo": 1,
+      "versiculo": 1,
+      "texto": "Gênesis 1:1"
+    },
+    "tema": "criação",
+    "tipo": "completar"
+  },
+  {
+    "id": "1a35d0d691bf",
+    "pergunta": "Complete: \"...que eles conheçam a ti, o único Deus ___, e aquele que enviaste, Jesus Cristo.\" (João 17:3)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "falso",
+      "verdadeiro",
+      "desconhecido",
+      "esquecido"
+    ],
+    "correta": 1,
+    "explicacao": "Em oração, Jesus disse que a vida eterna depende de conhecer o único Deus verdadeiro, Jeová, e aquele que ele enviou, Jesus Cristo.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 17,
+      "versiculo": 3,
+      "texto": "João 17:3"
+    },
+    "tema": "conhecer a Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "5457c77d55a9",
+    "pergunta": "Complete: \"...e a ___ de Deus, que está acima de todo entendimento, guardará o seu coração e a sua mente por meio de Cristo Jesus.\" (Filipenses 4:7)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "ira",
+      "sentença",
+      "paz",
+      "sombra"
+    ],
+    "correta": 2,
+    "explicacao": "Quando oramos a Jeová sobre as nossas preocupações, a paz de Deus guarda o nosso coração e a nossa mente.",
+    "referencia": {
+      "livro": 50,
+      "capitulo": 4,
+      "versiculo": 7,
+      "texto": "Filipenses 4:7"
+    },
+    "tema": "paz de Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "683e140970e7",
+    "pergunta": "Complete: \"Confie em Jeová de todo o seu coração e não se apoie no seu próprio ___.\" (Provérbios 3:5)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "Criador",
+      "Salvador",
+      "Pastor",
+      "entendimento"
+    ],
+    "correta": 3,
+    "explicacao": "Provérbios 3:5 ensina a confiar em Jeová de todo o coração em vez de depender só do nosso próprio entendimento.",
+    "referencia": {
+      "livro": 20,
+      "capitulo": 3,
+      "versiculo": 5,
+      "texto": "Provérbios 3:5"
+    },
+    "tema": "confiar em Jeová",
+    "tipo": "completar"
+  },
+  {
+    "id": "94f616ffbe63",
+    "pergunta": "Complete: \"Os justos possuirão a ___ e viverão nela para sempre.\" (Salmo 37:29)",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "terra",
+      "sepultura",
+      "Babilônia",
+      "escuridão"
+    ],
+    "correta": 0,
+    "explicacao": "O Salmo 37:29 mostra o propósito de Deus de que pessoas justas vivam para sempre aqui na terra.",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 37,
+      "versiculo": 29,
+      "texto": "Salmo 37:29"
+    },
+    "tema": "vida na terra",
+    "tipo": "completar"
+  },
+  {
+    "id": "e5b7bb140eee",
+    "pergunta": "Complete: \"Vocês conhecerão a verdade, e a verdade os ___.\" (João 8:32)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "medio",
+    "opcoes": [
+      "condenará",
+      "libertará",
+      "prenderá",
+      "enganará"
+    ],
+    "correta": 1,
+    "explicacao": "Jesus disse que conhecer a verdade liberta as pessoas, por exemplo, de ensinos falsos e de práticas erradas.",
+    "referencia": {
+      "livro": 43,
+      "capitulo": 8,
+      "versiculo": 32,
+      "texto": "João 8:32"
+    },
+    "tema": "a verdade liberta",
+    "tipo": "completar"
+  },
+  {
+    "id": "426d176d53fc",
+    "pergunta": "Complete: \"Pois o salário pago pelo pecado é a ___...\" (Romanos 6:23)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "riqueza",
+      "alegria",
+      "morte",
+      "glória"
+    ],
+    "correta": 2,
+    "explicacao": "Romanos 6:23 diz que o salário do pecado é a morte, mas o dom de Deus é a vida eterna por meio de Cristo Jesus.",
+    "referencia": {
+      "livro": 45,
+      "capitulo": 6,
+      "versiculo": 23,
+      "texto": "Romanos 6:23"
+    },
+    "tema": "salário do pecado",
+    "tipo": "completar"
+  },
+  {
+    "id": "be5c4e564a57",
+    "pergunta": "Complete: \"Aproximem-se de Deus, e ele se ___ de vocês.\" (Tiago 4:8)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "afastará",
+      "esquecerá",
+      "esconderá",
+      "aproximará"
+    ],
+    "correta": 3,
+    "explicacao": "Tiago 4:8 garante que, quando nos aproximamos de Jeová, ele também se aproxima de nós.",
+    "referencia": {
+      "livro": 59,
+      "capitulo": 4,
+      "versiculo": 8,
+      "texto": "Tiago 4:8"
+    },
+    "tema": "aproximar-se de Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "ffc65c605f42",
+    "pergunta": "Complete: \"...assim também a fé sem ___ está morta.\" (Tiago 2:26)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "obras",
+      "medo",
+      "orgulho",
+      "hipocrisia"
+    ],
+    "correta": 0,
+    "explicacao": "Tiago compara a fé sem obras a um corpo sem espírito: as duas coisas estão mortas. A fé verdadeira se mostra por ações.",
+    "referencia": {
+      "livro": 59,
+      "capitulo": 2,
+      "versiculo": 26,
+      "texto": "Tiago 2:26"
+    },
+    "tema": "fé e obras",
+    "tipo": "completar"
+  },
+  {
+    "id": "dd12fa211fc4",
+    "pergunta": "Complete: \"...O seu adversário, o Diabo, anda ao redor como um ___ que ruge, procurando devorar alguém.\" (1 Pedro 5:8)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "cordeiro",
+      "leão",
+      "pombo",
+      "pastor"
+    ],
+    "correta": 1,
+    "explicacao": "Pedro alertou que o Diabo é como um leão que ruge, procurando devorar alguém. Por isso, precisamos ser vigilantes.",
+    "referencia": {
+      "livro": 60,
+      "capitulo": 5,
+      "versiculo": 8,
+      "texto": "1 Pedro 5:8"
+    },
+    "tema": "Diabo como leão",
+    "tipo": "completar"
+  },
+  {
+    "id": "7dd998d81208",
+    "pergunta": "Complete: \"E estas boas novas do Reino serão pregadas em toda a terra habitada, para testemunho a todas as nações, e então virá o ___.\" (Mateus 24:14)",
+    "categoria": "Profecias",
+    "dificuldade": "medio",
+    "opcoes": [
+      "inverno",
+      "dilúvio",
+      "fim",
+      "sábado"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus profetizou que as boas novas do Reino seriam pregadas em toda a terra antes de vir o fim.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 24,
+      "versiculo": 14,
+      "texto": "Mateus 24:14"
+    },
+    "tema": "pregação mundial",
+    "tipo": "completar"
+  },
+  {
+    "id": "a1bdcff32432",
+    "pergunta": "Complete: \"Portanto, vão e façam ___ de pessoas de todas as nações, batizando-as...\" (Mateus 28:19)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "medio",
+    "opcoes": [
+      "escravos",
+      "soldados",
+      "reis",
+      "discípulos"
+    ],
+    "correta": 3,
+    "explicacao": "Antes de subir ao céu, Jesus mandou os seus seguidores fazer discípulos de pessoas de todas as nações e batizá-los.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 28,
+      "versiculo": 19,
+      "texto": "Mateus 28:19"
+    },
+    "tema": "fazer discípulos",
+    "tipo": "completar"
+  },
+  {
+    "id": "4345106e88c2",
+    "pergunta": "Complete: \"Toda a Escritura é ___ por Deus e proveitosa para ensinar...\" (2 Timóteo 3:16)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "inspirada",
+      "esquecida",
+      "proibida",
+      "inventada"
+    ],
+    "correta": 0,
+    "explicacao": "Paulo escreveu que toda a Escritura é inspirada por Deus e proveitosa para ensinar, repreender, endireitar as coisas e disciplinar.",
+    "referencia": {
+      "livro": 55,
+      "capitulo": 3,
+      "versiculo": 16,
+      "texto": "2 Timóteo 3:16"
+    },
+    "tema": "Bíblia inspirada",
+    "tipo": "completar"
+  },
+  {
+    "id": "ef2926cff3e0",
+    "pergunta": "Complete: \"Além disso, sem ___ é impossível agradar a Deus...\" (Hebreus 11:6)",
+    "categoria": "Ensinos",
+    "dificuldade": "medio",
+    "opcoes": [
+      "riqueza",
+      "fé",
+      "força",
+      "fama"
+    ],
+    "correta": 1,
+    "explicacao": "Hebreus 11:6 ensina que sem fé é impossível agradar a Deus, pois quem se aproxima dele precisa crer que ele existe.",
+    "referencia": {
+      "livro": 58,
+      "capitulo": 11,
+      "versiculo": 6,
+      "texto": "Hebreus 11:6"
+    },
+    "tema": "fé",
+    "tipo": "completar"
+  },
+  {
+    "id": "800cb1a6594f",
+    "pergunta": "Complete: \"...continuem a buscar ___ o Reino e a justiça de Deus, e todas essas outras coisas lhes serão acrescentadas.\" (Mateus 6:33)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "depois",
+      "raramente",
+      "primeiro",
+      "nunca"
+    ],
+    "correta": 2,
+    "explicacao": "No Sermão do Monte, Jesus ensinou a colocar o Reino em primeiro lugar, confiando que Jeová cuidará das nossas necessidades.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 6,
+      "versiculo": 33,
+      "texto": "Mateus 6:33"
+    },
+    "tema": "Reino em primeiro",
+    "tipo": "completar"
+  },
+  {
+    "id": "909151953cdc",
+    "pergunta": "Complete: \"Pois amar a Deus significa obedecer aos seus ___; e os seus mandamentos não são pesados.\" (1 João 5:3)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "inimigos",
+      "ídolos",
+      "desejos",
+      "mandamentos"
+    ],
+    "correta": 3,
+    "explicacao": "João explicou que amar a Deus significa obedecer aos seus mandamentos, e que esses mandamentos não são pesados.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 5,
+      "versiculo": 3,
+      "texto": "1 João 5:3"
+    },
+    "tema": "obediência",
+    "tipo": "completar"
+  },
+  {
+    "id": "c92e3e3e6450",
+    "pergunta": "Complete: \"Sabemos que nós somos de Deus, mas o mundo inteiro está no poder do ___.\" (1 João 5:19)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "Maligno",
+      "Messias",
+      "Criador",
+      "Cordeiro"
+    ],
+    "correta": 0,
+    "explicacao": "Segundo 1 João 5:19, o mundo inteiro está no poder do Maligno, Satanás, o Diabo.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 5,
+      "versiculo": 19,
+      "texto": "1 João 5:19"
+    },
+    "tema": "mundo de Satanás",
+    "tipo": "completar"
+  },
+  {
+    "id": "e64245dee6dd",
+    "pergunta": "Complete: \"O mundo está passando, e assim também o seu desejo, mas quem faz a vontade de Deus permanece ___.\" (1 João 2:17)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "por um dia",
+      "para sempre",
+      "por pouco tempo",
+      "até a velhice"
+    ],
+    "correta": 1,
+    "explicacao": "O mundo e os seus desejos vão passar, mas quem faz a vontade de Deus permanece para sempre.",
+    "referencia": {
+      "livro": 62,
+      "capitulo": 2,
+      "versiculo": 17,
+      "texto": "1 João 2:17"
+    },
+    "tema": "vontade de Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "2af71d919769",
+    "pergunta": "Complete: \"E Aquele que estava sentado no trono disse: \"Eis que faço ___ todas as coisas.\"\" (Apocalipse 21:5)",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "velhas",
+      "tristes",
+      "novas",
+      "piores"
+    ],
+    "correta": 2,
+    "explicacao": "Em Apocalipse 21:5, Deus garante que fará novas todas as coisas, e manda escrever porque essas palavras são fiéis e verdadeiras.",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 21,
+      "versiculo": 5,
+      "texto": "Apocalipse 21:5"
+    },
+    "tema": "novas todas as coisas",
+    "tipo": "completar"
+  },
+  {
+    "id": "a8688c362c73",
+    "pergunta": "Complete: \"...de receber a glória, a honra e o poder, porque ___ todas as coisas...\" (Apocalipse 4:11)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "destruíste",
+      "esqueceste",
+      "ignoraste",
+      "criaste"
+    ],
+    "correta": 3,
+    "explicacao": "Apocalipse 4:11 diz que Jeová é digno de receber glória, honra e poder porque criou todas as coisas.",
+    "referencia": {
+      "livro": 66,
+      "capitulo": 4,
+      "versiculo": 11,
+      "texto": "Apocalipse 4:11"
+    },
+    "tema": "Criador digno",
+    "tipo": "completar"
+  },
+  {
+    "id": "3f72db26ff4f",
+    "pergunta": "Complete: \"...Nação não levantará espada contra nação, nem aprenderão mais a ___.\" (Isaías 2:4)",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "guerra",
+      "ler",
+      "cantar",
+      "plantar"
+    ],
+    "correta": 0,
+    "explicacao": "Isaías 2:4 profetiza que o povo de Jeová forjaria das suas espadas relhas de arado e não aprenderia mais a guerra.",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 2,
+      "versiculo": 4,
+      "texto": "Isaías 2:4"
+    },
+    "tema": "fim da guerra",
+    "tipo": "completar"
+  },
+  {
+    "id": "fd815539df45",
+    "pergunta": "Complete: \"E nenhum morador dirá: \"Estou ___.\"\" (Isaías 33:24)",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "feliz",
+      "doente",
+      "em paz",
+      "satisfeito"
+    ],
+    "correta": 1,
+    "explicacao": "Isaías 33:24 promete um tempo em que ninguém dirá \"Estou doente\", porque Jeová acabará com as doenças.",
+    "referencia": {
+      "livro": 23,
+      "capitulo": 33,
+      "versiculo": 24,
+      "texto": "Isaías 33:24"
+    },
+    "tema": "fim das doenças",
+    "tipo": "completar"
+  },
+  {
+    "id": "a9ac48ed882b",
+    "pergunta": "Complete: \"A tua palavra é ___ para o meu pé e luz para o meu caminho.\" (Salmo 119:105)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "laço",
+      "pedra de tropeço",
+      "lâmpada",
+      "fardo"
+    ],
+    "correta": 2,
+    "explicacao": "O salmista compara a Palavra de Deus a uma lâmpada que ilumina os passos e o caminho de quem a segue.",
+    "referencia": {
+      "livro": 19,
+      "capitulo": 119,
+      "versiculo": 105,
+      "texto": "Salmo 119:105"
+    },
+    "tema": "Palavra de Deus",
+    "tipo": "completar"
+  },
+  {
+    "id": "776cc4f443fd",
+    "pergunta": "Complete: \"O verdadeiro ___ ama em todo tempo e é um irmão nascido para os tempos de aflição.\" (Provérbios 17:17)",
+    "categoria": "Ensinos",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "inimigo",
+      "rival",
+      "estranho",
+      "amigo"
+    ],
+    "correta": 3,
+    "explicacao": "Provérbios 17:17 mostra que o verdadeiro amigo é leal e ama em todo tempo, principalmente nas dificuldades.",
+    "referencia": {
+      "livro": 20,
+      "capitulo": 17,
+      "versiculo": 17,
+      "texto": "Provérbios 17:17"
+    },
+    "tema": "amizade",
+    "tipo": "completar"
+  },
+  {
+    "id": "f5d80c46d49b",
+    "pergunta": "Complete: \"Mas saiba isto: nos ___ dias haverá tempos críticos, difíceis de suportar.\" (2 Timóteo 3:1)",
+    "categoria": "Profecias",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "últimos",
+      "primeiros",
+      "antigos",
+      "tranquilos"
+    ],
+    "correta": 0,
+    "explicacao": "Paulo profetizou que nos últimos dias haveria tempos críticos, difíceis de suportar, e descreveu como as pessoas seriam.",
+    "referencia": {
+      "livro": 55,
+      "capitulo": 3,
+      "versiculo": 1,
+      "texto": "2 Timóteo 3:1"
+    },
+    "tema": "últimos dias",
+    "tipo": "completar"
+  },
+  {
+    "id": "a4a407a4f44a",
+    "pergunta": "Complete: \"Está escrito: \"O homem não deve viver somente de ___, mas de toda palavra que sai da boca de Jeová.\"\" (Mateus 4:4)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "ouro",
+      "pão",
+      "sonhos",
+      "aplausos"
+    ],
+    "correta": 1,
+    "explicacao": "Ao ser tentado pelo Diabo no deserto, Jesus citou Deuteronômio 8:3: o homem não deve viver somente de pão.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 4,
+      "versiculo": 4,
+      "texto": "Mateus 4:4"
+    },
+    "tema": "tentação de Jesus",
+    "tipo": "completar"
+  },
+  {
+    "id": "2fd30d72217f",
+    "pergunta": "Complete: \"...o Filho do Homem veio, não para ser servido, mas para servir e dar a sua vida como ___ em troca de muitos.\" (Mateus 20:28)",
+    "categoria": "Vida de Jesus",
+    "dificuldade": "dificil",
+    "opcoes": [
+      "troféu",
+      "imposto",
+      "resgate",
+      "castigo"
+    ],
+    "correta": 2,
+    "explicacao": "Jesus veio para servir e dar a sua vida como resgate, para que pessoas fiéis possam ser libertadas do pecado e da morte.",
+    "referencia": {
+      "livro": 40,
+      "capitulo": 20,
+      "versiculo": 28,
+      "texto": "Mateus 20:28"
+    },
+    "tema": "resgate",
+    "tipo": "completar"
   }
 ]

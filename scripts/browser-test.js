@@ -34,6 +34,8 @@ async function newHost(browser, ctx) {
   await host.goto(URL);
   await host.click('#role-host');
   await host.waitForSelector('#cats .toggle');
+  // Estes cenários tocam numa alternativa por jogador: só perguntas de múltipla escolha.
+  await host.$$eval('#types input', (els) => els.forEach((i) => { if (i.value !== 'multipla' && i.checked) i.click(); }));
   await host.selectOption('#count', '5');
   await host.selectOption('#time', '30');
   await host.click('#create');

@@ -62,6 +62,12 @@ function refreshCategoryControls() {
   fp.innerHTML = `<option value="">Todos os personagens</option>` +
     names.map((p) => `<option value="${esc(p)}">${esc(p)} (${pers.get(p)})</option>`).join('');
   fp.value = pers.has(curP) ? curP : '';
+
+  const ft = $('f-tipo');
+  const curT = ft.value;
+  ft.innerHTML = `<option value="">Todos os tipos</option>` + Bible.TYPES
+    .map((t) => `<option value="${t.id}">${t.label} (${questions.filter((q) => Bible.typeOf(q) === t.id).length})</option>`).join('');
+  ft.value = curT;
 }
 
 function renderList() {
@@ -69,20 +75,22 @@ function renderList() {
   const cat = $('f-cat').value;
   const dif = $('f-dif').value;
   const pers = $('f-pers').value;
+  const tipo = $('f-tipo').value;
   $('count').textContent = questions.length;
   const items = questions
     .map((q, i) => ({ q, n: i + 1 }))
-    .filter(({ q }) => (!cat || q.categoria === cat) && (!dif || q.dificuldade === dif) && (!pers || q.personagem === pers))
-    .filter(({ q }) => !term || normalize([q.pergunta, q.referencia.texto, q.categoria, q.personagem || '', ...q.opcoes].join(' ')).includes(term));
+    .filter(({ q }) => (!cat || q.categoria === cat) && (!dif || q.dificuldade === dif) && (!pers || q.personagem === pers)
+      && (!tipo || Bible.typeOf(q) === tipo))
+    .filter(({ q }) => !term || normalize([q.pergunta, q.referencia.texto, q.categoria, q.personagem || '', ...q.opcoes, ...(q.pistas || [])].join(' ')).includes(term));
 
   $('list').innerHTML = items.length
     ? items.map(({ q, n }) => `
       <li class="${q.id === editingId ? 'active' : ''}" data-id="${esc(q.id)}" tabindex="0">
         <span class="qn">${n}</span>
         <div class="qbody">
-          <div class="qtags">${questionTags({ category: q.categoria, difficulty: q.dificuldade })}${q.personagem ? ` <span class="pill">👤 ${esc(q.personagem)}</span>` : ''}</div>
-          <div class="qtext">${esc(q.pergunta)}</div>
-          <div class="qmeta">✓ ${esc(q.opcoes[q.correta])} · <span class="qref">📖 ${esc(q.referencia.texto)}</span></div>
+          <div class="qtags">${questionTags({ type: Bible.typeOf(q), category: q.categoria, difficulty: q.dificuldade })}${q.personagem ? ` <span class="pill">👤 ${esc(q.personagem)}</span>` : ''}</div>
+          <div class="qtext">${esc(q.pergunta)}${q.pistas ? ` <span class="hint">· ${q.pistas.length} pistas</span>` : ''}</div>
+          <div class="qmeta">✓ ${esc(Bible.typeOf(q) === 'ordem' ? q.opcoes.join(' → ') : q.opcoes[q.correta])} · <span class="qref">📖 ${esc(q.referencia.texto)}</span></div>
         </div>
       </li>`).join('')
     : `<li class="empty">${questions.length ? 'Nenhuma pergunta encontrada.' : 'Nenhuma pergunta ainda. Clique em "+ Nova pergunta".'}</li>`;
@@ -105,6 +113,9 @@ function buildForm() {
       <input type="text" class="opt-input" data-i="${i}" maxlength="120" placeholder="Opção ${LETTERS[i]}${i >= 2 ? ' (opcional)' : ''}">
     </div>`).join('');
 
+  $('tipo').innerHTML = Bible.TYPES.map((t) => `<option value="${t.id}">${t.label}</option>`).join('');
+  $('tipo').onchange = updateTipo;
+
   $('dif-seg').innerHTML = Bible.DIFFICULTIES.map((d) => `
     <label class="seg diff-${d.id}"><input type="radio" name="dificuldade" value="${d.id}"><span>${d.label} <small>${d.points} pts</small></span></label>`).join('');
 
@@ -119,6 +130,36 @@ function buildForm() {
   ['capitulo', 'versiculo', 'versiculoFim', 'tema'].forEach((id) => ($(id).oninput = updatePreview));
   $('capitulo').onchange = updatePreview;
   $('explicacao').oninput = () => ($('exp-count').textContent = `· ${$('explicacao').value.length}/600`);
+}
+
+// Cada tipo de pergunta muda um pouco o formulário.
+const TIPO_HINTS = {
+  multipla: 'Uma pergunta com 2 a 4 opções, uma delas correta.',
+  quem: 'Escreva as pistas abaixo. Elas aparecem uma a uma, e quem acerta com menos pistas ganha mais pontos. Nas opções, os nomes; marque o certo.',
+  ordem: 'Escreva 3 ou 4 acontecimentos já na ordem certa, do primeiro ao último. O jogo embaralha, e os participantes tocam na ordem.',
+  completar: 'Escreva o texto com ___ (três sublinhados) no lugar da parte que falta. Nas opções, as possíveis partes; marque a certa.',
+};
+const PERGUNTA_PLACEHOLDERS = {
+  multipla: 'Ex.: Quem construiu a arca?',
+  quem: 'Ex.: Quem sou eu?',
+  ordem: 'Ex.: Coloque na ordem os acontecimentos da vida de Moisés.',
+  completar: 'Ex.: Complete: "Feliz o povo cujo Deus é ___!" (Salmo 144:15)',
+};
+
+function updateTipo() {
+  const tipo = $('tipo').value;
+  $('tipo-hint').textContent = TIPO_HINTS[tipo];
+  $('pergunta').placeholder = PERGUNTA_PLACEHOLDERS[tipo];
+  $('pistas-box').classList.toggle('hidden', tipo !== 'quem');
+  const ordem = tipo === 'ordem';
+  form.classList.toggle('tipo-ordem', ordem);
+  $('opt-label').innerHTML = ordem
+    ? 'Acontecimentos <span class="hint">· na ordem certa, do primeiro ao último (mínimo 3)</span>'
+    : 'Opções <span class="hint">· marque a correta · deixe em branco as que não usar (mínimo 2)</span>';
+  document.querySelectorAll('.opt-correct .letter').forEach((el, i) => (el.textContent = ordem ? i + 1 : LETTERS[i]));
+  document.querySelectorAll('.opt-input').forEach((el, i) => {
+    el.placeholder = ordem ? `${i + 1}º acontecimento${i >= 3 ? ' (opcional)' : ''}` : `Opção ${LETTERS[i]}${i >= 2 ? ' (opcional)' : ''}`;
+  });
 }
 
 function fillChapters(selected = 1) {
@@ -161,6 +202,8 @@ function updatePreview() {
 function fillForm(q) {
   form.reset();
   $('err').textContent = '';
+  $('tipo').value = q ? Bible.typeOf(q) : lastClass.tipo || 'multipla';
+  $('pistas').value = q?.pistas ? q.pistas.join('\n') : '';
   $('pergunta').value = q?.pergunta || '';
   // Nova pergunta herda a categoria/dificuldade da última salva, agilizando cadastros em sequência.
   $('categoria').value = q ? q.categoria : lastClass.categoria;
@@ -176,6 +219,7 @@ function fillForm(q) {
   $('tema').value = q?.tema || '';
   $('explicacao').oninput();
   updatePreview();
+  updateTipo();
 }
 
 function edit(id) {
@@ -205,16 +249,19 @@ function focusForm() {
 
 function collect() {
   const inputs = [...document.querySelectorAll('.opt-input')];
-  const chosen = form.correta.value === '' ? -1 : Number(form.correta.value);
+  const tipo = $('tipo').value;
+  const chosen = tipo === 'ordem' ? 0 : form.correta.value === '' ? -1 : Number(form.correta.value);
   if (chosen >= 0 && !inputs[chosen].value.trim()) throw new Error('A opção marcada como correta está vazia.');
   const filled = inputs.map((el, i) => ({ i, v: el.value.trim() })).filter((o) => o.v);
   return {
+    tipo,
+    pistas: tipo === 'quem' ? $('pistas').value.split('\n') : undefined,
     pergunta: $('pergunta').value,
     categoria: $('categoria').value,
     dificuldade: form.dificuldade.value,
     personagem: $('personagem').value,
     opcoes: filled.map((o) => o.v),
-    correta: filled.findIndex((o) => o.i === chosen),
+    correta: tipo === 'ordem' ? 0 : filled.findIndex((o) => o.i === chosen),
     explicacao: $('explicacao').value,
     tema: $('tema').value,
     referencia: readRef(),
@@ -231,7 +278,7 @@ form.addEventListener('submit', async (e) => {
       ? await api('PUT', `/api/questions/${editingId}`, body)
       : await api('POST', '/api/questions', body);
     const wasNew = !editingId;
-    lastClass = { categoria: question.categoria, dificuldade: question.dificuldade, personagem: question.personagem || '' };
+    lastClass = { categoria: question.categoria, dificuldade: question.dificuldade, personagem: question.personagem || '', tipo: Bible.typeOf(question) };
     await loadQuestions();
     if (wasNew) {
       toast('Pergunta adicionada ✓');
@@ -266,6 +313,7 @@ $('search').oninput = renderList;
 $('f-cat').onchange = renderList;
 $('f-dif').onchange = renderList;
 $('f-pers').onchange = renderList;
+$('f-tipo').onchange = renderList;
 
 let toastTimer;
 function toast(msg) {

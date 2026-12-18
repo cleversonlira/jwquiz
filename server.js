@@ -48,6 +48,7 @@ app.get('/sw.js', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'sw.js'));
 });
 app.get('/privacidade', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'privacidade.html')));
+app.get('/estudar', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'estudar.html')));
 app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html' }));
 
 // ---------- login do cadastro de perguntas (ver lib/auth.js) ----------
@@ -151,21 +152,116 @@ function shuffle(arr) {
 }
 
 
-function leaderboard(room) {
-  const list = [...room.players.values()]
-    .map((p) => ({ id: p.id, name: p.name, score: p.score, hits: p.hits, online: p.online }))
-    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'pt'));
-  // Same score => same position
-  let lastScore = null;
-  let lastRank = 0;
-  list.forEach((p, i) => {
-    if (p.score !== lastScore) {
-      lastRank = i + 1;
-      lastScore = p.score;
+// Mesma pontuação => mesma posição.
+function rankBy(list, key) {
+  let last = null;
+  let rank = 0;
+  list.forEach((x, i) => {
+    if (x[key] !== last) {
+      rank = i + 1;
+      last = x[key];
     }
-    p.rank = lastRank;
+    x.rank = rank;
   });
   return list;
+}
+
+function leaderboard(room) {
+  const list = [...room.players.values()]
+    .map((p) => ({ id: p.id, name: p.name, score: p.score, hits: p.hits, online: p.online, team: p.team }))
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'pt'));
+  return rankBy(list, 'score');
+}
+
+// ---------- equipes ----------
+const TEAM_NAMES = ['Equipe Turquesa', 'Equipe Laranja', 'Equipe Rosa', 'Equipe Roxa'];
+
+function teamsFrom(opts) {
+  const n = Number(opts.teams);
+  if (!Number.isInteger(n) || n < 2 || n > TEAM_NAMES.length) return null;
+  const names = Array.isArray(opts.teamNames) ? opts.teamNames : [];
+  return TEAM_NAMES.slice(0, n).map((def, i) => {
+    const name = String(names[i] || '').trim().replace(/\s+/g, ' ').slice(0, 20);
+    return { name: name && !badName(name) ? name : def };
+  });
+}
+
+// Equipe com menos gente (em caso de empate, a primeira): para quem não escolheu ou chegou depois.
+function smallestTeam(room) {
+  const sizes = room.teams.map(() => 0);
+  for (const p of room.players.values()) if (p.team !== null) sizes[p.team]++;
+  return sizes.indexOf(Math.min(...sizes));
+}
+
+// A pontuação da equipe é a média dos seus participantes, para equipes de tamanhos diferentes
+// disputarem de igual para igual.
+function teamBoard(room) {
+  if (!room.teams) return null;
+  const list = room.teams.map((t, i) => {
+    const members = [...room.players.values()].filter((p) => p.team === i);
+    const total = members.reduce((sum, p) => sum + p.score, 0);
+    return { index: i, name: t.name, members: members.length, score: members.length ? Math.round(total / members.length) : 0 };
+  }).sort((a, b) => b.score - a.score || a.index - b.index);
+  return rankBy(list, 'score');
+}
+
+// ---------- tipos de pergunta ----------
+// Resposta certa? Na ordem, "choice" é a sequência de posições tocadas na lista embaralhada.
+function isHit(room, q, choice) {
+  if (Bible.typeOf(q) !== 'ordem') return choice === q.correta;
+  return Array.isArray(choice) && choice.length === q.opcoes.length && choice.every((pos, k) => room.order[pos] === k);
+}
+
+// Bônus da pergunta: "Quem sou eu?" premia quem acerta com menos pistas (com a 1ª pista, o dobro;
+// com a última, só o acerto). Nos outros tipos, o bônus é por rapidez, quando há cronômetro.
+function bonusFor(room, q, answer, base) {
+  if (Bible.typeOf(q) === 'quem') {
+    const n = q.pistas.length;
+    return n > 1 ? Math.round((base * (n - answer.clues)) / (n - 1)) : 0;
+  }
+  return speedBonus(room, answer.ms, base);
+}
+
+// Ordem em que os itens de uma pergunta de ordem aparecem: embaralhada, nunca já na ordem certa.
+function shuffledOrder(n) {
+  const ids = [...Array(n).keys()];
+  let order;
+  do order = shuffle(ids);
+  while (order.every((v, i) => v === i));
+  return order;
+}
+
+function answerText(q) {
+  return Bible.typeOf(q) === 'ordem' ? q.opcoes.join(' → ') : q.opcoes[q.correta];
+}
+
+// Fim de jogo: as perguntas que o grupo mais errou (para conversar juntos) e, para cada
+// participante, as que ele errou (para revisar depois no modo estudo).
+function summaryItem(room, s) {
+  const q = room.questions[s.index];
+  return {
+    id: q.id,
+    number: s.index + 1,
+    text: q.pergunta,
+    type: Bible.typeOf(q),
+    answer: answerText(q),
+    explanation: q.explicacao,
+    reference: q.referencia.texto,
+    bibleUrl: Bible.bibleUrl(q.referencia),
+    pct: s.players ? Math.round((s.hits.size / s.players) * 100) : 0,
+  };
+}
+
+function groupSummary(room) {
+  return room.stats
+    .filter((s) => s.hits.size < s.players)
+    .sort((a, b) => a.hits.size / a.players - b.hits.size / b.players || a.index - b.index)
+    .slice(0, 5)
+    .map((s) => summaryItem(room, s));
+}
+
+function playerMisses(room, playerId) {
+  return room.stats.filter((s) => s.present.has(playerId) && !s.hits.has(playerId)).map((s) => summaryItem(room, s));
 }
 
 function currentQuestion(room) {
@@ -177,6 +273,17 @@ function openAnswers(room) {
   room.opened = true;
   room.startedAt = Date.now();
   room.deadline = room.timeLimitMs ? room.startedAt + room.timeLimitMs : null;
+  const q = currentQuestion(room);
+  // "Quem sou eu?" com cronômetro: as pistas aparecem sozinhas, divididas ao longo do tempo.
+  // Sem cronômetro, o apresentador mostra cada pista.
+  if (room.deadline && Bible.typeOf(q) === 'quem') {
+    const step = room.timeLimitMs / q.pistas.length;
+    room.clueTimer = setInterval(() => {
+      if (room.phase !== 'question' || room.locked || room.clues >= q.pistas.length) return clearInterval(room.clueTimer);
+      room.clues++;
+      broadcast(room);
+    }, step);
+  }
   if (room.deadline) {
     room.timer = setTimeout(() => {
       if (room.phase !== 'question') return;
@@ -187,18 +294,66 @@ function openAnswers(room) {
   broadcast(room);
 }
 
+// Filtros da partida (e do modo estudo): categorias, dificuldades, tipos, personagem, livro e capítulos.
+function filterFrom(opts = {}) {
+  const set = (v) => (Array.isArray(v) ? new Set(v) : null); // null = todos
+  const cats = set(opts.categorias);
+  const difs = set(opts.dificuldades);
+  const tipos = set(opts.tipos);
+  const personagem = typeof opts.personagem === 'string' && opts.personagem ? opts.personagem : null;
+  const livro = Number.isInteger(opts.livro) && opts.livro > 0 ? opts.livro : null;
+  // Trecho de capítulos (ex.: a leitura da semana), só junto com um livro.
+  const capDe = livro && Number.isInteger(opts.capDe) ? opts.capDe : null;
+  const capAte = livro && Number.isInteger(opts.capAte) ? opts.capAte : null;
+  return (q) => (!cats || cats.has(q.categoria)) && (!difs || difs.has(q.dificuldade))
+    && (!tipos || tipos.has(Bible.typeOf(q))) && (!personagem || q.personagem === personagem)
+    && (!livro || q.referencia?.livro === livro)
+    && (!capDe || q.referencia.capitulo >= capDe) && (!capAte || q.referencia.capitulo <= capAte);
+}
+
+// "Complete o versículo" costuma usar textos que também têm uma pergunta de múltipla escolha.
+// Na mesma partida, uma entregaria a resposta da outra: fica só a que aparecer primeiro.
+function withoutRepeatedVerse(list) {
+  const verse = (q) => `${q.referencia.livro}:${q.referencia.capitulo}:${q.referencia.versiculo}`;
+  const fill = new Set();
+  const other = new Set();
+  return list.filter((q) => {
+    const k = verse(q);
+    const completar = Bible.typeOf(q) === 'completar';
+    if (completar ? other.has(k) || fill.has(k) : fill.has(k)) return false;
+    (completar ? fill : other).add(k);
+    return true;
+  });
+}
+
+// Resposta recebida, conferida: um índice de opção, ou, na ordem, uma sequência com cada posição uma vez.
+function validChoice(q, choice) {
+  const n = q.opcoes.length;
+  if (Bible.typeOf(q) === 'ordem') {
+    if (!Array.isArray(choice) || choice.length !== n) return null;
+    const c = choice.map(Number);
+    if (new Set(c).size !== n || c.some((x) => !Number.isInteger(x) || x < 0 || x >= n)) return null;
+    return c;
+  }
+  const c = Number(choice);
+  return Number.isInteger(c) && c >= 0 && c < n ? c : null;
+}
+
 // ---------- views ----------
 
 function publicQuestion(room) {
   const q = currentQuestion(room);
   if (!q) return null;
-  return {
+  const type = Bible.typeOf(q);
+  const view = {
     number: room.index + 1,
     total: room.questions.length,
     text: q.pergunta,
+    type,
     category: q.categoria,
     difficulty: q.dificuldade,
-    options: q.opcoes,
+    // Na ordem, os itens vão embaralhados (a ordem gravada é a resposta).
+    options: type === 'ordem' ? room.order.map((i) => q.opcoes[i]) : q.opcoes,
     timeLimitMs: room.timeLimitMs,
     // Apresentador ainda não liberou as alternativas: aparecem, mas não podem ser escolhidas.
     waitingOpen: room.phase === 'question' && !room.opened,
@@ -207,6 +362,12 @@ function publicQuestion(room) {
     remainingMs: room.deadline && room.phase === 'question' ? Math.max(0, room.deadline - Date.now()) : null,
     locked: room.locked,
   };
+  if (type === 'quem') {
+    const shown = room.phase === 'question' ? room.clues : q.pistas.length;
+    view.clues = q.pistas.slice(0, shown);
+    view.clueTotal = q.pistas.length;
+  }
+  return view;
 }
 
 function speedBonus(room, ms, maxBonus) {
@@ -217,18 +378,27 @@ function speedBonus(room, ms, maxBonus) {
 
 function revealInfo(room) {
   const q = currentQuestion(room);
-  const counts = q.opcoes.map(() => 0);
-  for (const a of room.answers.values()) counts[a.choice]++;
+  const type = Bible.typeOf(q);
+  // Na ordem, "counts" é [acertaram, erraram]; nos outros tipos, quantos escolheram cada opção.
+  const counts = type === 'ordem' ? [0, 0] : q.opcoes.map(() => 0);
   let fastest = null;
   for (const [pid, a] of room.answers) {
-    if (a.choice === q.correta && (!fastest || a.ms < fastest.ms)) {
+    const hit = isHit(room, q, a.choice);
+    if (type === 'ordem') counts[hit ? 0 : 1]++;
+    else counts[a.choice]++;
+    // Em "Quem sou eu?" o destaque é para quem acertou com menos pistas.
+    const better = (x) => (type === 'quem' ? x.clues < fastest.clues || (x.clues === fastest.clues && x.ms < fastest.ms) : x.ms < fastest.ms);
+    if (hit && (!fastest || better(a))) {
       const p = room.players.get(pid);
-      if (p) fastest = { name: p.name, ms: a.ms };
+      if (p) fastest = { name: p.name, ms: a.ms, clues: a.clues };
     }
   }
   return {
     fastest,
-    correct: q.correta,
+    type,
+    correct: type === 'ordem' ? null : q.correta,
+    order: type === 'ordem' ? q.opcoes : null, // a sequência certa
+    reading: room.reading,
     explanation: q.explicacao,
     reference: q.referencia.texto,
     bibleUrl: Bible.bibleUrl(q.referencia),
@@ -249,8 +419,13 @@ function hostView(room) {
     isLast: room.index === room.questions.length - 1,
     closed: room.closed,
     maxPlayers: LIMITS.maxPlayers,
+    teams: teamBoard(room),
   };
   if (room.phase === 'reveal' || room.phase === 'scoreboard') view.reveal = revealInfo(room);
+  if (room.phase === 'end') {
+    view.summary = groupSummary(room);
+    view.played = room.stats.length;
+  }
   return view;
 }
 
@@ -266,6 +441,8 @@ function playerView(room, player) {
     playerCount: board.length,
     question: publicQuestion(room),
     myAnswer: room.answers.has(player.id) ? room.answers.get(player.id).choice : null,
+    team: player.team,
+    teams: room.teams ? teamBoard(room) : null,
   };
   if (room.phase === 'reveal') {
     const r = revealInfo(room);
@@ -273,7 +450,7 @@ function playerView(room, player) {
     const mine = room.answers.get(player.id);
     view.reveal = {
       ...r,
-      hit: view.myAnswer === r.correct,
+      hit: !!mine && isHit(room, currentQuestion(room), mine.choice),
       gained: g.base + g.bonus,
       base: g.base,
       bonus: g.bonus,
@@ -281,6 +458,11 @@ function playerView(room, player) {
     };
   }
   if (room.phase === 'scoreboard' || room.phase === 'end') view.leaderboard = board;
+  if (room.phase === 'end') {
+    view.summary = groupSummary(room);
+    view.misses = playerMisses(room, player.id);
+    view.played = room.stats.filter((st) => st.present.has(player.id)).length;
+  }
   return view;
 }
 
@@ -320,11 +502,9 @@ io.on('connection', (socket) => {
     const cats = Array.isArray(opts.categorias) ? new Set(opts.categorias) : null; // null = todas
     const difs = Array.isArray(opts.dificuldades) ? new Set(opts.dificuldades) : null;
     const personagem = typeof opts.personagem === 'string' && opts.personagem ? opts.personagem : null; // null = todos
-    const livro = Number.isInteger(opts.livro) && opts.livro > 0 ? opts.livro : null; // null = todos os livros
-    const pool = all.filter((q) => (!cats || cats.has(q.categoria)) && (!difs || difs.has(q.dificuldade))
-      && (!personagem || q.personagem === personagem) && (!livro || q.referencia?.livro === livro));
+    const pool = all.filter(filterFrom(opts));
     if (!pool.length) return ack?.({ ok: false, error: 'Nenhuma pergunta com esses filtros.' });
-    let qs = opts.shuffle === false ? pool.slice() : shuffle(pool);
+    let qs = withoutRepeatedVerse(opts.shuffle === false ? pool.slice() : shuffle(pool));
     const limit = Number(opts.count);
     if (limit > 0) qs = qs.slice(0, limit);
     if (opts.progressive) {
@@ -353,6 +533,12 @@ io.on('connection', (socket) => {
       deadline: null,
       locked: false,
       timer: null,
+      order: null, // pergunta de ordem: posição de cada item na lista embaralhada
+      clues: 0, // "Quem sou eu?": pistas visíveis
+      clueTimer: null,
+      reading: false, // "Vamos ler": a referência em destaque para todos lerem juntos
+      stats: [], // por pergunta revelada: quem estava, quem acertou (para o resumo do fim)
+      teams: teamsFrom(opts), // null = cada um por si
       players: new Map(),
       closed: false, // entrada fechada pelo anfitrião: só quem já estava na sala volta
       touched: Date.now(),
@@ -360,16 +546,22 @@ io.on('connection', (socket) => {
     rooms.set(code, room); // reserva o código antes do await, para duas criações simultâneas não pegarem o mesmo
     countRoomCreated(ip);
     room.qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360 });
-    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s${room.manualOpen ? ', alternativas liberadas pelo apresentador' : ''}${room.allowChange ? ', troca de resposta permitida' : ''})`);
+    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s${room.manualOpen ? ', alternativas liberadas pelo apresentador' : ''}${room.allowChange ? ', troca de resposta permitida' : ''}${room.teams ? `, ${room.teams.length} equipes` : ''})`);
     socket.data = { role: 'host', code };
     ack?.({ ok: true, code, hostToken: room.hostToken });
     broadcast(room);
   });
 
   // Categoria/dificuldade/personagem/livro de cada pergunta, para a tela de criar sala montar os filtros e contar.
+  // Também usado pelo modo estudo.
   socket.on('host:catalog', (_data, ack) => {
     ack?.(store.all().map((q) => ({
-      categoria: q.categoria, dificuldade: q.dificuldade, personagem: q.personagem || '', livro: q.referencia?.livro || 0,
+      categoria: q.categoria,
+      dificuldade: q.dificuldade,
+      personagem: q.personagem || '',
+      livro: q.referencia?.livro || 0,
+      capitulo: q.referencia?.capitulo || 0,
+      tipo: Bible.typeOf(q),
     })));
   });
 
@@ -419,8 +611,15 @@ io.on('connection', (socket) => {
     room.gains = new Map();
     room.phase = 'question';
     room.locked = false;
+    room.reading = false;
+    const q = currentQuestion(room);
+    room.order = Bible.typeOf(q) === 'ordem' ? shuffledOrder(q.opcoes.length) : null;
+    room.clues = Bible.typeOf(q) === 'quem' ? 1 : 0;
+    // Quem não escolheu equipe na sala de espera entra na que tiver menos gente.
+    if (room.teams) for (const p of room.players.values()) if (p.team === null) p.team = smallestTeam(room);
     log(room.code, `pergunta ${room.index + 1}/${room.questions.length} liberada`);
     clearTimeout(room.timer);
+    clearInterval(room.clueTimer);
     room.opened = false;
     room.deadline = null;
     if (room.manualOpen) return broadcast(room); // espera o apresentador liberar as alternativas
@@ -434,22 +633,46 @@ io.on('connection', (socket) => {
     openAnswers(room);
   });
 
+  // "Quem sou eu?": mostra a próxima pista.
+  socket.on('host:clue', () => {
+    const room = hostRoom();
+    const q = room && currentQuestion(room);
+    if (!q || room.phase !== 'question' || room.locked || Bible.typeOf(q) !== 'quem') return;
+    if (room.clues >= q.pistas.length) return;
+    room.clues++;
+    broadcast(room);
+  });
+
+  // "Vamos ler": destaca a referência na tela de todos, para alguém ler o texto em voz alta.
+  socket.on('host:read', (on) => {
+    const room = hostRoom();
+    if (!room || room.phase !== 'reveal') return;
+    room.reading = !!on;
+    broadcast(room);
+  });
+
   socket.on('host:reveal', () => {
     const room = hostRoom();
     if (!room || room.phase !== 'question') return;
     clearTimeout(room.timer);
+    clearInterval(room.clueTimer);
     room.locked = true;
     const q = currentQuestion(room);
     const base = Bible.pointsFor(q.dificuldade);
+    const stat = { index: room.index, present: new Set(), hits: new Set(), players: 0 };
+    for (const p of room.players.values()) if (p.online || room.answers.has(p.id)) stat.present.add(p.id);
+    stat.players = stat.present.size;
     for (const [pid, a] of room.answers) {
       const p = room.players.get(pid);
-      if (p && a.choice === q.correta) {
-        const g = { base, bonus: speedBonus(room, a.ms, base) };
+      if (p && isHit(room, q, a.choice)) {
+        const g = { base, bonus: bonusFor(room, q, a, base) };
         room.gains.set(pid, g);
         p.score += g.base + g.bonus;
         p.hits++;
+        stat.hits.add(pid);
       }
     }
+    room.stats.push(stat);
     log(room.code, `resposta revelada (${room.answers.size}/${room.players.size} responderam)`);
     room.phase = 'reveal';
     broadcast(room);
@@ -488,6 +711,18 @@ io.on('connection', (socket) => {
   });
 
   // ---- player ----
+  // Escolha da equipe: livre na sala de espera; depois que o jogo começa, a equipe fica fixa.
+  socket.on('player:team', (index) => {
+    if (socket.data?.role !== 'player') return;
+    const room = rooms.get(socket.data.code);
+    const player = room?.players.get(socket.data.playerId);
+    const i = Number(index);
+    if (!player || !room.teams || !Number.isInteger(i) || i < 0 || i >= room.teams.length) return;
+    if (room.phase !== 'lobby' && player.team !== null) return;
+    player.team = i;
+    broadcast(room);
+  });
+
   function attachPlayer(room, player) {
     player.sockets.add(socket.id);
     player.online = true;
@@ -515,7 +750,9 @@ io.on('connection', (socket) => {
       return ack?.({ ok: false, error: `A sala está cheia (${LIMITS.maxPlayers} participantes).` });
     }
     if (badName(clean)) return ack?.({ ok: false, error: 'Escolha outro nome.' });
-    const player = { id: token().slice(0, 12), token: token(), name: clean, score: 0, hits: 0, sockets: new Set(), online: true };
+    const player = { id: token().slice(0, 12), token: token(), name: clean, score: 0, hits: 0, sockets: new Set(), online: true, team: null };
+    // Quem chega com o jogo em andamento entra na equipe com menos gente.
+    if (room.teams && room.phase !== 'lobby') player.team = smallestTeam(room);
     room.players.set(player.id, player);
     attachPlayer(room, player);
     log(room.code, `"${clean}" entrou (${room.players.size} participante(s))`);
@@ -541,13 +778,69 @@ io.on('connection', (socket) => {
     const ms = Date.now() - room.startedAt;
     if (room.timeLimitMs && ms > room.timeLimitMs + LATENCY_GRACE_MS) return;
     const q = currentQuestion(room);
-    const c = Number(choice);
-    if (!Number.isInteger(c) || c < 0 || c >= q.opcoes.length) return;
+    const c = validChoice(q, choice);
+    if (c === null) return;
     const prev = room.answers.get(player.id);
-    if (prev && (!room.allowChange || prev.choice === c)) return; // sem troca, a primeira resposta é a final
-    // Na troca vale a última escolha, e o bônus de rapidez passa a contar a partir dela.
-    room.answers.set(player.id, { choice: c, ms: Math.min(ms, room.timeLimitMs || ms) });
+    if (prev && (!room.allowChange || JSON.stringify(prev.choice) === JSON.stringify(c))) return; // sem troca, a primeira resposta é a final
+    // Na troca vale a última escolha, e o bônus de rapidez (ou de pistas) passa a contar a partir dela.
+    room.answers.set(player.id, { choice: c, ms: Math.min(ms, room.timeLimitMs || ms), clues: room.clues });
     broadcast(room);
+  });
+
+  // ---- modo estudo (sozinho, sem sala) ----
+  // O navegador guarda quais perguntas a pessoa errou ("review") e as últimas que viu ("recent").
+  // As erradas voltam com mais frequência até serem acertadas.
+  socket.on('study:next', (req = {}, ack) => {
+    const ids = (v) => new Set(Array.isArray(v) ? v.slice(0, 500).map(String) : []);
+    const review = ids(req.review);
+    const recent = ids(req.recent);
+    let pool = store.all().filter(filterFrom(req.filtros || {}));
+    if (req.onlyReview) pool = pool.filter((q) => review.has(q.id));
+    if (!pool.length) {
+      return ack?.({ ok: false, error: req.onlyReview ? 'Nenhuma pergunta para revisar com esses filtros.' : 'Nenhuma pergunta com esses filtros.' });
+    }
+    const fresh = pool.filter((q) => !recent.has(q.id));
+    const candidates = fresh.length ? fresh : pool;
+    const due = candidates.filter((q) => review.has(q.id));
+    const from = due.length && (req.onlyReview || Math.random() < 0.4) ? due : candidates;
+    const q = from[Math.floor(Math.random() * from.length)];
+    const type = Bible.typeOf(q);
+    ack?.({
+      ok: true,
+      poolSize: pool.length,
+      question: {
+        id: q.id,
+        text: q.pergunta,
+        type,
+        category: q.categoria,
+        difficulty: q.dificuldade,
+        options: type === 'ordem' ? shuffledOrder(q.opcoes.length).map((i) => q.opcoes[i]) : q.opcoes,
+        clues: type === 'quem' ? q.pistas : undefined,
+        review: review.has(q.id),
+      },
+    });
+  });
+
+  // Na ordem, a resposta é a lista dos textos dos itens na ordem escolhida.
+  socket.on('study:check', ({ id, answer } = {}, ack) => {
+    const q = store.all().find((x) => x.id === id);
+    if (!q) return ack?.({ ok: false });
+    const ordem = Bible.typeOf(q) === 'ordem';
+    const hit = ordem
+      ? Array.isArray(answer) && answer.length === q.opcoes.length && answer.every((t, k) => t === q.opcoes[k])
+      : Number(answer) === q.correta;
+    ack?.({
+      ok: true,
+      hit,
+      type: Bible.typeOf(q),
+      correct: ordem ? null : q.correta,
+      order: ordem ? q.opcoes : null,
+      clues: q.pistas,
+      explanation: q.explicacao,
+      reference: q.referencia.texto,
+      bibleUrl: Bible.bibleUrl(q.referencia),
+      searchUrl: Bible.searchUrl(q.tema || q.referencia.texto),
+    });
   });
 
   socket.on('disconnect', () => {
@@ -570,6 +863,7 @@ function cleanupRooms() {
     const idle = now - room.touched;
     if (idle > ROOM_TTL_MS || (room.players.size === 0 && idle > LIMITS.emptyRoomTtlMs)) {
       clearTimeout(room.timer);
+      clearInterval(room.clueTimer);
       rooms.delete(code);
       log(code, 'sala apagada por inatividade');
     }

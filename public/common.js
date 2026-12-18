@@ -34,13 +34,35 @@ function explainBlock(reveal) {
     </div>`;
 }
 
+function teamDot(team) {
+  return team === null || team === undefined ? '' : `<span class="team-dot team-${team}"></span>`;
+}
+
 function boardList(board, meId) {
   return `<ol class="board">${board.map((p) => `
     <li class="${p.id === meId ? 'me' : ''}">
       <span class="pos">${p.rank}º</span>
-      <span class="nm">${esc(p.name)}${p.online === false ? ' <span class="off">(offline)</span>' : ''}</span>
+      <span class="nm">${teamDot(p.team)}${esc(p.name)}${p.online === false ? ' <span class="off">(offline)</span>' : ''}</span>
       <span class="pts">${p.score}</span>
     </li>`).join('')}</ol>`;
+}
+
+// Placar das equipes: média de pontos por participante.
+function teamBoardHtml(teams, myTeam) {
+  return `<ol class="board teams">${teams.map((t) => `
+    <li class="${t.index === myTeam ? 'me' : ''}">
+      <span class="pos">${t.rank}º</span>
+      <span class="nm">${teamDot(t.index)}${esc(t.name)} <span class="off">· ${t.members} pessoa(s)</span></span>
+      <span class="pts">${t.score}</span>
+    </li>`).join('')}</ol>
+    <p class="muted center" style="font-size:14px;margin:6px 0 0">Pontos da equipe = média dos seus participantes.</p>`;
+}
+
+function teamWinnerHtml(teams) {
+  const winners = teams.filter((t) => t.rank === 1 && t.members);
+  if (!winners.length) return '';
+  const names = winners.map((t) => `${teamDot(t.index)}${esc(t.name)}`).join(' e ');
+  return `<div class="team-win">🏆 ${winners.length > 1 ? 'Empate: ' : 'Vitória da '}${names}</div>`;
 }
 
 function podium(board) {
@@ -58,11 +80,85 @@ function podium(board) {
 
 function questionTags(q) {
   const tags = [];
+  if (q.type && q.type !== 'multipla') tags.push(`<span class="pill type">${esc(Bible.typeLabel(q.type))}</span>`);
   if (q.category) tags.push(`<span class="pill">${esc(q.category)}</span>`);
   if (q.difficulty) {
     tags.push(`<span class="pill diff diff-${esc(q.difficulty)}">${esc(Bible.difficultyLabel(q.difficulty))} · ${Bible.pointsFor(q.difficulty)} pts</span>`);
   }
   return tags.join('');
+}
+
+// Texto da pergunta; em "Complete o versículo", a lacuna ___ aparece destacada.
+function questionTextHtml(q) {
+  const text = esc(q.text);
+  return `<div class="question-text">${q.type === 'completar' ? text.replace(/_{3,}/g, '<span class="blank">______</span>') : text}</div>`;
+}
+
+// "Quem sou eu?": as pistas já mostradas.
+function cluesHtml(clues, total) {
+  return `<ol class="clues">${clues.map((c, i) => `<li class="${i === clues.length - 1 ? 'new' : ''}"><b>Pista ${i + 1}</b> ${esc(c)}</li>`).join('')}</ol>
+    ${total > clues.length ? `<p class="muted center" style="margin:6px 0 0">Pista ${clues.length} de ${total}</p>` : ''}`;
+}
+
+// Pontos que um acerto vale agora em "Quem sou eu?" (o dobro com a 1ª pista, só o acerto com a última).
+function cluePoints(difficulty, shown, total) {
+  const base = Bible.pointsFor(difficulty);
+  return base + (total > 1 ? Math.round((base * (total - shown)) / (total - 1)) : 0);
+}
+
+// "Ordem dos acontecimentos": cada toque numera um item; tocar num item já numerado desfaz
+// a partir dele. picked = posições tocadas, na ordem.
+function orderHtml(items, picked, clickable) {
+  return `<div class="options order">${items.map((txt, i) => {
+    const n = picked.indexOf(i);
+    return `<button type="button" class="opt order-item${n >= 0 ? ' picked' : ''}" data-i="${i}" ${clickable ? '' : 'disabled'}>
+      <span class="letter">${n >= 0 ? n + 1 : '?'}</span><span>${esc(txt)}</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+
+function bindOrder(root, picked, onChange) {
+  root.querySelectorAll('.order-item:not([disabled])').forEach((b) => {
+    b.onclick = () => {
+      const i = Number(b.dataset.i);
+      const at = picked.indexOf(i);
+      onChange(at >= 0 ? picked.slice(0, at) : [...picked, i]);
+    };
+  });
+}
+
+// Resultado da ordem: a sequência certa, marcando as posições que a pessoa acertou.
+// mine = textos na ordem escolhida (ou null).
+function orderResultHtml(order, mine) {
+  return `<ol class="order-result">${order.map((txt, k) => {
+    const ok = mine ? mine[k] === txt : null;
+    return `<li class="${ok === true ? 'ok' : ok === false ? 'bad' : ''}"><span class="num">${k + 1}</span><span>${esc(txt)}</span>
+      ${ok === false ? `<span class="yours">você pôs: ${esc(mine[k])}</span>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+
+// Resumo do fim da partida: perguntas para conversar ou revisar.
+function summaryHtml(items, { showPct } = {}) {
+  return `<ol class="summary">${items.map((it) => `
+    <li>
+      <div class="s-head"><b>${it.number}.</b> ${esc(it.text)}</div>
+      <div class="s-answer">✓ ${esc(it.answer)}${showPct ? ` <span class="pill">${it.pct}% acertaram</span>` : ''}</div>
+      <div class="muted">${esc(it.explanation)}</div>
+      <a href="${esc(it.bibleUrl)}" target="_blank" rel="noopener">📖 Ler ${esc(it.reference)} ↗</a>
+    </li>`).join('')}</ol>`;
+}
+
+// Modo estudo: as perguntas que a pessoa errou ficam guardadas neste navegador para revisar.
+const REVIEW_KEY = 'quiz.study.review';
+function reviewIds() {
+  return store(REVIEW_KEY) || [];
+}
+function addReview(ids) {
+  const list = reviewIds().filter((id) => !ids.includes(id));
+  store(REVIEW_KEY, [...list, ...ids].slice(-300));
+}
+function removeReview(id) {
+  store(REVIEW_KEY, reviewIds().filter((x) => x !== id));
 }
 
 function fmtSeconds(ms) {

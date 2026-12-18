@@ -28,6 +28,7 @@
           <select id="f-cat" aria-label="Filtrar por categoria"></select>
           <select id="f-dif" aria-label="Filtrar por dificuldade"></select>
           <select id="f-pers" aria-label="Filtrar por personagem"></select>
+          <select id="f-tipo" aria-label="Filtrar por tipo"></select>
         </div>
         <ul class="qlist" id="list"></ul>
       </section>
@@ -35,6 +36,12 @@
       <section>
         <form class="card stack admin-form" id="form" novalidate>
           <h2 id="form-title">Nova pergunta</h2>
+
+          <div>
+            <label for="tipo">Tipo de pergunta</label>
+            <select id="tipo"></select>
+            <div class="hint" id="tipo-hint" style="margin-top:6px"></div>
+          </div>
 
           <div>
             <label for="pergunta">Pergunta</label>
@@ -59,8 +66,13 @@
             <datalist id="pers-list"></datalist>
           </div>
 
+          <div id="pistas-box" class="hidden">
+            <label for="pistas">Pistas <span class="hint">· uma por linha, da mais difícil para a mais fácil (2 a 5)</span></label>
+            <textarea id="pistas" rows="4" placeholder="Fui criado num palácio, mas nasci escravo.&#10;Fugi para Midiã e fui pastor por 40 anos.&#10;Vi um espinheiro que queimava sem se consumir."></textarea>
+          </div>
+
           <div>
-            <label>Opções <span class="hint">· marque a correta · deixe em branco as que não usar (mínimo 2)</span></label>
+            <label id="opt-label">Opções <span class="hint">· marque a correta · deixe em branco as que não usar (mínimo 2)</span></label>
             <div class="stack" id="options" style="--gap:8px"></div>
           </div>
 

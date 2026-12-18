@@ -33,6 +33,8 @@ watchConnection(socket, () => {
 // nesse momento recriaria os botões e "engoliria" o toque de quem está respondendo.
 // Por isso só redesenhamos quando algo visível para este jogador realmente mudou.
 let lastKey = null;
+// Pergunta de ordem: os itens que este jogador já tocou (ainda não enviados).
+let order = { number: null, picked: [], redo: false };
 
 function viewKey(s) {
   const q = s.question ? { ...s.question, remainingMs: undefined } : null;
@@ -61,7 +63,7 @@ function renderHome() {
   app.innerHTML = `
     <div class="stack">
       <h1 class="center">Como você vai participar?</h1>
-      <div class="roles">
+      <div class="roles three">
         <a class="role" href="/host" id="role-host">
           <span class="role-icon" aria-hidden="true">🎤</span>
           <b>Sou anfitrião</b>
@@ -72,6 +74,11 @@ function renderHome() {
           <b>Sou jogador</b>
           <span class="muted">Entro numa sala com o código ou o QR code e respondo pelo celular.</span>
         </button>
+        <a class="role" href="/estudar" id="role-study">
+          <span class="role-icon" aria-hidden="true">📚</span>
+          <b>Quero estudar</b>
+          <span class="muted">Treino sozinho, no meu ritmo. As perguntas que eu errar voltam até eu acertar.</span>
+        </a>
       </div>
       <div class="install" id="install"></div>
     </div>`;
@@ -119,9 +126,15 @@ function renderJoin(error = '') {
   });
 }
 
+function myTeam() {
+  return state.teams && state.team !== null ? state.teams.find((t) => t.index === state.team) : null;
+}
+
 function header() {
   const q = state.question;
+  const t = myTeam();
   return `<div class="row">
+    ${t ? `<span class="pill">${teamDot(t.index)}${esc(t.name)}</span>` : ''}
     ${q ? `<span class="pill">Pergunta ${q.number} de ${q.total}</span>` : ''}
     ${q && ['question', 'reveal'].includes(state.phase) ? questionTags(q) : ''}
     <span class="spacer"></span>
@@ -141,26 +154,92 @@ function optionsHtml({ clickable, chosen, correct }) {
   }).join('')}</div>`;
 }
 
+// Pergunta de ordem: toca nos itens do primeiro ao último e envia.
+function renderOrderQuestion({ answered, locked, waiting, canChange }) {
+  const q = state.question;
+  if (order.number !== q.number) order = { number: q.number, picked: [], redo: false };
+  const editing = !locked && !waiting && (!answered || (canChange && order.redo));
+  const picked = editing ? order.picked : answered ? state.myAnswer : [];
+  const full = picked.length === q.options.length;
+  let footer = '';
+  if (editing) {
+    footer = full
+      ? '<button class="block" id="send">Enviar esta ordem</button>'
+      : `<p class="center muted">Toque do primeiro ao último acontecimento (${picked.length} de ${q.options.length}). Tocar num número desfaz a partir dele.</p>`;
+  } else if (answered && canChange) {
+    footer = `<p class="center muted">Ordem enviada! Você pode refazer ${q.timeLimitMs ? 'até o tempo acabar' : 'até o apresentador revelar'}.</p>
+      <button class="ghost block" id="redo">Refazer a ordem</button>`;
+  } else if (answered) footer = '<p class="center muted">Ordem enviada! Aguarde o apresentador revelar<span class="waiting-dot"></span></p>';
+  else if (locked) footer = '<p class="timeup">⏱️ Tempo esgotado!</p>';
+  app.innerHTML = `
+    <div class="stack">
+      ${header()}
+      ${q.timeLimitMs && !locked && !waiting ? timerHtml() : ''}
+      ${questionTextHtml(q)}
+      ${waiting ? waitingOpenHtml('Leia com atenção. O apresentador vai liberar os itens.') : ''}
+      ${orderHtml(q.options, picked, editing)}
+      ${footer}
+    </div>`;
+  tickCountdown();
+  bindOrder(app, order.picked, (next) => {
+    if (timeIsUp()) return render();
+    order.picked = next;
+    render();
+  });
+  const send = document.getElementById('send');
+  if (send) {
+    send.onclick = () => {
+      if (timeIsUp()) return render();
+      state.myAnswer = order.picked.slice(); // otimista
+      order.redo = false;
+      socket.emit('player:answer', order.picked);
+      render();
+    };
+  }
+  const redo = document.getElementById('redo');
+  if (redo) {
+    redo.onclick = () => {
+      order.redo = true;
+      order.picked = [];
+      render();
+    };
+  }
+}
+
 function render() {
   if (!state || !session) return firstScreen();
   badge.textContent = `${state.name} · sala ${state.code}`;
 
   switch (state.phase) {
-    case 'lobby':
+    case 'lobby': {
+      const teams = state.teams ? state.teams.slice().sort((a, b) => a.index - b.index) : null;
       app.innerHTML = `
         <div class="card center stack">
           <h1>Você está dentro! 🎉</h1>
+          ${teams ? `
+            <h2 style="margin:0">${state.team === null ? 'Escolha a sua equipe' : 'Sua equipe'}</h2>
+            <div class="team-pick">${teams.map((t) => `
+              <button type="button" class="team-btn team-${t.index}${t.index === state.team ? ' on' : ''}" data-team="${t.index}">
+                ${esc(t.name)} <small>${t.members} pessoa(s)</small>
+              </button>`).join('')}</div>
+            <p class="muted" style="font-size:14px;margin:0">Dá para trocar até o jogo começar.</p>` : ''}
           <p class="muted">Aguarde o apresentador liberar a primeira pergunta<span class="waiting-dot"></span></p>
           <p><span class="pill">${state.playerCount} participante(s) na sala</span></p>
         </div>`;
+      app.querySelectorAll('[data-team]').forEach((b) => {
+        b.onclick = () => socket.emit('player:team', Number(b.dataset.team));
+      });
       break;
+    }
 
     case 'question': {
       const answered = state.myAnswer !== null;
       const locked = state.question.locked || timeIsUp();
       const waiting = state.question.waitingOpen;
-      const canChange = answered && !locked && state.question.allowChange;
+      const q = state.question;
+      const canChange = answered && !locked && q.allowChange;
       const clickable = !locked && !waiting && (!answered || canChange);
+      if (q.type === 'ordem') return renderOrderQuestion({ answered, locked, waiting, canChange });
       let footer = '';
       if (canChange) {
         footer = `<p class="center muted">Resposta enviada! Você pode trocar ${state.question.timeLimitMs ? 'até o tempo acabar' : 'até o apresentador revelar'}.</p>`;
@@ -169,8 +248,10 @@ function render() {
       app.innerHTML = `
         <div class="stack">
           ${header()}
-          ${state.question.timeLimitMs && !locked && !waiting ? timerHtml() : ''}
-          <div class="question-text">${esc(state.question.text)}</div>
+          ${q.timeLimitMs && !locked && !waiting ? timerHtml() : ''}
+          ${questionTextHtml(q)}
+          ${q.type === 'quem' ? cluesHtml(q.clues, q.clueTotal) : ''}
+          ${q.type === 'quem' && !answered && !locked ? `<p class="center muted" style="margin:0">Acertar agora vale até <b>${cluePoints(q.difficulty, q.clues.length, q.clueTotal)}</b> pts. Cada pista nova vale menos.</p>` : ''}
           ${waiting ? waitingOpenHtml('Leia com atenção. O apresentador vai liberar as alternativas.') : ''}
           ${optionsHtml({ clickable, chosen: state.myAnswer })}
           ${footer}
@@ -190,20 +271,31 @@ function render() {
 
     case 'reveal': {
       const r = state.reveal;
+      const q = state.question;
       const kind = state.myAnswer === null ? 'none' : r.hit ? 'ok' : 'bad';
       const msg = { ok: '✅ Você acertou!', bad: '❌ Não foi dessa vez', none: '⏱️ Você não respondeu' }[kind];
+      const bonusText = r.type === 'quem' ? 'de bônus por acertar com menos pistas' : 'de bônus por rapidez';
+      const mine = r.type === 'ordem' && Array.isArray(state.myAnswer) ? state.myAnswer.map((i) => q.options[i]) : null;
       app.innerHTML = `
         <div class="stack">
           ${header()}
+          ${r.reading ? `<div class="reading small">
+            <div class="muted">📖 Vamos ler juntos</div>
+            <div class="reading-ref">${esc(r.reference)}</div>
+            <a href="${esc(r.bibleUrl)}" target="_blank" rel="noopener">Abrir no meu celular ↗</a>
+          </div>` : ''}
           <div class="result ${kind}">
             <div class="big">${msg}</div>
             ${r.gained ? `<div class="big" style="font-size:24px">+${r.gained} pontos</div>` : ''}
-            ${r.bonus ? `<div class="muted">${r.base} pelo acerto + ${r.bonus} de bônus por rapidez</div>` : ''}
-            ${r.myMs != null ? `<div class="muted">Você respondeu em ${fmtSeconds(r.myMs)}</div>` : ''}
+            ${r.bonus ? `<div class="muted">${r.base} pelo acerto + ${r.bonus} ${bonusText}</div>` : ''}
+            ${r.myMs != null && r.type !== 'quem' ? `<div class="muted">Você respondeu em ${fmtSeconds(r.myMs)}</div>` : ''}
             <div class="muted">Você está em ${state.rank}º lugar</div>
           </div>
-          <div class="question-text">${esc(state.question.text)}</div>
-          ${optionsHtml({ clickable: false, chosen: state.myAnswer, correct: r.correct })}
+          ${questionTextHtml(q)}
+          ${r.type === 'quem' ? cluesHtml(q.clues, q.clueTotal) : ''}
+          ${r.type === 'ordem'
+            ? `<p class="muted" style="margin:0">A ordem certa:</p>${orderResultHtml(r.order, mine)}`
+            : optionsHtml({ clickable: false, chosen: state.myAnswer, correct: r.correct })}
           ${explainBlock(r)}
         </div>`;
       break;
@@ -213,6 +305,7 @@ function render() {
       app.innerHTML = `
         <div class="stack">
           ${header()}
+          ${state.teams ? `<h2>Equipes</h2>${teamBoardHtml(state.teams, state.team)}` : ''}
           <h2>Placar</h2>
           ${boardList(state.leaderboard, session.playerId)}
           <p class="center muted">Aguarde a próxima pergunta<span class="waiting-dot"></span></p>
@@ -224,10 +317,24 @@ function render() {
         <div class="stack">
           <h1 class="center">Fim de jogo!</h1>
           <p class="center">Você terminou em <b>${state.rank}º lugar</b> com <b>${state.score}</b> pontos.</p>
+          ${state.teams ? `${teamWinnerHtml(state.teams)}${teamBoardHtml(state.teams, state.team)}` : ''}
           ${podium(state.leaderboard)}
           ${boardList(state.leaderboard, session.playerId)}
+          ${state.misses.length ? `
+            <div class="card stack">
+              <h2 style="margin:0">Para revisar: as que você errou (${state.misses.length})</h2>
+              ${summaryHtml(state.misses)}
+              <button class="block" id="study">📚 Revisar no modo estudo</button>
+            </div>` : (state.played ? '<div class="card center"><b>🎉 Você acertou todas as perguntas que respondeu!</b></div>' : '')}
           <button class="ghost block" id="leave">Sair</button>
         </div>`;
+      const study = document.getElementById('study');
+      if (study) {
+        study.onclick = () => {
+          addReview(state.misses.map((m) => m.id));
+          location.href = '/estudar?revisar=1';
+        };
+      }
       document.getElementById('leave').onclick = () => {
         tabStore(SESSION_KEY, null);
         session = null;

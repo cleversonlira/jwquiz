@@ -19,6 +19,26 @@ Para uma partida só sobre uma pessoa da Bíblia, escolha em **"Perguntas sobre"
 
 Para uma partida só sobre um livro, escolha em **"Livro da Bíblia"** a opção **"Somente Gênesis"**, por exemplo. O livro é o da referência de cada pergunta, e dá para combinar com o personagem, as categorias e a dificuldade.
 
+Com um livro escolhido, aparecem **"Do capítulo"** e **"Até o capítulo"**, para uma partida só sobre um trecho, como a leitura da semana.
+
+### Tipos de pergunta
+
+Além da múltipla escolha, há três tipos, que podem ser ligados e desligados em **"Tipos de pergunta"** ao criar a sala:
+
+- **Quem sou eu?** As pistas aparecem uma a uma, da mais difícil para a mais fácil. Com cronômetro, elas aparecem sozinhas ao longo do tempo; sem cronômetro, o apresentador toca em "Mostrar próxima pista". Quem acerta com a 1ª pista ganha o dobro dos pontos, e o bônus vai diminuindo até a última pista, que vale só o acerto. O bônus por rapidez não vale nesse tipo.
+- **Ordem dos acontecimentos:** quatro fatos aparecem embaralhados, e cada participante toca neles do primeiro ao último e envia. Só vale se a ordem estiver toda certa. Na revelação aparece a ordem certa e quantos acertaram.
+- **Complete o versículo:** um texto conhecido com uma lacuna (`___`), em múltipla escolha.
+
+### Equipes
+
+Em **"Equipes"**, escolha 2, 3 ou 4 equipes e, se quiser, dê um nome a cada uma. Na sala de espera, cada participante toca na sua equipe e pode trocar até o jogo começar. Quem não escolher, ou chegar com o jogo em andamento, entra na equipe com menos gente. A pontuação da equipe é a **média** dos seus participantes, para que uma família pequena possa disputar com uma grande. O placar e o resultado final mostram as equipes e os participantes.
+
+### Para aprender mais
+
+- **"Vamos ler o texto":** depois de revelar a resposta, o apresentador toca nesse botão e a referência aparece em destaque na tela e no celular de todos, com o link para o texto no jw.org, para alguém ler em voz alta.
+- **Resumo no fim:** o resultado final mostra as perguntas que o grupo mais errou, com a resposta, a explicação, o link e quantos acertaram, para conversarem juntos. No celular, cada participante vê as perguntas que errou e pode tocar em **"Revisar no modo estudo"**.
+- **Modo estudo** (`/estudar`, ou "Quero estudar" na página inicial): a pessoa treina sozinha, sem sala e sem cronômetro, escolhendo livro, capítulos, personagem, dificuldade e tipos. Depois de cada resposta aparecem a explicação e o link. As perguntas erradas ficam guardadas naquele navegador e voltam com mais frequência até serem acertadas; dá também para estudar **só as que errou**.
+
 Também dá para marcar **"Eu libero as alternativas de cada pergunta"**: a pergunta e as alternativas aparecem, mas só podem ser tocadas depois que o apresentador toca em **"Liberar alternativas"**, quando todos já leram. O cronômetro e o bônus por rapidez só começam a contar nesse momento.
 
 Com **"Permitir trocar a resposta"**, o participante pode tocar em outra alternativa até o tempo acabar (sem cronômetro, até o apresentador revelar). Vale a última escolha, e o bônus por rapidez conta a partir dela. Sem essa opção, a primeira resposta é a final.
@@ -37,6 +57,7 @@ Abra **http://localhost:3000/admin**. Nessa tela você pode:
 
 - criar, editar e excluir perguntas com 2 a 4 opções (dá para fazer perguntas de verdadeiro ou falso);
 - classificar cada pergunta por **categoria** (escolha uma da lista ou digite uma nova) e **dificuldade** (Fácil, Médio ou Difícil), e filtrar a lista por elas;
+- escolher o **tipo** da pergunta: múltipla escolha, "Quem sou eu?" (com 2 a 5 pistas, da mais difícil para a mais fácil), ordem dos acontecimentos (3 ou 4 fatos escritos já na ordem certa) ou "Complete o versículo" (com `___` no lugar da parte que falta);
 - marcar o **personagem** da pergunta (opcional, ex.: Ezequiel). Basta digitar um nome novo para criar outro personagem, que passa a aparecer como opção ao criar a sala;
 - escolher a referência em listas (livro, capítulo, versículo inicial e final). O texto, como "Mateus 26:14-16", e o link do jw.org são gerados automaticamente, e você pode conferir o link antes de salvar;
 - escrever a explicação e o termo usado em "Pesquisar o assunto";
@@ -56,7 +77,7 @@ Quando o app estiver hospedado na internet (com `PUBLIC_URL`), a senha é obriga
 
 Com o servidor rodando:
 
-- `npm test` simula partidas pela API (pontuação, cronômetro, filtros).
+- `npm test` simula partidas pela API (pontuação, cronômetro, filtros, equipes, tipos de pergunta, resumo do fim e modo estudo). Os testes dos tipos de pergunta e do modo estudo leem as respostas pelo cadastro, que só abre sem senha no próprio computador.
 - `npm run test:browser` abre navegadores de verdade, com 5 dispositivos e várias abas, simulando toques humanos simultâneos, recarga de página, volta pelo nome e apresentador em duas abas. Ele usa o Chromium do Playwright (`npx playwright install chromium`) ou o Chrome instalado: `CHROME_PATH=/usr/bin/google-chrome npm run test:browser`.
 
 O servidor registra no terminal as entradas, saídas, reconexões e perguntas de cada sala, o que ajuda a investigar problemas. Para desativar, use `QUIET=1 npm start`.

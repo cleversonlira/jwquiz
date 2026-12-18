@@ -158,15 +158,17 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
     }
     return { ok: true, seen };
   };
-  const jesus = await playQuestions({ count: 0, categorias: ['Vida de Jesus'], dificuldades: ['facil'] });
-  const expected = catalog.filter((q) => q.categoria === 'Vida de Jesus' && q.dificuldade === 'facil').length;
+  // Contagens só com múltipla escolha: "Complete o versículo" sai da partida quando o mesmo versículo já está nela.
+  const mc = catalog.filter((q) => q.tipo === 'multipla');
+  const jesus = await playQuestions({ count: 0, categorias: ['Vida de Jesus'], dificuldades: ['facil'], tipos: ['multipla'] });
+  const expected = mc.filter((q) => q.categoria === 'Vida de Jesus' && q.dificuldade === 'facil').length;
   assert.equal(jesus.seen.length, expected);
   assert(jesus.seen.every((q) => q.category === 'Vida de Jesus' && q.difficulty === 'facil'));
   console.log(`Filtro "Vida de Jesus" + Fácil: ${jesus.seen.length} perguntas, todas corretas`);
 
   const livro = catalog.find((q) => q.livro).livro;
-  const book = await playQuestions({ count: 0, livro });
-  assert.equal(book.seen.length, catalog.filter((q) => q.livro === livro).length);
+  const book = await playQuestions({ count: 0, livro, tipos: ['multipla'] });
+  assert.equal(book.seen.length, mc.filter((q) => q.livro === livro).length);
   console.log(`Filtro por livro (${livro}): ${book.seen.length} perguntas`);
 
   const prog = await playQuestions({ count: 0, progressive: true });
@@ -219,6 +221,177 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
     assert.equal(win.base, pts);
     assert(win.bonus >= pts * 0.98 && win.bonus <= pts, `${dif}: bônus ${win.bonus}`);
     console.log(`${dif.padEnd(7)}: acerto ${gains.find(Boolean)} pts · com cronômetro e resposta imediata ${win.gained} pts`);
+  }
+
+  // ---- trecho de capítulos (ex.: leitura da semana) ----
+  {
+    const want = mc.filter((q) => q.livro === 1 && q.capitulo >= 1 && q.capitulo <= 3).length;
+    const g = await playQuestions({ count: 0, livro: 1, capDe: 1, capAte: 3, tipos: ['multipla'] });
+    assert.equal(g.seen.length, want);
+    console.log(`Gênesis 1 a 3: ${g.seen.length} perguntas`);
+  }
+
+  // As respostas certas vêm do cadastro (só abre sem senha no próprio computador).
+  const bank = await fetch(`${URL}/api/questions`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const byText = (text) => bank.find((q) => q.pergunta === text);
+  const byQuestion = (pq) => bank.find((q) => q.pergunta === pq.text && (q.tipo || 'multipla') === pq.type
+    && JSON.stringify([...q.opcoes].sort()) === JSON.stringify([...pq.options].sort()));
+
+  // ---- equipes: escolha na sala de espera, quem não escolhe vai para a menor, média por participante ----
+  {
+    const h = conn();
+    const c = (await call(h, 'host:create', { count: 1, shuffle: false, teams: 2, teamNames: ['Família Silva', ''] })).code;
+    const [t1, t2, t3] = [conn(), conn(), conn()];
+    await call(t1, 'player:join', { code: c, name: 'Tia' });
+    await call(t2, 'player:join', { code: c, name: 'Sobrinho' });
+    const picked = next(h, 'host:state', (st) => st.players.find((p) => p.name === 'Tia')?.team === 1);
+    t1.emit('player:team', 1);
+    const st = await picked;
+    assert.deepEqual(st.teams.map((t) => t.name).sort(), ['Equipe Laranja', 'Família Silva'].sort());
+    const qp = next(t1, 'player:state', (x) => x.phase === 'question');
+    h.emit('host:next');
+    const { question } = await qp;
+    await call(t3, 'player:join', { code: c, name: 'Atrasado' }); // chega com o jogo começado
+    const all = next(h, 'host:state', (x) => x.answered === 2);
+    t1.emit('player:answer', 0); // 1ª pergunta sem sorteio: correta na 0
+    t2.emit('player:answer', question.options.length - 1);
+    await all;
+    const rv = next(t1, 'player:state', (x) => x.phase === 'reveal');
+    h.emit('host:reveal');
+    const r = await rv;
+    const teams = Object.fromEntries(r.teams.map((t) => [t.index, t]));
+    assert.equal(r.team, 1);
+    assert.equal(teams[1].score, r.score, 'equipe da Tia: só ela, média = a pontuação dela');
+    assert.equal(teams[0].members, 2, 'Sobrinho (sem escolher) e Atrasado foram para a equipe 0');
+    assert.equal(teams[0].score, 0);
+    assert.equal(r.teams[0].index, 1, 'equipe com maior média em 1º');
+    t3.emit('player:team', 1); // depois de começar, não troca
+    await sleep(150);
+    const view = await new Promise((res) => { h.once('host:state', res); h.emit('host:scoreboard'); });
+    assert.equal(view.players.find((p) => p.name === 'Atrasado').team, 0);
+    console.log(`Equipes: ${r.teams.map((t) => `${t.name} ${t.score} (${t.members})`).join(' | ')}`);
+  }
+
+  if (!bank) {
+    console.log('(sem acesso ao cadastro: testes dos tipos de pergunta e do modo estudo pulados)');
+  } else {
+    // ---- ordem dos acontecimentos ----
+    if (catalog.some((q) => q.tipo === 'ordem')) {
+      const h = conn();
+      const c = (await call(h, 'host:create', { count: 1, tipos: ['ordem'] })).code;
+      const [o1, o2] = [conn(), conn()];
+      await call(o1, 'player:join', { code: c, name: 'Ordem Certa' });
+      await call(o2, 'player:join', { code: c, name: 'Ordem Errada' });
+      const qp = next(o1, 'player:state', (x) => x.phase === 'question');
+      h.emit('host:next');
+      const { question } = await qp;
+      assert.equal(question.type, 'ordem');
+      const real = byQuestion(question);
+      const right = real.opcoes.map((t) => question.options.indexOf(t));
+      assert.notDeepEqual(right, [...right.keys()], 'itens não podem vir já na ordem certa');
+      const all = next(h, 'host:state', (x) => x.answered === 2);
+      o1.emit('player:answer', right);
+      o2.emit('player:answer', [...right].reverse());
+      o2.emit('player:answer', [0, 0, 1, 2]); // inválida: ignorada
+      await all;
+      const rv = [o1, o2].map((p) => next(p, 'player:state', (x) => x.phase === 'reveal'));
+      h.emit('host:reveal');
+      const [r1, r2] = await Promise.all(rv);
+      assert(r1.reveal.hit && !r2.reveal.hit);
+      assert.deepEqual(r1.reveal.order, real.opcoes);
+      assert.deepEqual(r1.reveal.counts, [1, 1]);
+      console.log(`Ordem: "${question.text}" → acertou +${r1.reveal.gained}, errou +${r2.reveal.gained}`);
+    }
+
+    // ---- quem sou eu: menos pistas, mais pontos ----
+    if (catalog.some((q) => q.tipo === 'quem')) {
+      const h = conn();
+      const c = (await call(h, 'host:create', { count: 1, tipos: ['quem'], time: 0 })).code;
+      const [w1, w2] = [conn(), conn()];
+      await call(w1, 'player:join', { code: c, name: 'Primeira Pista' });
+      await call(w2, 'player:join', { code: c, name: 'Segunda Pista' });
+      const qp = next(w1, 'player:state', (x) => x.phase === 'question');
+      h.emit('host:next');
+      const { question } = await qp;
+      assert.equal(question.clues.length, 1);
+      const real = byQuestion(question);
+      w1.emit('player:answer', real.correta);
+      const two = next(w2, 'player:state', (x) => x.question?.clues?.length === 2);
+      h.emit('host:clue');
+      await two;
+      const all = next(h, 'host:state', (x) => x.answered === 2);
+      w2.emit('player:answer', real.correta);
+      await all;
+      const rv = [w1, w2].map((p) => next(p, 'player:state', (x) => x.phase === 'reveal'));
+      h.emit('host:reveal');
+      const [r1, r2] = await Promise.all(rv);
+      const base = { facil: 100, medio: 150, dificil: 200 }[real.dificuldade];
+      const n = real.pistas.length;
+      assert.equal(r1.reveal.gained, base * 2);
+      assert.equal(r2.reveal.gained, base + Math.round((base * (n - 2)) / (n - 1)));
+      assert.equal(r1.question.clues.length, n, 'na revelação aparecem todas as pistas');
+      assert.equal(r1.reveal.fastest.name, 'Primeira Pista');
+      console.log(`Quem sou eu? (${n} pistas): com 1 pista +${r1.reveal.gained}, com 2 pistas +${r2.reveal.gained}`);
+    }
+
+    // ---- "Vamos ler" e resumo do fim ----
+    {
+      const h = conn();
+      const c = (await call(h, 'host:create', { count: 2, shuffle: false, tipos: ['multipla'] })).code;
+      const [v1, v2] = [conn(), conn()];
+      await call(v1, 'player:join', { code: c, name: 'Leitor' });
+      await call(v2, 'player:join', { code: c, name: 'Ouvinte' });
+      const ids = [];
+      for (let i = 0; i < 2; i++) {
+        const qp = next(v1, 'player:state', (x) => x.phase === 'question');
+        h.emit('host:next');
+        const { question } = await qp;
+        const real = byText(question.text);
+        ids.push(real.id);
+        const all = next(h, 'host:state', (x) => x.answered === 2);
+        v1.emit('player:answer', real.correta); // Leitor acerta as duas
+        v2.emit('player:answer', i === 0 ? real.correta : (real.correta + 1) % real.opcoes.length); // Ouvinte erra a 2ª
+        await all;
+        const rv = next(v1, 'player:state', (x) => x.phase === 'reveal');
+        h.emit('host:reveal');
+        await rv;
+      }
+      const reading = next(v2, 'player:state', (x) => x.reveal?.reading === true);
+      h.emit('host:read', true);
+      assert((await reading).reveal.reference, 'jogador vê a referência para ler');
+      const ends = [v1, v2].map((p) => next(p, 'player:state', (x) => x.phase === 'end'));
+      const hostEnd = next(h, 'host:state', (x) => x.phase === 'end');
+      h.emit('host:end');
+      const [e1, e2] = await Promise.all(ends);
+      const he = await hostEnd;
+      assert.equal(he.summary.length, 1, 'só a 2ª pergunta teve erro');
+      assert.equal(he.summary[0].id, ids[1]);
+      assert.equal(he.summary[0].pct, 50);
+      assert.equal(e1.misses.length, 0);
+      assert.deepEqual(e2.misses.map((m) => m.id), [ids[1]]);
+      console.log(`Resumo do fim: grupo errou "${he.summary[0].text}" (${he.summary[0].pct}% acertaram); Ouvinte tem ${e2.misses.length} para revisar`);
+    }
+
+    // ---- modo estudo ----
+    {
+      const s = conn();
+      const filtros = { livro: 1, capDe: 1, capAte: 50 };
+      const first = await call(s, 'study:next', { filtros, review: [], recent: [] });
+      assert(first.ok && first.question.id);
+      const real = bank.find((q) => q.id === first.question.id);
+      assert.equal(real.referencia.livro, 1);
+      const answer = (real.tipo === 'ordem') ? real.opcoes : real.correta;
+      const ok = await call(s, 'study:check', { id: real.id, answer });
+      assert(ok.ok && ok.hit && ok.explanation);
+      // Só revisão: sempre vem uma da lista.
+      const target = bank.find((q) => q.referencia.livro === 1 && q.id !== real.id);
+      const rev = await call(s, 'study:next', { filtros, review: [target.id], recent: [], onlyReview: true });
+      assert.equal(rev.question.id, target.id);
+      assert.equal(rev.question.review, true);
+      const none = await call(s, 'study:next', { filtros, review: [], recent: [], onlyReview: true });
+      assert.equal(none.ok, false);
+      console.log(`Modo estudo: "${first.question.text}" conferida; revisão traz a pergunta guardada`);
+    }
   }
 
   console.log('OK: todos os testes passaram');

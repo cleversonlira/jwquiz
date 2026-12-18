@@ -58,6 +58,21 @@
   ];
   const DEFAULT_CATEGORY = 'Geral';
 
+  // Tipos de pergunta. "multipla" é o padrão e não fica gravado na pergunta.
+  //  - quem: "Quem sou eu?", com pistas que aparecem uma a uma; quanto menos pistas, mais pontos.
+  //  - ordem: os acontecimentos ficam gravados em "opcoes" na ordem certa; o jogo os embaralha.
+  //  - completar: múltipla escolha para completar um texto conhecido (a lacuna é "___").
+  const TYPES = [
+    { id: 'multipla', label: 'Múltipla escolha' },
+    { id: 'quem', label: 'Quem sou eu?' },
+    { id: 'ordem', label: 'Ordem dos acontecimentos' },
+    { id: 'completar', label: 'Complete o versículo' },
+  ];
+  const typeOf = (q) => q.tipo || 'multipla';
+  function typeLabel(id) {
+    return (TYPES.find((t) => t.id === id) || TYPES[0]).label;
+  }
+
   function difficultyLabel(id) {
     return (DIFFICULTIES.find((d) => d.id === id) || {}).label || '';
   }
@@ -65,6 +80,7 @@
   const api = {
     BOOKS, refText, bibleUrl, searchUrl,
     DIFFICULTIES, DEFAULT_CATEGORIES, DEFAULT_CATEGORY, difficultyLabel, pointsFor,
+    TYPES, typeOf, typeLabel,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Bible = api;
