@@ -81,7 +81,7 @@ function podium(board) {
 function questionTags(q) {
   const tags = [];
   if (q.type && q.type !== 'multipla') tags.push(`<span class="pill type">${esc(Bible.typeLabel(q.type))}</span>`);
-  if (q.category) tags.push(`<span class="pill">${esc(q.category)}</span>`);
+  if (q.category) tags.push(`<span class="pill cat">${esc(q.category)}</span>`);
   if (q.difficulty) {
     tags.push(`<span class="pill diff diff-${esc(q.difficulty)}">${esc(Bible.difficultyLabel(q.difficulty))} · ${Bible.pointsFor(q.difficulty)} pts</span>`);
   }

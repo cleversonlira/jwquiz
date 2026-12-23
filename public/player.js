@@ -57,7 +57,45 @@ socket.on('player:kicked', () => {
   renderJoin('Você foi removido da sala pelo apresentador.');
 });
 
+// Durante a pergunta, o cronômetro, o enunciado e as alternativas devem caber na tela sem rolar.
+// O CSS usa --k (1 = tamanho normal) nas medidas; aqui ele diminui só o necessário para caber.
+// Na mesma pergunta o tamanho nunca volta a crescer, para as alternativas não ficarem mudando.
+const MIN_FIT = 0.6;
+let fit = { number: null, k: 1 };
+
+function fitQuestion() {
+  const playing = !!(state && session && state.phase === 'question');
+  document.body.classList.toggle('playing', playing);
+  if (!playing) {
+    fit = { number: null, k: 1 };
+    return;
+  }
+  const isNew = fit.number !== state.question.number;
+  if (isNew) {
+    fit = { number: state.question.number, k: 1 };
+    document.body.classList.remove('tight');
+  }
+  const wrap = document.querySelector('.wrap');
+  const apply = () => document.body.style.setProperty('--k', fit.k);
+  apply();
+  while (fit.k > MIN_FIT && wrap.getBoundingClientRect().height > window.innerHeight) {
+    fit.k = Math.max(MIN_FIT, Math.round((fit.k - 0.04) * 100) / 100);
+    apply();
+  }
+  // Nem no menor tamanho coube: tira também o que é secundário (nome do app, espaços).
+  if (wrap.getBoundingClientRect().height > window.innerHeight) document.body.classList.add('tight');
+  if (isNew) window.scrollTo(0, 0);
+}
+
+// Girou o celular ou a barra do navegador apareceu: mede de novo.
+window.addEventListener('resize', () => {
+  fit.k = 1;
+  document.body.classList.remove('tight');
+  fitQuestion();
+});
+
 function renderHome() {
+  document.body.classList.remove('playing');
   lastKey = null;
   badge.textContent = '';
   app.innerHTML = `
@@ -87,6 +125,7 @@ function renderHome() {
 }
 
 function renderJoin(error = '') {
+  document.body.classList.remove('playing');
   lastKey = null;
   badge.textContent = '';
   const fromUrl = new URLSearchParams(location.search).get('sala') || '';
@@ -143,7 +182,7 @@ function header() {
 }
 
 function optionsHtml({ clickable, chosen, correct }) {
-  return `<div class="options">${state.question.options.map((opt, i) => {
+  return `<div class="options${state.question.type === 'quem' ? ' names' : ''}">${state.question.options.map((opt, i) => {
     const cls = ['opt'];
     if (chosen === i) cls.push('chosen');
     if (correct !== undefined) cls.push(i === correct ? 'correct' : 'dim');
@@ -178,7 +217,7 @@ function renderOrderQuestion({ answered, locked, waiting, canChange }) {
       ${questionTextHtml(q)}
       ${waiting ? waitingOpenHtml('Leia com atenção. O apresentador vai liberar os itens.') : ''}
       ${orderHtml(q.options, picked, editing)}
-      ${footer}
+      <div class="play-foot tall">${footer}</div>
     </div>`;
   tickCountdown();
   bindOrder(app, order.picked, (next) => {
@@ -208,6 +247,11 @@ function renderOrderQuestion({ answered, locked, waiting, canChange }) {
 
 function render() {
   if (!state || !session) return firstScreen();
+  draw();
+  fitQuestion();
+}
+
+function draw() {
   badge.textContent = `${state.name} · sala ${state.code}`;
 
   switch (state.phase) {
@@ -254,7 +298,7 @@ function render() {
           ${q.type === 'quem' && !answered && !locked ? `<p class="center muted" style="margin:0">Acertar agora vale até <b>${cluePoints(q.difficulty, q.clues.length, q.clueTotal)}</b> pts. Cada pista nova vale menos.</p>` : ''}
           ${waiting ? waitingOpenHtml('Leia com atenção. O apresentador vai liberar as alternativas.') : ''}
           ${optionsHtml({ clickable, chosen: state.myAnswer })}
-          ${footer}
+          <div class="play-foot">${footer}</div>
         </div>`;
       tickCountdown();
       if (clickable) {
