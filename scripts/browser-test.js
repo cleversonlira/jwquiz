@@ -70,7 +70,11 @@ async function playRound(host, players, round) {
   assert.equal(answered, `${players.length} de ${players.length} responderam`);
   assert.equal(lost.length, 0);
   await humanTap(host, '#reveal');
-  await Promise.all(players.map(({ p }) => p.waitForSelector('.result', { timeout: 3000 })));
+  // Espera também a tela do apresentador: o próximo toque é no botão que aparece nela.
+  await Promise.all([
+    host.waitForSelector('#next, #end', { timeout: 3000 }),
+    ...players.map(({ p }) => p.waitForSelector('.result', { timeout: 3000 })),
+  ]);
 }
 
 (async () => {

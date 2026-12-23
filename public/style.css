@@ -477,8 +477,8 @@ a.button {
 .tipo-ordem .opt-correct input:checked + .letter::after { display: none; }
 .tipo-ordem .opt-correct input:checked + .letter { border-color: transparent; }
 
-/* ---------- celular do jogador durante a pergunta: tudo na tela, sem rolar ---------- */
-/* --k é calculado em player.js (fitQuestion): 1 = tamanho normal, menor quando falta altura. */
+/* ---------- pergunta no celular (jogador e modo estudo): tudo na tela, sem rolar ---------- */
+/* --k é calculado em common.js (fitScreen): 1 = tamanho normal, menor quando falta altura. */
 .playing .wrap { padding-top: 12px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
 .playing .brand { margin-bottom: calc(12px * var(--k)); }
 .playing .disclaimer { display: none; }
@@ -526,3 +526,10 @@ a.button {
 .playing.tight .clues li { padding: 4px 10px; line-height: 1.2; }
 .playing.tight .clues li b { font-size: 13px; margin-right: 4px; }
 .playing.tight .play-foot { min-height: 20px; font-size: 13px; }
+/* Modo estudo: botões "Encerrar" e "Mostrar mais uma pista", e o total para revisar. */
+.playing .row button.small { padding: 4px 12px; white-space: nowrap; }
+.playing .stack > button.block { padding: max(8px, calc(14px * var(--k))) 18px; font-size: max(15px, calc(18px * var(--k))); }
+.playing .extra { margin-bottom: 0; }
+.playing.tight .extra { display: none; }
+.playing .brand { font-size: 13px; letter-spacing: 0; }
+.playing #badge { white-space: nowrap; }

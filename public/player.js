@@ -57,45 +57,11 @@ socket.on('player:kicked', () => {
   renderJoin('Você foi removido da sala pelo apresentador.');
 });
 
-// Durante a pergunta, o cronômetro, o enunciado e as alternativas devem caber na tela sem rolar.
-// O CSS usa --k (1 = tamanho normal) nas medidas; aqui ele diminui só o necessário para caber.
-// Na mesma pergunta o tamanho nunca volta a crescer, para as alternativas não ficarem mudando.
-const MIN_FIT = 0.6;
-let fit = { number: null, k: 1 };
-
-function fitQuestion() {
-  const playing = !!(state && session && state.phase === 'question');
-  document.body.classList.toggle('playing', playing);
-  if (!playing) {
-    fit = { number: null, k: 1 };
-    return;
-  }
-  const isNew = fit.number !== state.question.number;
-  if (isNew) {
-    fit = { number: state.question.number, k: 1 };
-    document.body.classList.remove('tight');
-  }
-  const wrap = document.querySelector('.wrap');
-  const apply = () => document.body.style.setProperty('--k', fit.k);
-  apply();
-  while (fit.k > MIN_FIT && wrap.getBoundingClientRect().height > window.innerHeight) {
-    fit.k = Math.max(MIN_FIT, Math.round((fit.k - 0.04) * 100) / 100);
-    apply();
-  }
-  // Nem no menor tamanho coube: tira também o que é secundário (nome do app, espaços).
-  if (wrap.getBoundingClientRect().height > window.innerHeight) document.body.classList.add('tight');
-  if (isNew) window.scrollTo(0, 0);
-}
-
-// Girou o celular ou a barra do navegador apareceu: mede de novo.
-window.addEventListener('resize', () => {
-  fit.k = 1;
-  document.body.classList.remove('tight');
-  fitQuestion();
-});
+// Só durante a pergunta (ver fitScreen em common.js); nas outras telas, tamanho normal.
+const fitQuestion = () => fitScreen(state && session && state.phase === 'question' ? state.question.number : null);
 
 function renderHome() {
-  document.body.classList.remove('playing');
+  fitScreen(null);
   lastKey = null;
   badge.textContent = '';
   app.innerHTML = `
@@ -125,7 +91,7 @@ function renderHome() {
 }
 
 function renderJoin(error = '') {
-  document.body.classList.remove('playing');
+  fitScreen(null);
   lastKey = null;
   badge.textContent = '';
   const fromUrl = new URLSearchParams(location.search).get('sala') || '';

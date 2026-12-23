@@ -24,6 +24,7 @@ function toggle(name, value, label, count, on = true) {
 }
 
 function renderSetup(notice = '') {
+  fitScreen(null);
   session = null;
   current = null;
   badge.textContent = '';
@@ -182,6 +183,7 @@ function check(answer) {
 }
 
 function renderDone() {
+  fitScreen(null);
   app.innerHTML = `
     <div class="card center stack">
       <h1>🎉 Revisão concluída!</h1>
@@ -192,7 +194,7 @@ function renderDone() {
 }
 
 function optionsHtml() {
-  return `<div class="options">${current.options.map((opt, i) => {
+  return `<div class="options${current.type === 'quem' ? ' names' : ''}">${current.options.map((opt, i) => {
     const cls = ['opt'];
     if (result) cls.push(i === result.correct ? 'correct' : 'dim');
     if (chosen === i) cls.push('chosen');
@@ -213,8 +215,8 @@ function render() {
     } else {
       const full = picked.length === q.options.length;
       body = `${orderHtml(q.options, picked, true)}
-        ${full ? '<button class="block" id="send">Conferir a ordem</button>'
-          : `<p class="center muted">Toque do primeiro ao último (${picked.length} de ${q.options.length}). Tocar num número desfaz a partir dele.</p>`}`;
+        <div class="play-foot tall">${full ? '<button class="block" id="send">Conferir a ordem</button>'
+          : `<p class="center muted">Toque do primeiro ao último (${picked.length} de ${q.options.length}). Tocar num número desfaz a partir dele.</p>`}</div>`;
     }
   } else {
     body = optionsHtml();
@@ -239,8 +241,10 @@ function render() {
         </div>
         ${explainBlock(result)}
         <button class="block" id="next">Próxima pergunta →</button>` : ''}
-      <p class="muted center" style="font-size:14px">Para revisar: ${rev} pergunta(s)</p>
+      <p class="muted center extra" style="font-size:14px">Para revisar: ${rev} pergunta(s)</p>
     </div>`;
+  // Pergunta aberta: cabe na tela. Depois de responder, volta ao normal, com a explicação embaixo.
+  fitScreen(result ? null : q.id);
 
   document.getElementById('stop').onclick = () => renderSetup(session.total ? `Você acertou ${session.hits} de ${session.total}.` : '');
   document.getElementById('more')?.addEventListener('click', () => { shownClues++; render(); });

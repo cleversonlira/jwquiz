@@ -263,3 +263,39 @@ function renderInstall() {
     box.innerHTML = '';
   }
 }
+
+// Durante a pergunta, o cronômetro, o enunciado e as alternativas devem caber na tela sem rolar.
+// O CSS (.playing) usa --k (1 = tamanho normal) nas medidas; aqui ele diminui só o necessário para caber.
+// Na mesma pergunta o tamanho nunca volta a crescer, para as alternativas não ficarem mudando.
+// key identifica a pergunta na tela; null = não é uma pergunta aberta, volta ao tamanho normal.
+const MIN_FIT = 0.6;
+let screenFit = { key: null, k: 1 };
+
+function fitScreen(key) {
+  const { classList, style } = document.body;
+  classList.toggle('playing', key !== null);
+  const isNew = screenFit.key !== key;
+  if (isNew) {
+    screenFit = { key, k: 1 };
+    classList.remove('tight');
+  }
+  if (key === null) return;
+  const wrap = document.querySelector('.wrap');
+  const overflows = () => wrap.getBoundingClientRect().height > window.innerHeight;
+  style.setProperty('--k', screenFit.k);
+  while (screenFit.k > MIN_FIT && overflows()) {
+    screenFit.k = Math.max(MIN_FIT, Math.round((screenFit.k - 0.04) * 100) / 100);
+    style.setProperty('--k', screenFit.k);
+  }
+  // Nem no menor tamanho coube: tira também o que é secundário (nome do app, espaços).
+  if (overflows()) classList.add('tight');
+  if (isNew) window.scrollTo(0, 0);
+}
+
+// Girou o celular ou a barra do navegador apareceu: mede de novo.
+window.addEventListener('resize', () => {
+  if (screenFit.key === null) return;
+  screenFit.k = 1;
+  document.body.classList.remove('tight');
+  fitScreen(screenFit.key);
+});
