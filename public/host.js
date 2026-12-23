@@ -68,6 +68,7 @@ socket.on('host:state', (s) => {
 socket.on('host:replaced', () => {
   lastKey = null;
   state = null;
+  fitScreen(null);
   badge.textContent = '';
   app.innerHTML = `
     <div class="card center stack" style="max-width:520px;margin:0 auto">
@@ -86,7 +87,8 @@ function patch() {
     case 'lobby':
       return renderLobbyPlayers();
     case 'question':
-      return renderAnswered();
+      renderAnswered();
+      return fitQuestion();
     case 'scoreboard':
     case 'end': {
       const board = app.querySelector('.board:not(.teams)');
@@ -201,6 +203,7 @@ function renderMyRooms() {
 }
 
 function renderSetup(notice = '') {
+  fitScreen(null);
   lastKey = null;
   state = null;
   badge.innerHTML = '<a href="/" style="font-weight:600">Início</a>';
@@ -465,7 +468,7 @@ function questionOptions(reveal) {
       <p class="center order-score">${ok} de ${ok + bad} acertaram a ordem</p>`;
   }
   const total = reveal ? reveal.counts.reduce((a, b) => a + b, 0) : 0;
-  return `<div class="options">${state.question.options.map((opt, i) => {
+  return `<div class="options${state.question.type === 'quem' ? ' names' : ''}">${state.question.options.map((opt, i) => {
     const cls = ['opt'];
     if (reveal) cls.push(i === reveal.correct ? 'correct' : 'dim');
     const pct = reveal && total ? Math.round((reveal.counts[i] / total) * 100) : 0;
@@ -511,6 +514,9 @@ function topBar() {
   </div>`;
 }
 
+// Durante a pergunta, tudo cabe na tela, até o botão de revelar (ver fitScreen em common.js).
+const fitQuestion = () => fitScreen(state?.phase === 'question' ? state.question.number : null);
+
 function render() {
   if (!state) return renderSetup();
   badge.innerHTML = `<button class="ghost" id="newgame" style="padding:6px 12px;font-size:14px">Nova partida</button>`;
@@ -550,11 +556,11 @@ function render() {
           ${questionTextHtml(q)}
           ${q.type === 'quem' ? cluesHtml(q.clues, q.clueTotal) : ''}
           ${moreClues ? `<div class="row"><span class="muted">Acertar agora vale até ${cluePoints(q.difficulty, q.clues.length, q.clueTotal)} pts${q.timeLimitMs ? ' · as pistas aparecem sozinhas' : ''}</span><span class="spacer"></span><button id="clue" class="ghost">Mostrar próxima pista</button></div>` : ''}
-          ${q.type === 'ordem' ? '<p class="opening">Coloque na ordem em que aconteceram: cada um toca no celular do primeiro ao último.</p>' : ''}
+          ${q.type === 'ordem' ? '<p class="opening how">Coloque na ordem em que aconteceram: cada um toca no celular do primeiro ao último.</p>' : ''}
           ${waiting ? waitingOpenHtml('Leia a pergunta com todos. Quando estiverem prontos, libere as alternativas.') : ''}
           ${questionOptions(null)}
           ${waiting ? '<button id="open" class="block">Liberar alternativas</button>' : ''}
-          <div class="card stack${waiting ? ' hidden' : ''}">
+          <div class="card stack answers${waiting ? ' hidden' : ''}">
             <div class="row"><b id="answered"></b><span class="spacer"></span><span class="muted" id="answered-pct"></span></div>
             <div class="progress"><div id="answered-bar"></div></div>
             <button id="reveal" class="block">Revelar resposta</button>
@@ -632,4 +638,5 @@ function render() {
       break;
   }
   updateLock();
+  fitQuestion();
 }

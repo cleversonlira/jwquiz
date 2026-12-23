@@ -282,13 +282,21 @@ function fitScreen(key) {
   if (key === null) return;
   const wrap = document.querySelector('.wrap');
   const overflows = () => wrap.getBoundingClientRect().height > window.innerHeight;
-  style.setProperty('--k', screenFit.k);
-  while (screenFit.k > MIN_FIT && overflows()) {
-    screenFit.k = Math.max(MIN_FIT, Math.round((screenFit.k - 0.04) * 100) / 100);
+  const shrink = () => {
     style.setProperty('--k', screenFit.k);
+    while (screenFit.k > MIN_FIT && overflows()) {
+      screenFit.k = Math.max(MIN_FIT, Math.round((screenFit.k - 0.04) * 100) / 100);
+      style.setProperty('--k', screenFit.k);
+    }
+  };
+  shrink();
+  // Nem no menor tamanho coube: tira também o que é secundário (nome do app, espaços)
+  // e procura de novo o maior tamanho que cabe sem isso.
+  if (overflows() && !classList.contains('tight')) {
+    classList.add('tight');
+    screenFit.k = 1;
+    shrink();
   }
-  // Nem no menor tamanho coube: tira também o que é secundário (nome do app, espaços).
-  if (overflows()) classList.add('tight');
   if (isNew) window.scrollTo(0, 0);
 }
 
