@@ -236,7 +236,7 @@ function renderSetup(notice = '') {
         <label>Tipos de pergunta</label>
         <div class="toggles" id="types"></div>
       </div>
-      <p class="muted" id="available" style="margin:0"></p>
+      <p class="muted" id="available" style="margin-bottom:0"></p>
       <div>
         <label for="count">Quantidade de perguntas</label>
         <select id="count">
@@ -250,14 +250,19 @@ function renderSetup(notice = '') {
       <div>
         <label for="time">Tempo para responder</label>
         <select id="time">
-          <option value="0">Sem cronômetro (sem bônus)</option>
+          <option value="0">Sem cronômetro</option>
           <option value="10">10 segundos</option>
           <option value="20" selected>20 segundos</option>
           <option value="30">30 segundos</option>
           <option value="60">60 segundos</option>
         </select>
-        <p class="muted" style="font-size:14px;margin:6px 0 0">Acerto vale ${Bible.DIFFICULTIES.map((d) => `${d.points} (${d.label.toLowerCase()})`).join(', ')}. Com cronômetro, quem responde mais rápido ganha um bônus de até o mesmo valor.</p>
+        <p class="muted" style="font-size:14px;margin:6px 0 0">Acerto vale ${Bible.DIFFICULTIES.map((d) => `${d.points} (${d.label.toLowerCase()})`).join(', ')}.</p>
       </div>
+      <label class="check" id="speed-box">
+        <input type="checkbox" id="speedBonus" checked>
+        <span>Bônus por rapidez
+          <small>Quem acerta mais rápido ganha até o dobro dos pontos. Em "Quem sou eu?", o bônus é por acertar com menos pistas e vale sempre.</small></span>
+      </label>
       <div>
         <label for="teams">Equipes</label>
         <select id="teams">
@@ -269,20 +274,24 @@ function renderSetup(notice = '') {
         <div id="team-names" class="team-names hidden"></div>
         <p class="muted hidden" id="teams-hint" style="font-size:14px;margin:6px 0 0">Cada participante escolhe a sua equipe ao entrar. A pontuação da equipe é a média dos seus participantes, então equipes de tamanhos diferentes disputam de igual para igual.</p>
       </div>
-      <label class="row" style="color:var(--text);font-size:17px">
-        <input type="checkbox" id="shuffle" checked style="width:22px;height:22px"> Sortear as perguntas
+      <label class="check">
+        <input type="checkbox" id="shuffle" checked>
+        <span>Sortear as perguntas</span>
       </label>
-      <label class="row" style="color:var(--text);font-size:17px">
-        <input type="checkbox" id="progressive" style="width:22px;height:22px"> Começar pelas mais fáceis
+      <label class="check">
+        <input type="checkbox" id="progressive">
+        <span>Começar pelas mais fáceis</span>
       </label>
-      <label class="row" style="color:var(--text);font-size:17px">
-        <input type="checkbox" id="manualOpen" style="width:22px;height:22px"> Eu libero as alternativas de cada pergunta
+      <label class="check">
+        <input type="checkbox" id="manualOpen">
+        <span>Eu libero as alternativas de cada pergunta
+          <small>A pergunta aparece, mas só dá para responder depois que você tocar em "Liberar alternativas". O cronômetro começa nesse momento.</small></span>
       </label>
-      <p class="muted" style="font-size:14px;margin:-6px 0 0 32px">A pergunta aparece, mas só dá para responder depois que você tocar em "Liberar alternativas". O cronômetro começa nesse momento.</p>
-      <label class="row" style="color:var(--text);font-size:17px">
-        <input type="checkbox" id="allowChange" style="width:22px;height:22px"> Permitir trocar a resposta
+      <label class="check">
+        <input type="checkbox" id="allowChange">
+        <span>Permitir trocar a resposta
+          <small>Até o tempo acabar (sem cronômetro, até você revelar). Vale a última escolha, e o bônus por rapidez, se ligado, conta a partir dela.</small></span>
       </label>
-      <p class="muted" style="font-size:14px;margin:-6px 0 0 32px">Até o tempo acabar (sem cronômetro, até você revelar). Vale a última escolha, e o bônus de rapidez conta a partir dela.</p>
       <div class="error" id="err"></div>
       <button class="block" type="submit" id="create">Criar sala</button>
     </form>`;
@@ -387,6 +396,9 @@ function renderSetup(notice = '') {
   fillChapters();
   form.count.onchange = updateAvailable;
 
+  // Sem cronômetro não há bônus por rapidez: a opção some.
+  form.time.onchange = () => document.getElementById('speed-box').classList.toggle('hidden', form.time.value === '0');
+
   form.teams.onchange = () => {
     const n = Number(form.teams.value);
     const box = document.getElementById('team-names');
@@ -411,6 +423,7 @@ function renderSetup(notice = '') {
       progressive: form.progressive.checked,
       manualOpen: form.manualOpen.checked,
       allowChange: form.allowChange.checked,
+      speedBonus: form.speedBonus.checked,
       // null = todas (inclui categorias criadas depois que a tela foi aberta)
       categorias: cats.length === allCats ? null : cats,
       dificuldades: difs.length === Bible.DIFFICULTIES.length ? null : difs,

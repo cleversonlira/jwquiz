@@ -213,7 +213,7 @@ function isHit(room, q, choice) {
 }
 
 // Bônus da pergunta: "Quem sou eu?" premia quem acerta com menos pistas (com a 1ª pista, o dobro;
-// com a última, só o acerto). Nos outros tipos, o bônus é por rapidez, quando há cronômetro.
+// com a última, só o acerto). Nos outros tipos, o bônus é por rapidez, quando há cronômetro e a opção está ligada.
 function bonusFor(room, q, answer, base) {
   if (Bible.typeOf(q) === 'quem') {
     const n = q.pistas.length;
@@ -371,7 +371,7 @@ function publicQuestion(room) {
 }
 
 function speedBonus(room, ms, maxBonus) {
-  if (!room.timeLimitMs) return 0;
+  if (!room.timeLimitMs || !room.speedBonus) return 0;
   const left = Math.max(0, 1 - ms / room.timeLimitMs);
   return Math.round(maxBonus * left);
 }
@@ -528,6 +528,7 @@ io.on('connection', (socket) => {
       timeLimitMs: Math.max(0, Math.min(120, Number(opts.time) || 0)) * 1000,
       manualOpen: !!opts.manualOpen, // o apresentador libera as alternativas de cada pergunta
       allowChange: !!opts.allowChange, // dá para trocar a resposta até o tempo acabar (ou até revelar, sem cronômetro)
+      speedBonus: opts.speedBonus !== false, // bônus por rapidez (ligado por padrão; só vale com cronômetro)
       opened: false, // alternativas da pergunta atual liberadas (o cronômetro começa aqui)
       startedAt: 0,
       deadline: null,
@@ -546,7 +547,7 @@ io.on('connection', (socket) => {
     rooms.set(code, room); // reserva o código antes do await, para duas criações simultâneas não pegarem o mesmo
     countRoomCreated(ip);
     room.qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360 });
-    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s${room.manualOpen ? ', alternativas liberadas pelo apresentador' : ''}${room.allowChange ? ', troca de resposta permitida' : ''}${room.teams ? `, ${room.teams.length} equipes` : ''})`);
+    log(code, `sala criada (${qs.length} perguntas, ${room.timeLimitMs / 1000 || 'sem'} s${room.manualOpen ? ', alternativas liberadas pelo apresentador' : ''}${room.allowChange ? ', troca de resposta permitida' : ''}${room.timeLimitMs && !room.speedBonus ? ', sem bônus por rapidez' : ''}${room.teams ? `, ${room.teams.length} equipes` : ''})`);
     socket.data = { role: 'host', code };
     ack?.({ ok: true, code, hostToken: room.hostToken });
     broadcast(room);

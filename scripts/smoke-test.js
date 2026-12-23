@@ -136,6 +136,27 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
   assert.equal(r1.reveal.fastest.name, 'Rápido');
 
 
+  // ---- bônus por rapidez desligado: com cronômetro, acertar na hora vale só a base ----
+  {
+    const h = conn();
+    const c = (await call(h, 'host:create', { count: 1, shuffle: false, time: 30, speedBonus: false })).code;
+    const pl = conn();
+    await call(pl, 'player:join', { code: c, name: 'Sem pressa' });
+    const qq = next(pl, 'player:state', (s) => s.phase === 'question');
+    h.emit('host:next');
+    await qq;
+    const got = next(h, 'host:state', (s) => s.answered === 1);
+    pl.emit('player:answer', 0);
+    await got;
+    const rv = next(pl, 'player:state', (s) => s.phase === 'reveal');
+    h.emit('host:reveal');
+    const { reveal } = await rv;
+    assert(reveal.hit && reveal.base > 0);
+    assert.equal(reveal.bonus, 0, 'sem a opção, não há bônus por rapidez');
+    assert.equal(reveal.gained, reveal.base);
+    console.log(`Bônus por rapidez desligado: +${reveal.gained}`);
+  }
+
   // ---- categorias e dificuldade ----
   const catalog = await call(conn(), 'host:catalog', null);
   assert(catalog.length > 0 && catalog.every((q) => q.categoria && q.dificuldade));
@@ -184,9 +205,9 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
   // ---- pontos por dificuldade ----
   for (const [dif, pts] of [['facil', 100], ['medio', 150], ['dificil', 200]]) {
     const h = conn();
-    const { code: c } = await call(h, 'host:create', { count: 1, dificuldades: [dif], time: 0 });
+    const { code: c } = await call(h, 'host:create', { count: 1, dificuldades: [dif], tipos: ['multipla'], time: 0 });
     const h2 = conn();
-    const { code: c2 } = await call(h2, 'host:create', { count: 1, dificuldades: [dif], time: 30, shuffle: false });
+    const { code: c2 } = await call(h2, 'host:create', { count: 1, dificuldades: [dif], tipos: ['multipla'], time: 30, shuffle: false });
     // Sem cronômetro: um jogador por opção, o que acertar ganha exatamente os pontos da dificuldade.
     const players = await Promise.all([0, 1, 2, 3].map(async (i) => {
       const s = conn();
@@ -315,7 +336,9 @@ const next = (s, ev, pred = () => true) => new Promise((r) => { const h = (v) =>
       const { question } = await qp;
       assert.equal(question.clues.length, 1);
       const real = byQuestion(question);
+      const firstIn = next(h, 'host:state', (x) => x.answered === 1);
       w1.emit('player:answer', real.correta);
+      await firstIn; // a próxima pista só depois da resposta registrada (são conexões diferentes)
       const two = next(w2, 'player:state', (x) => x.question?.clues?.length === 2);
       h.emit('host:clue');
       await two;

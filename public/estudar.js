@@ -48,10 +48,11 @@ function renderSetup(notice = '') {
       </div>
       <div><label>Dificuldade</label><div class="toggles" id="difs"></div></div>
       <div id="types-box" class="hidden"><label>Tipos de pergunta</label><div class="toggles" id="types"></div></div>
-      <label class="row" style="color:var(--text);font-size:17px">
-        <input type="checkbox" id="only" style="width:22px;height:22px"> Só as que eu errei <span class="pill" id="rev-count"></span>
+      <label class="check">
+        <input type="checkbox" id="only">
+        <span>Só as que eu errei <span class="pill" id="rev-count"></span></span>
       </label>
-      <p class="muted" id="available" style="margin:0"></p>
+      <p class="muted" id="available" style="margin-bottom:0"></p>
       <div class="error" id="err"></div>
       <button class="block" type="submit" id="start">Começar</button>
       <button class="ghost block hidden" type="button" id="clear">Esquecer a lista das que errei</button>
